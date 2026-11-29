@@ -1526,7 +1526,7 @@
         <p class="hero-shift">Composure on the next shift. <span>Not just at the conference.</span></p>
         <div class="btn-row">
           <a class="btn-primary hero-check-btn" href="#contact">Check Availability</a>
-          <a class="btn-secondary" href="#reel" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel" style="border-color: var(--slate); color: var(--slate);">&#9654;&nbsp; Watch Showreel</a>
+          <a class="btn-secondary" href="#reel" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel" style="border-color: var(--slate); color: var(--slate);"><svg class="reel-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 7.8v8.4l6.6-4.2z" fill="currentColor"/></svg>Watch Showreel</a>
         </div>
       </div>
     </div>
@@ -2845,7 +2845,7 @@
         var lv=fileVideo(lw,cfg.src,true,null,function(){ box.classList.add('has-loop'); });
         var lt=document.createElement('button'); lt.type='button'; lt.className='loop-toggle'; lt.innerHTML='&#10073;&#10073;'; lt.setAttribute('aria-label','Pause background video'); box.appendChild(lt);
         var lp=false;
-        lt.addEventListener('click',function(){ lp=!lp; if(lp){ lv.pauseVideo(); lw.classList.remove('on'); lt.innerHTML='&#9654;'; lt.setAttribute('aria-label','Play background video'); } else { lv.playVideo(); lw.classList.add('on'); lt.innerHTML='&#10073;&#10073;'; lt.setAttribute('aria-label','Pause background video'); } });
+        lt.addEventListener('click',function(){ lp=!lp; if(lp){ lv.pauseVideo(); lw.classList.remove('on'); lt.innerHTML='&#9654;&#xFE0E;'; lt.setAttribute('aria-label','Play background video'); } else { lv.playVideo(); lw.classList.add('on'); lt.innerHTML='&#10073;&#10073;'; lt.setAttribute('aria-label','Pause background video'); } });
         new IntersectionObserver(function(es){ if(lp) return; if(es[0].isIntersecting) lv.playVideo(); else lv.pauseVideo(); },{threshold:0.05}).observe(box);
         return;
       }
@@ -2880,7 +2880,7 @@
         function pauseCur(){ if(onAlt) altV.pauseVideo(); else p.pause(); }
         t.addEventListener('click',function(){
           userPaused=!userPaused;
-          if(userPaused){ pauseCur(); f.classList.remove('on'); if(altEl) altEl.classList.remove('on'); t.innerHTML='&#9654;'; t.setAttribute('aria-label','Play background video'); }
+          if(userPaused){ pauseCur(); f.classList.remove('on'); if(altEl) altEl.classList.remove('on'); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
           else { playCur(); (onAlt?altEl:f).classList.add('on'); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); }
         });
         new IntersectionObserver(function(es){ if(userPaused) return; if(es[0].isIntersecting) playCur(); else pauseCur(); },{threshold:0.05}).observe(box);
@@ -2947,7 +2947,7 @@
     var t=document.createElement('button'); t.type='button'; t.className='loop-toggle'; t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); wrap.appendChild(t);
     t.addEventListener('click',function(){
       userPaused=!userPaused; var v=slots[cur].v;
-      if(userPaused){ v.pause(); box.classList.remove('on'); wrap.classList.remove('vid-live'); t.innerHTML='&#9654;'; t.setAttribute('aria-label','Play background video'); }
+      if(userPaused){ v.pause(); box.classList.remove('on'); wrap.classList.remove('vid-live'); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
       else { play(v); box.classList.add('on'); wrap.classList.add('vid-live'); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); }
     });
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){ if(userPaused||!started) return; var v=slots[cur].v; if(es[0].isIntersecting) play(v); else v.pause(); },{threshold:0.05}).observe(box);
@@ -3335,6 +3335,9 @@ p, li { text-wrap: pretty; }
 .panel-photo img { display: block; width: 100%; height: auto; max-height: 82vh; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 55%; filter: saturate(.85) contrast(1.05); }
 .panel-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(242,207,131,.28); pointer-events: none; }
 
+/* Watch Showreel: thin gold ring play icon (replaces the emoji, which iPhones drew as a blue box) */
+.btn-secondary .reel-play { width: 22px; height: 22px; margin-right: 14px; flex: 0 0 auto; color: var(--accent, #E2B866); vertical-align: middle; transition: transform .3s ease; }
+.btn-secondary:hover .reel-play { transform: scale(1.08); }
 </style>
 </body>
 </html>
