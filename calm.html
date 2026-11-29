@@ -1658,7 +1658,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
       });
       t.addEventListener('click',function(){
         userPaused=!userPaused;
-        if(userPaused){ p.pause(); f.classList.remove('on'); t.innerHTML='&#9654;'; t.setAttribute('aria-label','Play background video'); }
+        if(userPaused){ p.pause(); f.classList.remove('on'); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
         else { p.play(); f.classList.add('on'); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); }
       });
       if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(userPaused) return; if(visible) p.play(); else p.pause(); },{threshold:0.05}).observe(box);
