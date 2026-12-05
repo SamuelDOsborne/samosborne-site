@@ -35,6 +35,10 @@
 /healthcare-workshops              /customer-experience-workshops   301
 /healthcare                        /customer-experience-workshops   301
 
+# Gift of Sight talk page retired with the eye-injury story (Dec 2026)
+/gift-of-sight        /customer-experience-workshops   301
+/gift-of-sight.html   /customer-experience-workshops   301
+
 # Short link to the one-sheet
 /one-sheet   /downloads/sam-osborne-one-sheet.pdf   302
 
