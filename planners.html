@@ -59,9 +59,61 @@ main { padding-top: 76px; }
 .pl-list li b { display: block; color: #fff; font-weight: 600; margin-bottom: 4px; font-size: 15.5px; }
 
 /* Showreel */
-.pl-reel { position: relative; margin: 30px 0 10px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; border: 1px solid rgba(226,184,102,.25); max-width: 860px; }
-.pl-reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.pl-reel-note { font-size: 13.5px; color: rgba(255,255,255,.5); margin: 0; }
+/* Cinematic reel: full-bleed widescreen band, letterbox bars that open on scroll,
+   a muted loop of self-hosted Sam-only clips, and a lightbox for the full reel with sound */
+.pl-cinema { position: relative; width: 100vw; margin: 34px calc(50% - 50vw) 14px; height: min(82vh, 46vw); min-height: 340px; overflow: hidden; background: #000; isolation: isolate; }
+.pl-cinema .cin-poster, .pl-cinema video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pl-cinema video { opacity: 0; transition: opacity 1.2s ease; }
+.pl-cinema video.on { opacity: 1; }
+.pl-cinema .cin-poster { filter: saturate(.85); transform: scale(1.06); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.pl-cinema.in .cin-poster { transform: scale(1); }
+.pl-cinema .cin-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse 70% 75% at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.85) 100%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.65) 100%); }
+.pl-cinema .cin-grain { position: absolute; inset: -50%; z-index: 3; pointer-events: none; opacity: .05; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cinGrain 1.2s steps(6) infinite; }
+@keyframes cinGrain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+.pl-cinema .cin-bar { position: absolute; left: 0; right: 0; height: 9%; background: #000; z-index: 4; transition: transform 1.6s cubic-bezier(.7,0,.2,1); }
+.pl-cinema .cin-bar.top { top: 0; transform: scaleY(5.6); transform-origin: top; }
+.pl-cinema .cin-bar.bot { bottom: 0; transform: scaleY(5.6); transform-origin: bottom; }
+.pl-cinema.in .cin-bar { transform: scaleY(1); }
+.pl-cinema .cin-bar.top { border-bottom: 1px solid rgba(226,184,102,.18); }
+.pl-cinema .cin-bar.bot { border-top: 1px solid rgba(226,184,102,.18); }
+.pl-cinema .cin-play { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: none; border: 0; padding: 0; margin: 0; color: #fff; cursor: pointer; font: inherit; opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease .7s, transform 1.2s cubic-bezier(.2,.7,.2,1) .7s; }
+.pl-cinema.in .cin-play { opacity: 1; transform: none; }
+.pl-cinema .cin-ring { position: relative; width: 112px; height: 112px; border-radius: 50%; border: 1px solid var(--sp-accent, #E2B866); display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.28); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: transform .4s ease, background .4s ease; }
+.pl-cinema .cin-ring::before { content: ""; margin-left: 8px; border-style: solid; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent var(--sp-accent, #E2B866); }
+.pl-cinema .cin-ring::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(226,184,102,.6); animation: cinPulse 2.8s ease-out infinite; }
+@keyframes cinPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+.pl-cinema .cin-play:hover .cin-ring, .pl-cinema .cin-play:focus-visible .cin-ring { transform: scale(1.06); background: rgba(226,184,102,.14); }
+.pl-cinema .cin-label { font-size: 12px; font-weight: 600; letter-spacing: .32em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.7); }
+.pl-cinema .cin-label small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .2em; color: rgba(255,255,255,.65); font-weight: 500; }
+.pl-cinema .cin-title { position: absolute; left: 0; right: 0; bottom: 12%; z-index: 5; text-align: center; margin: 0; pointer-events: none; padding: 0 20px;
+  font-family: var(--sp-display, Georgia, serif); font-style: italic; font-size: clamp(18px, 1.9vw, 28px); color: rgba(255,255,255,.88); text-shadow: 0 2px 20px rgba(0,0,0,.8);
+  opacity: 0; transition: opacity 1.4s ease 1.2s; }
+.pl-cinema.in .cin-title { opacity: 1; }
+.pl-cinema .cin-pause { position: absolute; right: 18px; bottom: calc(9% + 14px); z-index: 6; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(0,0,0,.35); color: #fff; font-size: 11px; cursor: pointer; }
+.pl-reel-note { text-align: center; font-size: 13.5px; color: rgba(255,255,255,.5); margin: 0; }
+/* Lightbox for the full reel */
+.vbox { position: fixed; inset: 0; z-index: 3000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.94); padding: 24px; }
+.vbox.open { display: flex; animation: vfade .35s ease; }
+@keyframes vfade { from { opacity: 0; } to { opacity: 1; } }
+.vbox-frame { position: relative; width: min(1280px, 100%); aspect-ratio: 16 / 9; background: #000; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); border: 1px solid rgba(226,184,102,.2); }
+.vbox-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vbox-close { position: absolute; top: 18px; right: 18px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.06); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+@media (max-width: 700px) {
+  .pl-cinema { height: 62vh; min-height: 380px; }
+  .pl-cinema .cin-ring { width: 88px; height: 88px; }
+  .pl-cinema .cin-ring::before { border-width: 14px 0 14px 23px; margin-left: 6px; }
+  .pl-cinema .cin-bar { height: 7%; }
+  .pl-cinema .cin-title { bottom: 11%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-cinema .cin-bar, .pl-cinema .cin-play, .pl-cinema .cin-title, .pl-cinema .cin-poster { transition: none; }
+  .pl-cinema .cin-grain, .pl-cinema .cin-ring::after { animation: none; }
+}
 .pl-reel-note a { color: var(--sp-accent, #E2B866); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Stat */
@@ -172,11 +224,23 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 <section class="pl-q" id="stage">
   <div class="pl-wrap">
     <div class="pl-q-head"><span class="pl-num">01</span><h2>Can I trust you with my&nbsp;stage?</h2></div>
-    <p class="pl-answer"><strong>Yes, and you don&rsquo;t have to take my word for it.</strong> Watch the reel below. It&rsquo;s the real room, not a studio, and it shows exactly what your audience will see.</p>
-    <div class="pl-reel">
-      <iframe src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/5fbe6dc81b04702d48532c37cac6b9f7/iframe?poster=https%3A%2F%2Fcustomer-lilcuopn7rwe61gd.cloudflarestream.com%2F5fbe6dc81b04702d48532c37cac6b9f7%2Fthumbnails%2Fthumbnail.jpg%3Ftime%3D48s%26height%3D720" title="Sam Osborne speaker reel" loading="lazy" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <p class="pl-answer"><strong>Yes, and you don&rsquo;t have to take my word for it.</strong> Watch the reel. It&rsquo;s the real room, not a studio, and it shows exactly what your audience will see.</p>
+    <div class="pl-cinema" id="reel">
+      <img class="cin-poster" src="/images/opt/sam-osborne-on-stage.jpg" alt="" loading="lazy" decoding="async">
+      <!-- Muted loop: self-hosted Sam-only clips from /video (no Dave Graf footage on samosborne.net). Filled in by the script below. -->
+      <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <span class="cin-shade" aria-hidden="true"></span>
+      <span class="cin-grain" aria-hidden="true"></span>
+      <span class="cin-bar top" aria-hidden="true"></span>
+      <span class="cin-bar bot" aria-hidden="true"></span>
+      <button class="cin-play" type="button" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel">
+        <span class="cin-ring" aria-hidden="true"></span>
+        <span class="cin-label">Play the speaker reel<small>2 min 49 sec &middot; with sound</small></span>
+      </button>
+      <p class="cin-title" aria-hidden="true">Unscripted. Recorded in the room.</p>
     </div>
-    <p class="pl-reel-note">Speaker reel, 2 min 49 sec, with sound. Video not loading on your network? <a href="https://drive.google.com/file/d/1VCtn5fvsXfO_2RkOuyCpTpc1EnTY8hJB/view?usp=sharing" target="_blank" rel="noopener">Watch it here instead</a>.</p>
+    <p class="pl-reel-note">Video not loading on your network? <a href="https://drive.google.com/file/d/1VCtn5fvsXfO_2RkOuyCpTpc1EnTY8hJB/view?usp=sharing" target="_blank" rel="noopener">Watch it here instead</a>.</p>
     <ul class="pl-list">
       <li><b>Tailored, never off the shelf</b>A scoping call, optional staff interviews, and examples from your own units.</li>
       <li><b>The demonstration runs either way</b>A backup volunteer is agreed with you in advance, so nothing depends on luck.</li>
@@ -300,6 +364,62 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   </div>
 </footer>
 
+
+<div class="vbox" id="vbox" role="dialog" aria-modal="true" aria-label="Video" hidden>
+  <button class="vbox-close" type="button" aria-label="Close video">&times;</button>
+  <div class="vbox-frame"></div>
+</div>
+<script>
+/* Cinematic reel: letterbox opens on scroll, muted Sam-only loop, lightbox for the full reel */
+(function(){
+  var cin=document.getElementById('reel'); if(!cin) return;
+  var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/';
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData=navigator.connection && navigator.connection.saveData;
+  /* mpos = where to crop on narrow screens (same framing as the homepage hero) */
+  var clips=[{src:'/video/sam-stage-wide.mp4',end:4.7,mpos:'45% 50%'},{src:'/video/sam-stage-vest.mp4',end:7.4,mpos:'40% 50%'},{src:'/video/sam-crowd.mp4',end:2.75,mpos:'0% 50%'},{src:'/video/sam-banquet-mic.mp4',end:4.1,mpos:'45% 50%'},{src:'/video/sam-stage-c.mp4',end:8,mpos:'50% 50%'},{src:'/video/sam-boardroom.mp4',end:3.2,mpos:'45% 50%'}];
+  var narrow=window.matchMedia && matchMedia('(max-width: 700px)').matches;
+  var vids=cin.querySelectorAll('video'), cur=0, idx=0, started=false, paused=false, timer=null;
+  function load(v,c){ v.src=clips[c].src; v.style.objectPosition=narrow?clips[c].mpos:'50% 50%'; v.load(); }
+  function play(v){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function next(){
+    if(paused) return;
+    var a=vids[cur], nb=vids[1-cur]; idx=(idx+1)%clips.length;
+    play(nb); nb.classList.add('on'); a.classList.remove('on');
+    setTimeout(function(){ a.pause(); load(a,(idx+1)%clips.length); },1300);
+    cur=1-cur; schedule();
+  }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(next, Math.max(1500,(clips[idx].end-1.1)*1000)); }
+  function start(){
+    if(started||reduce||saveData) return; started=true;
+    load(vids[0],0); load(vids[1],1);
+    vids[0].addEventListener('playing',function once(){ vids[0].classList.add('on'); vids[0].removeEventListener('playing',once); schedule(); });
+    play(vids[0]);
+    var t=document.createElement('button'); t.type='button'; t.className='cin-pause'; t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); cin.appendChild(t);
+    t.addEventListener('click',function(){ paused=!paused; var v=vids[cur];
+      if(paused){ v.pause(); clearTimeout(timer); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
+      else { play(v); schedule(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ cin.classList.add('in'); start(); if(started&&!paused){ play(vids[cur]); schedule(); } }
+      else if(started){ vids[cur].pause(); clearTimeout(timer); }
+    }); },{threshold:0.25}).observe(cin);
+  } else { cin.classList.add('in'); start(); }
+
+  var box=document.getElementById('vbox'), frame=box.querySelector('.vbox-frame'), last=null;
+  function open(src,title){ last=document.activeElement;
+    frame.innerHTML='<iframe src="'+src+'" title="'+(title||'Video')+'" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    box.hidden=false; box.classList.add('open'); document.body.style.overflow='hidden'; box.querySelector('.vbox-close').focus();
+    if(started){ vids[cur].pause(); clearTimeout(timer); } }
+  function close(){ box.classList.remove('open'); box.hidden=true; frame.innerHTML=''; document.body.style.overflow=''; if(last) last.focus();
+    if(started&&!paused){ play(vids[cur]); schedule(); } }
+  box.querySelector('.vbox-close').addEventListener('click',close);
+  box.addEventListener('click',function(e){ if(e.target===box) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('open')) close(); });
+  document.querySelectorAll('[data-stream]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); open(STREAM+b.getAttribute('data-stream')+'/iframe?autoplay=true', b.getAttribute('data-title')); }); });
+})();
+</script>
 <script src="/js/site-nav.js" defer></script>
 <script src="/js/spotlight.js"></script>
 </body>
