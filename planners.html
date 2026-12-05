@@ -43,9 +43,6 @@ main { padding-top: 76px; }
 .pl-hero { padding: 72px 0 40px; text-align: center; background: var(--sp-light, none); }
 .pl-hero h1 { margin: 0 auto 22px; max-width: 14ch; }
 .pl-hero .pl-lede { max-width: 640px; margin: 0 auto 30px; font-size: 18px; color: rgba(255,255,255,.78); }
-.pl-jump { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
-.pl-jump a { display: inline-block; padding: 9px 16px; border: 1px solid rgba(226,184,102,.38); border-radius: 999px; font-size: 14px; color: rgba(255,255,255,.88); transition: border-color .2s, color .2s; }
-.pl-jump a:hover { border-color: var(--sp-accent, #E2B866); color: var(--sp-accent, #E2B866); }
 
 /* Question blocks */
 .pl-q { padding: 64px 0; border-top: 1px solid rgba(255,255,255,.08); scroll-margin-top: 80px; }
@@ -85,7 +82,7 @@ main { padding-top: 76px; }
 /* Buttons */
 .pl-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .pl-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; transition: transform .2s, background .2s, color .2s; }
-.pl-btn--gold { background: var(--sp-accent, #E2B866); color: #000; }
+.pl-btn--gold { background: var(--sp-accent, #E2B866); color: #000 !important; }
 .pl-btn--gold:hover { transform: translateY(-1px); background: var(--sp-gold-soft, #F2CF83); }
 .pl-btn--line { border: 1px solid rgba(226,184,102,.55); color: var(--sp-accent, #E2B866); }
 .pl-btn--line:hover { background: rgba(226,184,102,.1); }
@@ -93,7 +90,7 @@ main { padding-top: 76px; }
 /* Closing */
 .pl-close { padding: 80px 0 90px; text-align: center; border-top: 1px solid rgba(255,255,255,.08); background: var(--sp-light, none); }
 .pl-close p { max-width: 600px; margin: 0 auto; color: rgba(255,255,255,.75); font-size: 17px; }
-.pl-close .pl-actions { justify-content: center; }
+.pl-close .pl-actions, .pl-hero-actions { justify-content: center; }
 .pl-contact { margin-top: 22px !important; font-size: 15px !important; }
 .pl-contact a { color: var(--sp-accent, #E2B866); }
 
@@ -110,14 +107,13 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   .pl-wrap { padding: 0 20px; }
   .pl-hero { padding: 48px 0 28px; }
   .pl-hero .pl-lede { font-size: 16.5px; }
-  .pl-jump a { font-size: 13px; padding: 8px 13px; }
-  .pl-q { padding: 46px 0; }
+    .pl-q { padding: 46px 0; }
   .pl-q-head { gap: 12px; }
   .pl-num { font-size: 20px; }
   .pl-answer { font-size: 18px; }
   .pl-quotes { grid-template-columns: 1fr; }
   .pl-quote blockquote { font-size: 21px; }
-  .pl-btn { width: 100%; justify-content: center; }
+  .pl-btn, .pl-actions .btn-primary { width: 100%; justify-content: center; }
 }
 </style>
 
@@ -168,13 +164,9 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
     <span class="pl-eyebrow">For Meeting Planners</span>
     <h1>The five questions you&rsquo;re really asking.</h1>
     <p class="pl-lede">Before you book any speaker, you&rsquo;re weighing the same five things. Here are straight answers, with the proof next to each one, so you can take it to your committee.</p>
-    <ul class="pl-jump" aria-label="Jump to a question">
-      <li><a href="#stage">Can I trust you with my stage?</a></li>
-      <li><a href="#rodeo">Is this your first rodeo?</a></li>
-      <li><a href="#problems">What problems do you solve?</a></li>
-      <li><a href="#easy">Are you easy to work with?</a></li>
-      <li><a href="#others">What do others say?</a></li>
-    </ul>
+    <div class="pl-actions pl-hero-actions">
+      <a class="btn-primary" href="/#contact">Contact Sam</a>
+    </div>
   </div>
 </section>
 
@@ -240,7 +232,7 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
       <li><b>Quick replies</b>You&rsquo;ll hear back within two business days, and if it isn&rsquo;t a fit, I&rsquo;ll say so.</li>
     </ul>
     <div class="pl-actions">
-      <a class="pl-btn pl-btn--gold" href="/downloads/sam-osborne-one-sheet.pdf" target="_blank" rel="noopener">Download the one-sheet (PDF)</a>
+      <a class="btn-primary" href="/downloads/sam-osborne-one-sheet.pdf" target="_blank" rel="noopener">Download the one-sheet (PDF)</a>
       <a class="pl-btn pl-btn--line" href="/#fees">See fees</a>
     </div>
   </div>
@@ -282,7 +274,7 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
     <h2>Let&rsquo;s talk about your&nbsp;room.</h2>
     <p>Send the date, the slot and what your audience is up against. I&rsquo;ll tell you which format fits.</p>
     <div class="pl-actions">
-      <a class="pl-btn pl-btn--gold" href="/#contact">Check Availability</a>
+      <a class="btn-primary" href="/#contact">Check Availability</a>
       <a class="pl-btn pl-btn--line" href="/downloads/sam-osborne-one-sheet.pdf" target="_blank" rel="noopener">One-sheet (PDF)</a>
     </div>
     <p class="pl-contact"><a href="mailto:sam@samosborne.net">sam@samosborne.net</a> &nbsp;&middot;&nbsp; <a href="tel:+18189345140">+1&nbsp;818.934.5140</a></p>
