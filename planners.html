@@ -34,7 +34,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-main { padding-top: 76px; }
+main { padding-top: 56px; }
 
 .pl-wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 .pl-eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--sp-accent, #E2B866); margin-bottom: 18px; }
@@ -43,6 +43,32 @@ main { padding-top: 76px; }
 .pl-hero { padding: 72px 0 40px; text-align: center; background: var(--sp-light, none); }
 .pl-hero h1 { margin: 0 auto 22px; max-width: 14ch; }
 .pl-hero .pl-lede { max-width: 640px; margin: 0 auto 30px; font-size: 18px; color: rgba(255,255,255,.78); }
+
+
+/* Cinematic hero: the homepage hero's background video (self-hosted Sam-only clips, straight cuts),
+   letterbox curtain that opens on load, slow push-in, film grain, copy over a dark wash */
+.pl-hero.cine-hero { position: relative; min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; padding: 90px 0; overflow: hidden; background: #000; isolation: isolate; }
+.cine-hero .ch-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.cine-hero .ch-media img, .cine-hero .ch-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cine-hero .ch-media video { opacity: 0; }
+.cine-hero .ch-media video.on { opacity: 1; }
+.cine-hero .ch-push { position: absolute; inset: 0; animation: chPush 26s cubic-bezier(.2,.6,.3,1) forwards; }
+@keyframes chPush { from { transform: scale(1); } to { transform: scale(1.08); } }
+.cine-hero .ch-wash { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse 65% 60% at 50% 50%, rgba(0,0,0,.62) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.82) 100%), linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.2) 35%, rgba(0,0,0,.35) 70%, #050505 100%); }
+.cine-hero .ch-grain { position: absolute; inset: -50%; z-index: 2; pointer-events: none; opacity: .05; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: chGrain 1.2s steps(6) infinite; }
+@keyframes chGrain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+.cine-hero .ch-lb { position: absolute; left: 0; right: 0; height: 0; background: #000; z-index: 4; pointer-events: none; animation: chLb 1.6s cubic-bezier(.7,0,.2,1) both; }
+.cine-hero .ch-lb.top { top: 0; } .cine-hero .ch-lb.bot { bottom: 0; }
+@keyframes chLb { from { height: 50%; } to { height: 0; } }
+.cine-hero .pl-wrap { position: relative; z-index: 3; }
+.cine-hero h1, .cine-hero .pl-lede { text-shadow: 0 2px 24px rgba(0,0,0,.65); }
+.cine-hero .pl-lede { color: rgba(255,255,255,.86); }
+.cine-hero .ch-pause { position: absolute; right: 18px; bottom: 18px; z-index: 5; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.4); color: #fff; font-size: 12px; cursor: pointer; }
+@media (max-width: 700px) { .pl-hero.cine-hero { min-height: calc(100svh - 64px); padding: 70px 0; } }
+@media (prefers-reduced-motion: reduce) { .cine-hero .ch-push, .cine-hero .ch-grain, .cine-hero .ch-lb { animation: none; } }
 
 /* Question blocks */
 .pl-q { padding: 64px 0; border-top: 1px solid rgba(255,255,255,.08); scroll-margin-top: 80px; }
@@ -103,7 +129,7 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 .footer-disclaimer a { color: rgba(212,165,116,.8); }
 
 @media (max-width: 700px) {
-  main { padding-top: 64px; }
+  main { padding-top: 56px; }
   .pl-wrap { padding: 0 20px; }
   .pl-hero { padding: 48px 0 28px; }
   .pl-hero .pl-lede { font-size: 16.5px; }
@@ -157,7 +183,17 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 <main>
 
 <!-- HERO -->
-<section class="pl-hero">
+<section class="pl-hero cine-hero" id="hero">
+  <!-- Background video: the homepage hero's self-hosted Sam-only clips from /video (no Dave Graf footage), straight cuts. Still image shows until the video starts. -->
+  <div class="ch-media" aria-hidden="true"><div class="ch-push">
+    <img src="/images/opt/sam-osborne-closeup-still.jpg" alt="" fetchpriority="high">
+    <video muted playsinline preload="auto" tabindex="-1"></video>
+    <video muted playsinline preload="auto" tabindex="-1"></video>
+  </div></div>
+  <span class="ch-wash" aria-hidden="true"></span>
+  <span class="ch-grain" aria-hidden="true"></span>
+  <span class="ch-lb top" aria-hidden="true"></span>
+  <span class="ch-lb bot" aria-hidden="true"></span>
   <div class="pl-wrap">
     <span class="pl-eyebrow">For Meeting Planners</span>
     <h1>The five questions you&rsquo;re really asking.</h1>
@@ -300,6 +336,46 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   </div>
 </footer>
 
+<script>
+/* Cinematic hero: cycle the homepage hero's clips with straight cuts (two players, the next one preloaded) */
+(function(){
+  var hero=document.getElementById('hero'); if(!hero) return;
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var saveData=navigator.connection && navigator.connection.saveData;
+  if(reduce||saveData) return;
+  var narrow=window.matchMedia && matchMedia('(max-width: 700px)').matches;
+  /* same clips and phone framing as the homepage hero (index.html #heroVid), minus sam-horseshoe (cut from the Composure showreel) */
+  var clips=[
+    {src:'/video/sam-closeup.mp4',end:5.4,mpos:'10% 40%'},
+    {src:'/video/sam-crowd.mp4',end:2.75,mpos:'0% 50%'},
+    {src:'/video/sam-boardroom.mp4',end:3.2,mpos:'45% 50%'},
+    {src:'/video/sam-stage-vest.mp4',end:7.4,mpos:'40% 50%'},
+    {src:'/video/sam-banquet-mic.mp4',end:4.1,mpos:'45% 50%'},
+    {src:'/video/sam-room-volunteer.mp4',end:3.35,mpos:'10% 40%'},
+    {src:'/video/sam-vest.mp4',end:6.1,mpos:'18% 40%'},
+    {src:'/video/sam-audience.mp4',end:8,mpos:'46% 30%'},
+    {src:'/video/sam-stage-wide.mp4',end:4.7,mpos:'45% 50%'},
+    {src:'/video/sam-stage-c.mp4',end:8,mpos:'50% 50%'}
+  ];
+  var v=hero.querySelectorAll('video'), cur=0, idx=0, timer=null, paused=false, started=false;
+  function load(el,c){ el.src=clips[c].src; el.style.objectPosition=narrow?clips[c].mpos:'50% 50%'; el.load(); }
+  function play(el){ var p=el.play(); if(p&&p.catch) p.catch(function(){}); }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(cut, clips[idx].end*1000); }
+  function cut(){ if(paused) return;
+    var a=v[cur], b=v[1-cur]; idx=(idx+1)%clips.length;
+    b.currentTime=0; play(b); b.classList.add('on'); a.classList.remove('on'); a.pause();
+    load(a,(idx+1)%clips.length); cur=1-cur; schedule(); }
+  load(v[0],0); load(v[1],1);
+  v[0].addEventListener('playing',function once(){ v[0].removeEventListener('playing',once); v[0].classList.add('on'); started=true; schedule(); });
+  play(v[0]);
+  var t=document.createElement('button'); t.type='button'; t.className='ch-pause'; t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); hero.appendChild(t);
+  t.addEventListener('click',function(){ paused=!paused;
+    if(paused){ v[cur].pause(); clearTimeout(timer); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
+    else { play(v[cur]); schedule(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ if(paused||!started) return;
+    if(es[0].isIntersecting){ play(v[cur]); schedule(); } else { v[cur].pause(); clearTimeout(timer); } },{threshold:0.05}).observe(hero);
+})();
+</script>
 <script src="/js/site-nav.js" defer></script>
 <script src="/js/spotlight.js"></script>
 </body>
