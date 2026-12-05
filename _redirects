@@ -32,7 +32,9 @@
 # Short link to the one-sheet
 /one-sheet   /downloads/sam-osborne-one-sheet.pdf   302
 
-# Short links to the meeting planners page
-/meetingplanners    /planners   301
-/meeting-planners   /planners   301
-/planner            /planners   301
+# Meeting planners Q&A lives on the homepage now (#planners)
+/planners           /#planners   301
+/planners.html      /#planners   301
+/meetingplanners    /#planners   301
+/meeting-planners   /#planners   301
+/planner            /#planners   301

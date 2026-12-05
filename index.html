@@ -1497,7 +1497,7 @@
       <a class="nav-brand" href="#top">Sam Osborne <span class="brand-tag">Healthcare Keynote Speaker</span></a>
       <button class="mobile-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
       <div class="nav-links" id="navLinks">
-        <a href="/planners">Planners</a>
+        <a href="#planners">Planners</a>
         <a href="#onesheet">One-Sheet</a>
         
       
@@ -1534,9 +1534,13 @@
         <span class="band-eyebrow">Watch the Reel</span>
         <h2 class="rs-title"><span>He doesn&rsquo;t just talk about composure.</span> <span>He walks the whole room through their own real case.</span></h2>
       </div>
-      <div class="screen" id="reel-screen">
+      <div class="screen cin" id="reel-screen">
         <img class="band-poster" src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/5fbe6dc81b04702d48532c37cac6b9f7/thumbnails/thumbnail.jpg?time=48s&amp;height=720" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='images/opt/sam-osborne-on-stage.jpg'">
+        <span class="cin-shade" aria-hidden="true"></span>
+        <span class="cin-bar top" aria-hidden="true"></span>
+        <span class="cin-bar bot" aria-hidden="true"></span>
         <button class="band-play" type="button" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel"><span class="bp-icon" aria-hidden="true"></span><span>Play the speaker reel<small>2 min 49 sec &middot; with sound</small></span></button>
+        <p class="cin-title" aria-hidden="true">Unscripted. Recorded in the room.</p>
       </div>
       <p class="band-fallback">Video not loading on your network? <a href="https://drive.google.com/file/d/1VCtn5fvsXfO_2RkOuyCpTpc1EnTY8hJB/view?usp=sharing" target="_blank" rel="noopener">Watch the reel here instead</a>.</p>
     </div>
@@ -2376,6 +2380,71 @@
     .faq-a strong { color: rgba(245,245,247,.92); font-weight: 600; }
     @media (max-width: 980px) { .kit-layout { grid-template-columns: 1fr; gap: 40px; } }
   </style>
+
+  <!-- FOR MEETING PLANNERS: the five questions planners weigh before booking, each pointing to its proof on this page (short links /planners and /meetingplanners land here) -->
+  <style>
+    .planners-qa { padding: 110px 0 100px; }
+    .planners-qa .pq-head { text-align: center; max-width: 760px; margin: 0 auto 54px; }
+    .planners-qa .pq-head h2 { font-size: clamp(2.4rem, 4.6vw, 4.4rem); line-height: 1.02; margin: 0 0 18px; }
+    .planners-qa .pq-head p { color: rgba(245,245,247,.74); font-size: 1.08rem; margin: 0; }
+    .pq-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .pq-card { grid-column: span 2; position: relative; padding: 30px 28px 26px; border: 1px solid rgba(226,184,102,.2); background: rgba(255,255,255,.025); display: flex; flex-direction: column; }
+    .pq-card:nth-child(4), .pq-card:nth-child(5) { grid-column: span 3; }
+    .pq-num { font-family: var(--display); font-style: italic; color: var(--accent); font-size: 1.3rem; margin-bottom: 10px; }
+    .pq-card h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2vw, 1.9rem); line-height: 1.1; margin: 0 0 14px; color: #fff; }
+    .pq-card p { color: rgba(245,245,247,.76); font-size: .98rem; line-height: 1.6; margin: 0 0 18px; }
+    .pq-card p strong { color: var(--accent); font-weight: 600; }
+    .pq-card blockquote { margin: 0 0 18px; font-family: var(--display); font-style: italic; font-size: 1.3rem; line-height: 1.3; color: #fff; }
+    .pq-card blockquote cite { display: block; margin-top: 8px; font-family: 'Inter', sans-serif; font-style: normal; font-size: .82rem; color: rgba(245,245,247,.6); }
+    .pq-link { margin-top: auto; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid rgba(226,184,102,.45); padding-bottom: 3px; }
+    .pq-link:hover { border-color: var(--accent); }
+    .pq-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; }
+    .pq-cta { text-align: center; margin-top: 48px; }
+    @media (max-width: 980px) { .pq-grid { grid-template-columns: 1fr 1fr; } .pq-card, .pq-card:nth-child(4), .pq-card:nth-child(5) { grid-column: span 1; } .pq-card:nth-child(5) { grid-column: span 2; } }
+    @media (max-width: 640px) { .planners-qa { padding: 76px 0 70px; } .pq-grid { grid-template-columns: 1fr; } .pq-card, .pq-card:nth-child(5) { grid-column: span 1; } .pq-cta .btn-primary { width: 100%; } }
+  </style>
+  <section class="section planners-qa" id="planners" aria-label="For meeting planners">
+    <div class="container">
+      <div class="pq-head">
+        <span class="eyebrow">For Meeting Planners</span>
+        <h2>The five questions you&rsquo;re really asking.</h2>
+        <p>Before you book any speaker, you&rsquo;re weighing the same five things. Straight answers, with the proof on this page.</p>
+      </div>
+      <ol class="pq-grid">
+        <li class="pq-card">
+          <span class="pq-num">01</span>
+          <h3>Can I trust you with my stage?</h3>
+          <p><strong>Yes, and you don&rsquo;t have to take my word for it.</strong> Every program is tailored after a scoping call, a backup volunteer is agreed with you in advance, and the demonstration never exposes the volunteer.</p>
+          <a class="pq-link" href="#reel">Watch the reel</a>
+        </li>
+        <li class="pq-card">
+          <span class="pq-num">02</span>
+          <h3>Is this your first rodeo?</h3>
+          <p><strong>No.</strong> In the Friday morning slot at the CAI National Law Seminar 2026, 95% of 39 evaluations rated the delivery excellent, and 4.9/5 said it matched what was promised. NSA Southern California President-Elect and 2026 Chapter Member of the Year.</p>
+          <a class="pq-link" href="#room-proof">See the results</a>
+        </li>
+        <li class="pq-card">
+          <span class="pq-num">03</span>
+          <h3>What problems do you solve?</h3>
+          <p><strong>The person who gets under your skin.</strong> A step-by-step way for nurse leaders and care teams to stay composed with frightened patients, angry families and colleagues who snap, so one bad reaction stops costing you a good nurse.</p>
+          <a class="pq-link" href="#speaking">See the keynote</a>
+        </li>
+        <li class="pq-card">
+          <span class="pq-num">04</span>
+          <h3>Are you easy to work with?</h3>
+          <p><strong>Yes.</strong> A one-sheet your committee can forward as is, with bio, headshot and AV needs. Every format from breakout to multi-session intensive. Published starting fees, and a reply within two business days.</p>
+          <div class="pq-links"><a class="pq-link" href="/downloads/sam-osborne-one-sheet.pdf" download="Sam Osborne One-Sheet.pdf">Get the one-sheet</a><a class="pq-link" href="#fees">See fees</a></div>
+        </li>
+        <li class="pq-card">
+          <span class="pq-num">05</span>
+          <h3>What do others say about you?</h3>
+          <blockquote>&ldquo;Working for an organization that puts on conferences &hellip; Sam delivered one of the most impactful sessions I have ever experienced.&rdquo;<cite>Ekat Sheliga, Empowering Advisors &amp; Building Partnerships</cite></blockquote>
+          <a class="pq-link" href="#proof">Watch the attendee videos</a>
+        </li>
+      </ol>
+      <div class="pq-cta"><a class="btn-primary" href="#contact">Contact Sam</a></div>
+    </div>
+  </section>
 
   <section class="section kit-faq" id="onesheet">
     <div class="container">
@@ -3333,6 +3402,37 @@ p, li { text-wrap: pretty; }
 /* Watch Showreel: thin gold ring play icon (replaces the emoji, which iPhones drew as a blue box) */
 .btn-secondary .reel-play { width: 22px; height: 22px; margin-right: 14px; flex: 0 0 auto; color: var(--accent, #E2B866); vertical-align: middle; transition: transform .3s ease; }
 .btn-secondary:hover .reel-play { transform: scale(1.08); }
+
+/* Cinematic reel (full-bleed widescreen, letterbox bars that open on scroll, centered gold play ring) */
+.reel-screen .screen.cin { max-width: none; width: 100vw; margin-left: calc(50% - 50vw); aspect-ratio: auto; height: min(82vh, 46vw); min-height: 340px; border-radius: 0; border: 0; box-shadow: none; }
+.screen.cin::after { display: none; }
+.screen.cin > .band-poster { transform: scale(1.06); transition: transform 6s cubic-bezier(.2,.7,.2,1); }
+.screen.cin.cin-in > .band-poster { transform: scale(1); }
+.screen.cin .cin-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse 70% 75% at 50% 50%, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.85) 100%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,.65) 100%); }
+.screen.cin .cin-bar { position: absolute; left: 0; right: 0; height: 9%; background: #000; z-index: 3; transition: transform 1.6s cubic-bezier(.7,0,.2,1); }
+.screen.cin .cin-bar.top { top: 0; transform: scaleY(5.6); transform-origin: top; border-bottom: 1px solid rgba(226,184,102,.18); }
+.screen.cin .cin-bar.bot { bottom: 0; transform: scaleY(5.6); transform-origin: bottom; border-top: 1px solid rgba(226,184,102,.18); }
+.screen.cin.cin-in .cin-bar { transform: scaleY(1); }
+.screen.cin .band-play { position: absolute; inset: 0; left: 0; bottom: 0; z-index: 4; flex-direction: column; justify-content: center; gap: 18px; text-align: center; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(0,0,0,.7); opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease .7s, transform 1.2s cubic-bezier(.2,.7,.2,1) .7s; }
+.screen.cin.cin-in .band-play { opacity: 1; transform: none; }
+.screen.cin .band-play small { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .2em; color: rgba(255,255,255,.65); }
+.screen.cin .bp-icon { position: relative; width: 112px; height: 112px; background: rgba(0,0,0,.28); border: 1px solid var(--accent); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: transform .4s ease, background .4s ease; }
+.screen.cin .bp-icon::before { margin-left: 8px; border-width: 17px 0 17px 28px; border-color: transparent transparent transparent var(--accent); }
+.screen.cin .bp-icon::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(226,184,102,.6); animation: cinPulse 2.8s ease-out infinite; }
+@keyframes cinPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+.screen.cin .band-play:hover .bp-icon, .screen.cin .band-play:focus-visible .bp-icon { transform: scale(1.06); background: rgba(226,184,102,.14); }
+.screen.cin .cin-title { position: absolute; left: 0; right: 0; bottom: 12%; z-index: 4; margin: 0; padding: 0 20px; text-align: center; pointer-events: none; font-family: var(--display); font-style: italic; font-size: clamp(18px, 1.9vw, 28px); color: rgba(255,255,255,.88); text-shadow: 0 2px 20px rgba(0,0,0,.8); opacity: 0; transition: opacity 1.4s ease 1.2s; }
+.screen.cin.cin-in .cin-title { opacity: 1; }
+.screen.cin .loop-toggle { z-index: 5; bottom: calc(9% + 14px); right: 18px; }
+@media (max-width: 1000px) { .screen.cin .band-play small { display: block; } .screen.cin .band-play { left: 0; bottom: 0; } }
+@media (max-width: 700px) { .reel-screen .screen.cin { height: 62vh; min-height: 380px; } .screen.cin .bp-icon { width: 88px; height: 88px; } .screen.cin .bp-icon::before { border-width: 14px 0 14px 23px; margin-left: 6px; } .screen.cin .cin-bar { height: 7%; } .screen.cin .cin-title { bottom: 11%; } }
+@media (prefers-reduced-motion: reduce) { .screen.cin .cin-bar, .screen.cin .band-play, .screen.cin .cin-title, .screen.cin > .band-poster { transition: none; } .screen.cin .bp-icon::after { animation: none; } }
 </style>
+<script>
+/* Cinematic reel: open the letterbox when it scrolls into view */
+(function(){ var c=document.querySelector('.screen.cin'); if(!c) return;
+  if(!('IntersectionObserver' in window)){ c.classList.add('cin-in'); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ c.classList.add('cin-in'); io.disconnect(); } }); },{threshold:0.25}); io.observe(c); })();
+</script>
 </body>
 </html>
