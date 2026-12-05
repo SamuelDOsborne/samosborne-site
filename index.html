@@ -92,17 +92,21 @@
     .hv-layer.on{opacity:1}
     .hv-layer video{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06)}
     .hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:
-      radial-gradient(120% 80% at 50% 110%,rgba(5,5,5,.95) 10%,rgba(5,5,5,.55) 45%,rgba(5,5,5,0) 75%),
-      linear-gradient(180deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,0) 22%,rgba(5,5,5,0) 50%,rgba(5,5,5,.85) 100%)}
+      linear-gradient(90deg,rgba(5,5,5,.78) 0%,rgba(5,5,5,.45) 45%,rgba(5,5,5,0) 75%),
+      linear-gradient(180deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,0) 20%,rgba(5,5,5,.35) 42%,rgba(5,5,5,.88) 70%,rgba(5,5,5,.96) 100%)}
     .grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
     @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
     .hero-copy{position:relative;z-index:2;width:min(1400px,100% - 40px);margin:0 auto;padding:0 0 clamp(70px,11vh,130px)}
-    .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(3rem,8.6vw,9.4rem);line-height:.9;letter-spacing:-.02em;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+    .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(3rem,8.6vw,9.4rem);line-height:.9;letter-spacing:-.02em;text-shadow:0 2px 6px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.6)}
     .hero h1 .hl{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
     .hero h1 .hl>span{display:inline-block;animation:rise 1.5s var(--ease) both}
     .hero h1 .hl2>span{animation-delay:.25s}
     .hero h1 .hl3>span{animation-delay:.5s}
-    .hero h1 .hl3 em{font-style:italic;font-weight:500}
+    .hero h1 .hl3 em{font-style:italic;font-weight:600}
+    .hero-gold{color:#F4D58A}
+    .hero-kicker{display:inline-flex;align-items:center;gap:14px;font:700 .86rem/1.2 var(--body);letter-spacing:.3em;text-transform:uppercase;color:#F4D58A;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+    .hero-kicker::before{content:"";width:44px;height:2px;background:#F4D58A}
+    .hero-sub{text-shadow:0 2px 12px rgba(0,0,0,.8)}
     @keyframes rise{from{transform:translateY(105%) rotate(2deg);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
     .hero-sub{margin-top:26px;font:500 clamp(1.05rem,1.6vw,1.35rem)/1.4 var(--body);color:rgba(244,239,230,.86);max-width:36ch;animation:fadeUp 1.4s .95s var(--ease) both}
     .hero .btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;animation:fadeUp 1.4s 1.2s var(--ease) both}
@@ -117,25 +121,21 @@
       .hero h1{font-size:clamp(2.2rem,10.4vw,4.4rem)}
       .hero .btn-row{flex-direction:column;align-items:stretch;max-width:340px}
       .scroll-cue{display:none}
-      .hero-eyebrow{display:none}
-      .hero h1{margin-top:0!important}
+      .hero h1{margin-top:16px!important}
+      .hero-kicker{font-size:.74rem;letter-spacing:.24em;gap:10px}
+      .hero-kicker::before{width:28px}
+      .hero-copy{padding-bottom:56px}
     }
 
-    /* ===== STATEMENT: words light up as you scroll ===== */
-    .statement{position:relative}
-    .fx .statement{height:220vh}
-    .statement-stick{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .fx .statement-stick{position:sticky;top:0;height:100vh;height:100svh}
-    .statement-stick::before{content:"";position:absolute;width:120vmax;height:120vmax;border-radius:50%;background:radial-gradient(circle,rgba(226,184,102,.16),rgba(226,184,102,0) 60%);transform:scale(var(--glow,.4));transition:transform .2s linear}
-    .statement p{position:relative;width:min(1200px,100% - 40px);text-align:center;font:600 clamp(2.8rem,8vw,8.2rem)/.98 var(--display);letter-spacing:-.015em}
-    .statement .g{color:var(--gold)}
-    .fx .statement .w{color:rgba(244,239,230,.12);transition:color .35s,text-shadow .35s}
-    .fx .statement .w.lit{color:var(--text)}
-    .fx .statement .w.lit.g{color:var(--gold);text-shadow:0 0 40px rgba(226,184,102,.35)}
-    .statement small{position:absolute;bottom:9vh;left:0;right:0;text-align:center}
-
+    /* ===== STATEMENT: one big line, readable straight away ===== */
+    .statement{position:relative;padding:clamp(90px,12vw,170px) 0 clamp(20px,4vw,50px);text-align:center;overflow:hidden}
+    .statement{background:radial-gradient(ellipse 55% 60% at 50% 60%,rgba(226,184,102,.13),rgba(226,184,102,0) 70%)}
+    .statement .m{display:none}
+    @media (max-width:700px){.statement h2{font-size:clamp(2.4rem,11.5vw,3.6rem);line-height:1.02}.statement .m{display:inline}}
+    .statement h2{position:relative;width:min(1200px,100% - 40px);margin:0 auto;font:600 clamp(2.6rem,7.6vw,8rem)/1 var(--display);letter-spacing:-.015em}
+    .statement h2 em{font-style:italic;font-weight:500}
     /* ===== REEL ===== */
-    .reel{position:relative;padding:clamp(80px,12vw,160px) 0 clamp(60px,8vw,110px)}
+    .reel{position:relative;padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px)}
     .reel-head{text-align:center;margin-bottom:clamp(34px,5vw,64px)}
     .reel-head h2{margin-top:18px;font-size:clamp(2.6rem,6.6vw,6.6rem)}
     .reel-head h2 em{font-style:italic;font-weight:500}
@@ -473,11 +473,11 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <span class="grain" aria-hidden="true"></span>
     <div class="hero-copy">
-      <span class="eyebrow hero-eyebrow" style="animation:fadeUp 1.2s .1s both">Customer Experience Workshops &amp; Breakouts</span>
+      <span class="hero-kicker" style="animation:fadeUp 1.2s .1s both">Customer Experience Speaker</span>
       <h1 style="margin-top:22px">
         <span class="hl hl1"><span>Keep your customers.</span></span>
         <span class="hl hl2"><span>Protect their trust.</span></span>
-        <span class="hl hl3"><span class="gold"><em>Calm the escalations.</em></span></span>
+        <span class="hl hl3"><span class="hero-gold"><em>Calm the escalations.</em></span></span>
       </h1>
       <p class="hero-sub">Stay composed when people get under your skin.</p>
       <div class="btn-row">
@@ -490,9 +490,7 @@
 
   <!-- 2. ONE BIG LINE: lights up word by word as you scroll -->
   <section class="statement" id="statement" aria-label="The idea">
-    <div class="statement-stick">
-      <p data-words>The bigger the <span class="g">reaction,</span> the bigger the <span class="g">blind spot.</span></p>
-    </div>
+    <h2 class="split rv"><span class="ln"><span>The bigger<br class="m"> the reaction,</span></span><span class="ln"><span>the bigger<br class="m"> the <em class="gold">blind spot.</em></span></span></h2>
   </section>
 
   <!-- 3. SHOWREEL -->
@@ -892,26 +890,12 @@
     document.querySelectorAll('.count[data-to]').forEach(function(el){ el.textContent='0'; cio.observe(el); });
     cio.observe(document.getElementById('meter'));
 
-    /* ----- scroll-driven pieces: words lighting up, parallax, drifting photo rows, the reel screen growing ----- */
-    var words=[];
-    var wp=document.querySelector('[data-words]');
-    (function split(node){
-      Array.prototype.slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){ var f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(t)); return; } var s=document.createElement('span'); s.className='w'+(node.classList&&node.classList.contains('g')?' g':''); s.textContent=t; words.push(s); f.appendChild(s); }); node.replaceChild(f,n); }
-        else split(n);
-      });
-    })(wp);
-    var statement=document.getElementById('statement'), stick=statement.querySelector('.statement-stick');
+    /* ----- scroll-driven pieces: parallax, drifting photo rows, the reel screen growing ----- */
     var screen=document.getElementById('reelScreen');
     var par=document.querySelectorAll('[data-parallax]'), rows=document.querySelectorAll('[data-drift]');
-    function prog(el){ var r=el.getBoundingClientRect(), h=window.innerHeight; return Math.max(0,Math.min(1,-r.top/(r.height-h))); }
-    var ticking=false;
+        var ticking=false;
     function scrollFrame(){
       ticking=false; var h=window.innerHeight;
-      /* statement */
-      var p=prog(statement), lit=Math.floor(p*1.25*(words.length+1));
-      words.forEach(function(w,i){ w.classList.toggle('lit',i<lit); });
-      stick.style.setProperty('--glow',(0.4+p*0.9).toFixed(3));
       /* reel screen grows to full as it centres */
       var r=screen.getBoundingClientRect(), c=1-Math.min(1,Math.abs((r.top+r.height/2)-h/2)/(h*0.9));
       screen.style.setProperty('--s',(0.84+0.16*c).toFixed(3));
