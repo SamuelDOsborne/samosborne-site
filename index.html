@@ -212,19 +212,6 @@
     .vid b small{display:block;margin-top:6px;font:500 .66rem/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
     @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:0 20px 10px;scrollbar-width:none}.vid{scroll-snap-align:center}.quote:nth-child(even){text-align:left}.quote:nth-child(even)::before{left:-.06em;right:auto}}
 
-    /* ===== EYE STORY ===== */
-    .eye{position:relative}
-    .fx .eye{height:300vh}
-    .eye-stick{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:70px;align-items:center;justify-content:center;text-align:center;padding:140px 0}
-    .fx .eye-stick{position:sticky;top:0;height:100vh;height:100svh;padding:0;gap:0}
-    .eye-img{position:absolute;inset:0;background:url('images/eyeball.webp') center/cover no-repeat;transform:scale(var(--z,1.6));opacity:var(--o,.35);filter:saturate(1.1)}
-    .eye-stick::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(5,5,5,.35),rgba(5,5,5,.92) 70%)}
-    .eye-line{position:relative;z-index:2;width:min(1100px,100% - 40px);font:600 clamp(2.4rem,6.4vw,6.4rem)/1 var(--display)}
-    .fx .eye-line{position:absolute;opacity:0;transform:translateY(40px);filter:blur(12px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
-    .fx .eye-line.on{opacity:1;transform:none;filter:none}
-    .eye-line em{font-style:italic;font-weight:500}
-    .eye-line .more{display:inline-flex;margin-top:34px;font:600 .78rem/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:8px}
-
     /* ===== PHOTO STRIP ===== */
     .strip{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
     .strip-head{width:min(1280px,100% - 40px);margin:0 auto clamp(30px,4vw,54px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -621,17 +608,9 @@
     </div>
   </section>
 
-  <!-- 8. THE EYE: Sam's story in three lines, zooming out of the eye -->
-  <section class="eye" id="about" aria-label="Sam's story">
-    <div class="eye-stick">
-      <div class="eye-img" aria-hidden="true"></div>
-      <p class="eye-line">A piece of metal tore through <em class="gold">his left eye.</em></p>
-      <p class="eye-line">His eyesight recovered.</p>
-      <p class="eye-line">His relationship with <em class="gold">perception</em> did not.<br><a class="more" href="/about">Sam&rsquo;s story</a></p>
-    </div>
-  </section>
 
-  <!-- 9. PHOTOS: two film strips sliding in opposite directions -->
+  <!-- 8. PHOTOS: two film strips sliding in opposite directions -->
+  <span id="about"></span>
   <section class="strip" id="photos" aria-label="Photos of Sam Osborne">
     <div class="strip-head">
       <h2 class="display split rv"><span class="ln"><span>On stage.</span></span><span class="ln"><span class="gold"><em>Off stage.</em></span></span></h2>
@@ -653,11 +632,10 @@
       <img src="images/opt/sam-osborne-grey-suit.jpg" alt="Sam Osborne in a grey suit" loading="lazy">
       <img src="images/opt/sam-osborne-with-dad.jpg" alt="Sam Osborne with his dad" loading="lazy">
       <img src="images/opt/sam-osborne-wing-chun.jpg" alt="Sam Osborne at Wing Chun" loading="lazy">
-      <img src="images/opt/sam-osborne-eye-photo.jpg" alt="Sam Osborne holding a photo of his eye" loading="lazy">
     </div>
   </section>
 
-  <!-- 10. FORMATS & FEES -->
+  <!-- 9. FORMATS & FEES -->
   <section class="formats" id="speaking" aria-label="Formats and fees">
     <span id="fees"></span>
     <div class="wrap">
@@ -692,7 +670,7 @@
     </div>
   </section>
 
-  <!-- 11. PLANNERS + ONE-SHEET -->
+  <!-- 10. PLANNERS + ONE-SHEET -->
   <section id="onesheet" aria-label="For planners">
     <div class="doors">
       <a class="door rv rv-l" href="/planners">
@@ -716,7 +694,7 @@
     </div>
   </section>
 
-  <!-- 12. CONTACT -->
+  <!-- 11. CONTACT -->
   <section class="contact" id="contact" aria-label="Check availability">
     <img class="poster" src="images/opt/sam-osborne-room-still.jpg" alt="" loading="lazy" decoding="async">
     <div class="loop" data-loop="video/sam-room-d.mp4"></div>
@@ -914,7 +892,7 @@
     document.querySelectorAll('.count[data-to]').forEach(function(el){ el.textContent='0'; cio.observe(el); });
     cio.observe(document.getElementById('meter'));
 
-    /* ----- scroll-driven pieces: words lighting up, the eye zoom, parallax, drifting photo rows, the reel screen growing ----- */
+    /* ----- scroll-driven pieces: words lighting up, parallax, drifting photo rows, the reel screen growing ----- */
     var words=[];
     var wp=document.querySelector('[data-words]');
     (function split(node){
@@ -924,7 +902,6 @@
       });
     })(wp);
     var statement=document.getElementById('statement'), stick=statement.querySelector('.statement-stick');
-    var eye=document.getElementById('about'), eyeImg=eye.querySelector('.eye-img'), eyeLines=eye.querySelectorAll('.eye-line');
     var screen=document.getElementById('reelScreen');
     var par=document.querySelectorAll('[data-parallax]'), rows=document.querySelectorAll('[data-drift]');
     function prog(el){ var r=el.getBoundingClientRect(), h=window.innerHeight; return Math.max(0,Math.min(1,-r.top/(r.height-h))); }
@@ -935,12 +912,6 @@
       var p=prog(statement), lit=Math.floor(p*1.25*(words.length+1));
       words.forEach(function(w,i){ w.classList.toggle('lit',i<lit); });
       stick.style.setProperty('--glow',(0.4+p*0.9).toFixed(3));
-      /* eye */
-      var q=prog(eye);
-      eyeImg.style.setProperty('--z',(1.7-q*0.7).toFixed(3));
-      eyeImg.style.setProperty('--o',(0.25+q*0.5).toFixed(3));
-      var step=q<0.3?0:q<0.62?1:2;
-      eyeLines.forEach(function(l,i){ l.classList.toggle('on',i===step); });
       /* reel screen grows to full as it centres */
       var r=screen.getBoundingClientRect(), c=1-Math.min(1,Math.abs((r.top+r.height/2)-h/2)/(h*0.9));
       screen.style.setProperty('--s',(0.84+0.16*c).toFixed(3));
