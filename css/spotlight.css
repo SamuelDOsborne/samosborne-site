@@ -123,6 +123,3 @@ body.spotlight .sp-hero-in { animation: spHeroSoft 1.4s cubic-bezier(.22,.61,.36
 body.spotlight h1, body.spotlight h2, body.spotlight h3, body.spotlight blockquote, body.spotlight q, body.spotlight [class*="quote"], body.spotlight .principle { text-wrap: balance; }
 body.spotlight p, body.spotlight li { text-wrap: pretty; }
 
-/* 8 menu links: tighten the desktop menu on laptop widths so it fits before the hamburger takes over */
-@media (min-width: 1241px) and (max-width: 1440px) { .nav-links, .sitenav .sitenav-links { gap: 12px !important; font-size: 13px !important; } .nav-inner, .sitenav .sitenav-inner { gap: 14px !important; } .nav-right, .sitenav .sitenav-right { gap: 14px !important; } .nav-cta, .sitenav .sitenav-cta { letter-spacing: .12em !important; } .brand-tag { letter-spacing: .1em !important; } .nav-brand, .sitenav .sitenav-brand { gap: .5em !important; } }
-@media (min-width: 1241px) and (max-width: 1299px) { .nav-links, .sitenav .sitenav-links { gap: 9px !important; font-size: 12.5px !important; } .brand-tag { font-size: 8.5px !important; } }
