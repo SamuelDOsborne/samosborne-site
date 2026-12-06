@@ -44,6 +44,7 @@
     body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
     img,video{display:block;max-width:100%}
     a{color:inherit}
+    span.gold,em.gold{padding:.06em .12em .24em;margin:-.06em -.12em -.24em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
     .gold{background:var(--goldtext);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s ease-in-out infinite}
     @keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
     .eyebrow{display:inline-block;font:600 .74rem/1 var(--body);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
@@ -189,9 +190,9 @@
     .logos .eyebrow{display:block;text-align:center;margin-bottom:26px}
     .logo-grid{width:min(1340px,100% - 40px);margin:0 auto}
     .logo-grid ul{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(26px,4vw,50px) clamp(30px,3vw,46px);list-style:none}
-    .logo-grid img{height:clamp(34px,3.6vw,48px);width:auto;max-width:160px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.75}
+    .logo-grid img{height:var(--h,52px);width:auto;max-width:none;object-fit:contain;filter:grayscale(1) brightness(0) invert(1);opacity:.75}
     .logo-grid .txt{font:600 1.05rem/1.15 var(--display);opacity:.8;text-align:center;max-width:12em}
-    @media (max-width:600px){.logo-grid ul{gap:26px 30px}.logo-grid img{height:30px;max-width:120px}}
+    @media (max-width:600px){.logo-grid ul{gap:24px 28px}.logo-grid img{height:calc(var(--h,52px) * .66)}.logo-grid .txt{font-size:.9rem}}
 
     /* ===== QUOTES ===== */
     .quotes{padding:clamp(90px,13vw,180px) 0 clamp(40px,6vw,80px)}
@@ -547,15 +548,15 @@
     <span class="eyebrow">Spoken for</span>
     <div class="logo-grid">
       <ul>
-        <li><img src="images/logos/ccal.png" alt="College of Community Association Lawyers" loading="lazy"></li>
-        <li><img src="images/logos/scfia.png" alt="SCFIA" loading="lazy"></li>
-        <li><img src="images/logos/english-australia.png" alt="English Australia" loading="lazy"></li>
-        <li><img src="images/logos/cai.png" alt="Community Associations Institute" loading="lazy"></li>
+        <li><img src="images/logos/ccal.png" style="--h:64px" alt="College of Community Association Lawyers" loading="lazy"></li>
+        <li><img src="images/logos/scfia.png" style="--h:66px" alt="SCFIA" loading="lazy"></li>
+        <li><img src="images/logos/english-australia.png" style="--h:64px" alt="English Australia" loading="lazy"></li>
+        <li><img src="images/logos/cai.png" style="--h:54px" alt="Community Associations Institute" loading="lazy"></li>
         <li class="txt">Strata Community Association Victoria</li>
-        <li><img src="images/logos/victoria-university.png" alt="Victoria University" loading="lazy"></li>
-        <li><img src="images/logos/abwa.png" alt="American Business Women's Association" loading="lazy"></li>
-        <li><img src="images/logos/glendale-college.png" alt="Glendale Community College" loading="lazy"></li>
-        <li><img src="images/logos/hispanic-business-network.png" alt="Hispanic Business Network" loading="lazy"></li>
+        <li><img src="images/logos/victoria-university.png" style="--h:50px" alt="Victoria University" loading="lazy"></li>
+        <li><img src="images/logos/abwa.png" style="--h:44px" alt="American Business Women's Association" loading="lazy"></li>
+        <li><img src="images/logos/glendale-college.png" style="--h:50px" alt="Glendale Community College" loading="lazy"></li>
+        <li><img src="images/logos/hispanic-business-network.png" style="--h:66px" alt="Hispanic Business Network" loading="lazy"></li>
       </ul>
     </div>
   </section>
