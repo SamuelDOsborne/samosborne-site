@@ -98,13 +98,13 @@
     @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
     .hero-copy{position:relative;z-index:2;width:min(1400px,100% - 40px);margin:0 auto;text-align:center;padding:0 0 clamp(70px,11vh,130px)}
     .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(3rem,8.6vw,9.4rem);line-height:.9;letter-spacing:-.02em;text-shadow:0 2px 6px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.6)}
-    .hero h1 .hl{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
+    .hero h1 .hl{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.16em;white-space:nowrap}
     .hero h1 .hl>span{display:inline-block;animation:rise 1.5s var(--ease) both}
     .hero h1 .hl2>span{animation-delay:.25s}
     .hero h1 .hl3>span{animation-delay:.3s}
     .hero h1 .hl3 em{font-style:italic;font-weight:600}
     .hero-gold{color:#F4D58A}
-    .hero-kicker{display:inline-flex;align-items:center;gap:14px;font:700 .86rem/1.2 var(--body);letter-spacing:.3em;text-transform:uppercase;color:#F4D58A;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+    .hero-kicker{display:inline-flex;align-items:center;gap:14px;font:700 clamp(1rem,1.25vw,1.3rem)/1.2 var(--body);letter-spacing:.28em;text-transform:uppercase;color:#F4D58A;text-shadow:0 2px 10px rgba(0,0,0,.8)}
     .hero-kicker{flex-direction:column;gap:14px}
     .hero-kicker::after{content:"";width:48px;height:1px;background:rgba(244,213,138,.7)}
     .hero-sub{text-shadow:0 2px 12px rgba(0,0,0,.8)}
@@ -124,7 +124,7 @@
       .hero-sub{font-size:1.3rem}
       .scroll-cue{display:none}
       .hero h1{margin-top:16px!important}
-      .hero-kicker{font-size:.74rem;letter-spacing:.24em;gap:10px}
+      .hero-kicker{font-size:.9rem;letter-spacing:.22em;gap:10px}
       .hero-copy{padding-bottom:56px}
     }
 
@@ -165,11 +165,11 @@
     @media (max-width:860px){.demo-grid{grid-template-columns:1fr}.demo::before{background:linear-gradient(180deg,rgba(5,5,5,.9),rgba(5,5,5,.75))}.meter{margin-top:20px}}
 
     /* ===== BIG STAT ===== */
-    .stat{position:relative;min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
+    .stat{position:relative;min-height:92vh;padding:120px 0 90px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate}
     .stat .loop,.stat .loop video,.stat .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
     .stat .loop{opacity:0;transition:opacity 1.2s}.stat .loop.on{opacity:1}
     .stat::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(5,5,5,.55),rgba(5,5,5,.92) 75%)}
-    .stat-num{display:inline-block;padding:.08em .06em .02em;font:600 clamp(7.5rem,30vw,24rem)/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+    .stat-num{display:inline-block;padding:.08em .06em .02em;font:600 clamp(6.5rem,min(30vw,36vh),22rem)/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
     .stat-num .pct{font-size:.42em;vertical-align:top;line-height:1.3;margin-left:.04em}
     .stat h2{margin-top:10px;font:500 clamp(1.8rem,4.2vw,3.8rem)/1.05 var(--display);font-style:italic}
     .stat .small{margin-top:20px;font:500 .74rem/1.6 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
@@ -197,15 +197,18 @@
     .quote cite span{display:block;color:var(--muted);font-weight:500;letter-spacing:.14em}
     .vids-head{text-align:center;margin-bottom:28px}
     .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);width:min(1280px,100% - 40px);margin:0 auto}
-    .vid{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;cursor:pointer;border:0;background:#000;color:var(--text);text-align:left}
+    .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;cursor:pointer;border:0;background:#000;color:var(--text);text-align:left}
     .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.7) saturate(.9)}
     .vid:hover img{transform:scale(1.07);filter:brightness(.85)}
     .vid::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
     .vid .pi{position:absolute;z-index:2;top:18px;right:18px;width:54px;height:54px;border-radius:50%;background:var(--goldtext);display:grid;place-items:center}
     .vid .pi svg{width:18px;height:18px;margin-left:3px;fill:#1a1206}
     .vid b{position:absolute;z-index:2;left:20px;right:20px;bottom:18px;font:600 1.6rem/1.05 var(--display)}
+    .player{position:absolute;inset:0;z-index:5;width:100%;height:100%;border:0;background:#000}
+    .playing{cursor:default}
+    .playing::after,.playing .play,.playing .play-label,.playing .pi,.playing b{display:none}
     .vid b small{display:block;margin-top:6px;font:500 .66rem/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft)}
-    @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:0 20px 10px;scrollbar-width:none}.vid{scroll-snap-align:center}.quote:nth-child(even){text-align:left}.quote:nth-child(even)::before{left:-.06em;right:auto}}
+    @media (max-width:760px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:0 20px 10px;scrollbar-width:none}.vid{scroll-snap-align:center}.quote:nth-child(even){text-align:left}.quote:nth-child(even)::before{left:-.06em;right:auto}}
 
     /* ===== PHOTO STRIP ===== */
     .strip{padding:clamp(80px,10vw,140px) 0;overflow:hidden}
@@ -281,11 +284,6 @@
     footer .attr{margin-top:14px;font-size:.74rem;opacity:.8}
 
     /* video popup */
-    .vbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:20px}
-    .vbox[hidden]{display:none}
-    .vbox-frame{width:min(1280px,100%);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
-    .vbox-frame iframe{width:100%;height:100%;border:0}
-    .vbox-close{position:absolute;top:16px;right:20px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.8rem;cursor:pointer}
 
     /* scroll reveals (only when JS + motion allowed) */
     .rv-on .rv{opacity:0;transform:translateY(50px);filter:blur(10px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
@@ -476,7 +474,7 @@
       <p class="hero-sub">Workshops and breakouts for <span style="white-space:nowrap">client-facing</span> teams who need to stay composed when people get under their skin</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="#contact">Check Availability</a>
-        <a class="btn btn-ghost" href="#reel" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 7.8v8.4l6.6-4.2z" fill="currentColor"/></svg>Watch Showreel</a>
+        <a class="btn btn-ghost" href="#reel" id="heroReel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 7.8v8.4l6.6-4.2z" fill="currentColor"/></svg>Watch Showreel</a>
       </div>
     </div>
     <span class="scroll-cue" aria-hidden="true">Scroll</span>
@@ -578,21 +576,21 @@
     </div>
     <div class="vids-head"><span class="eyebrow rv">Hear it from them</span></div>
     <div class="vids">
-      <button class="vid rv" type="button" data-stream="16b06040a73f6acf4daa43f9e0458e39" data-title="Trisha Graham on Sam Osborne">
+      <div class="vid rv" role="button" tabindex="0" data-stream="16b06040a73f6acf4daa43f9e0458e39" data-title="Trisha Graham on Sam Osborne">
         <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/16b06040a73f6acf4daa43f9e0458e39/thumbnails/thumbnail.jpg" alt="" loading="lazy">
         <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
         <b>Trisha Graham<small>Morningstar Retirement</small></b>
-      </button>
-      <button class="vid rv" type="button" data-stream="abaa78dcf8e735558b3bfb1d1e01d727" data-title="Kevin Husted on Sam Osborne">
+      </div>
+      <div class="vid rv" role="button" tabindex="0" data-stream="abaa78dcf8e735558b3bfb1d1e01d727" data-title="Kevin Husted on Sam Osborne">
         <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/abaa78dcf8e735558b3bfb1d1e01d727/thumbnails/thumbnail.jpg" alt="" loading="lazy">
         <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
         <b>Kevin Husted<small>Advisor Health Benefits Group</small></b>
-      </button>
-      <button class="vid rv" type="button" data-stream="ce2c6c70c0c037142f57452ce26c22a8" data-title="Adam Sokolic on Sam Osborne">
+      </div>
+      <div class="vid rv" role="button" tabindex="0" data-stream="ce2c6c70c0c037142f57452ce26c22a8" data-title="Adam Sokolic on Sam Osborne">
         <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/ce2c6c70c0c037142f57452ce26c22a8/thumbnails/thumbnail.jpg" alt="" loading="lazy">
         <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
         <b>Adam Sokolic<small>Bluespring Wealth Partners</small></b>
-      </button>
+      </div>
     </div>
   </section>
 
@@ -741,10 +739,6 @@
     </div>
   </footer>
 
-  <div class="vbox" id="vbox" role="dialog" aria-modal="true" aria-label="Video" hidden>
-    <button class="vbox-close" type="button" aria-label="Close video">&times;</button>
-    <div class="vbox-frame"></div>
-  </div>
   <script>
   (function(){
     /* ----- nav ----- */
@@ -786,22 +780,29 @@
     });
     ['name','email'].forEach(function(id){ var el=document.getElementById(id); el.addEventListener('input',function(){ el.classList.remove('error'); }); });
 
-    /* ----- video popup (Cloudflare Stream) ----- */
-    var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/';
-    var vbox=document.getElementById('vbox'), frame=vbox.querySelector('.vbox-frame'), last=null;
-    function openV(id,title){
-      last=document.activeElement;
-      frame.innerHTML='<iframe src="'+STREAM+id+'/iframe?autoplay=true" title="'+(title||'Video')+'" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-      vbox.hidden=false; document.body.style.overflow='hidden'; vbox.querySelector('.vbox-close').focus();
+    /* ----- videos play right where they are (Cloudflare Stream player swapped in on click) ----- */
+    var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/', current=null;
+    function playHere(box){
+      if(box.classList.contains('playing')) return;
+      if(current&&current!==box) stopHere(current);
+      var f=document.createElement('iframe'); f.className='player';
+      f.src=STREAM+box.getAttribute('data-stream')+'/iframe?autoplay=true&preload=auto';
+      f.title=box.getAttribute('data-title')||'Video';
+      f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
+      box.appendChild(f); box.classList.add('playing'); box.removeAttribute('role'); box.removeAttribute('tabindex');
+      var bg=box.querySelector('.loop video'); if(bg) bg.pause();
+      current=box;
     }
-    function closeV(){ vbox.hidden=true; frame.innerHTML=''; document.body.style.overflow=''; if(last) last.focus(); }
-    vbox.querySelector('.vbox-close').addEventListener('click',closeV);
-    vbox.addEventListener('click',function(e){ if(e.target===vbox) closeV(); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!vbox.hidden) closeV(); });
+    function stopHere(box){ var f=box.querySelector('.player'); if(f) f.remove(); box.classList.remove('playing'); box.setAttribute('role','button'); box.setAttribute('tabindex','0'); }
     document.querySelectorAll('[data-stream]').forEach(function(b){
-      function go(e){ e.preventDefault(); openV(b.getAttribute('data-stream'),b.getAttribute('data-title')); }
+      function go(e){ if(b.classList.contains('playing')) return; e.preventDefault(); playHere(b); }
       b.addEventListener('click',go);
-      if(b.getAttribute('role')==='button') b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') go(e); });
+      b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') go(e); });
+    });
+    /* hero "Watch Showreel": glide down to the reel and start it there */
+    document.getElementById('heroReel').addEventListener('click',function(e){
+      e.preventDefault(); var sc=document.getElementById('reelScreen');
+      sc.scrollIntoView({behavior:'smooth',block:'center'}); playHere(sc);
     });
 
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
