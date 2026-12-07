@@ -498,11 +498,11 @@
       <span class="eyebrow rv">Watch the Reel</span>
       <h2 class="display split rv"><span class="ln"><span>He doesn&rsquo;t talk about composure.</span></span><span class="ln"><span class="gold"><em>He shows it.</em></span></span></h2>
     </div>
-    <div class="screen" id="reelScreen" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel" role="button" tabindex="0" aria-label="Play the speaker reel, 2 minutes 49 seconds, with sound">
-      <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/5fbe6dc81b04702d48532c37cac6b9f7/thumbnails/thumbnail.jpg?time=48s&amp;height=720" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='images/opt/sam-osborne-on-stage.jpg'">
+    <div class="screen" id="reelScreen" data-youtube="TCNPbyjIv8U" data-title="Customer Experience Speaker | Sam Osborne" role="button" tabindex="0" aria-label="Play the speaker reel, 3 minutes 58 seconds, with sound">
+      <img src="https://i.ytimg.com/vi/TCNPbyjIv8U/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='images/opt/sam-osborne-on-stage.jpg'">
       <div class="loop" data-loop="video/sam-stage-vest.mp4"></div>
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
-      <span class="play-label" aria-hidden="true">Play the reel <span>&middot; 2:49 &middot; sound on</span></span>
+      <span class="play-label" aria-hidden="true">Play the reel <span>&middot; 3:58 &middot; sound on</span></span>
     </div>
   </section>
 
@@ -785,13 +785,14 @@
     });
     ['name','email'].forEach(function(id){ var el=document.getElementById(id); el.addEventListener('input',function(){ el.classList.remove('error'); }); });
 
-    /* ----- videos play right where they are (Cloudflare Stream player swapped in on click) ----- */
+    /* ----- videos play right where they are (Cloudflare Stream or YouTube player swapped in on click) ----- */
     var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/', current=null;
     function playHere(box){
       if(box.classList.contains('playing')) return;
       if(current&&current!==box) stopHere(current);
       var f=document.createElement('iframe'); f.className='player';
-      f.src=STREAM+box.getAttribute('data-stream')+'/iframe?autoplay=true&preload=auto';
+      var yt=box.getAttribute('data-youtube');
+      f.src=yt?'https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0&modestbranding=1&playsinline=1':STREAM+box.getAttribute('data-stream')+'/iframe?autoplay=true&preload=auto';
       f.title=box.getAttribute('data-title')||'Video';
       f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
       box.appendChild(f); box.classList.add('playing'); box.removeAttribute('role'); box.removeAttribute('tabindex');
@@ -799,7 +800,7 @@
       current=box;
     }
     function stopHere(box){ var f=box.querySelector('.player'); if(f) f.remove(); box.classList.remove('playing'); box.setAttribute('role','button'); box.setAttribute('tabindex','0'); }
-    document.querySelectorAll('[data-stream]').forEach(function(b){
+    document.querySelectorAll('[data-stream],[data-youtube]').forEach(function(b){
       function go(e){ if(b.classList.contains('playing')) return; e.preventDefault(); playHere(b); }
       b.addEventListener('click',go);
       b.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') go(e); });
