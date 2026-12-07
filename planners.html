@@ -45,13 +45,13 @@ main { padding-top: 56px; }
 .pl-hero .pl-lede { max-width: 640px; margin: 0 auto 30px; font-size: 18px; color: rgba(255,255,255,.78); }
 
 
-/* Cinematic hero: the homepage hero's background video (the speaker showreel on YouTube, muted and looping),
+/* Cinematic hero: the homepage hero's background video (self-hosted Sam-only clips, straight cuts),
    letterbox curtain that opens on load, slow push-in, film grain, copy over a dark wash */
 .pl-hero.cine-hero { position: relative; min-height: calc(100vh - 76px); min-height: calc(100svh - 76px); display: flex; align-items: center; justify-content: center; padding: 90px 0; overflow: hidden; background: #000; isolation: isolate; }
 .cine-hero .ch-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .cine-hero .ch-media img, .cine-hero .ch-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cine-hero .ch-media .yt-bg { opacity: 0; transition: opacity 1.2s ease; }
-.cine-hero .ch-media .yt-bg.on { opacity: 1; }
+.cine-hero .ch-media video { opacity: 0; }
+.cine-hero .ch-media video.on { opacity: 1; }
 .cine-hero .ch-push { position: absolute; inset: 0; animation: chPush 26s cubic-bezier(.2,.6,.3,1) forwards; }
 @keyframes chPush { from { transform: scale(1); } to { transform: scale(1.08); } }
 .cine-hero .ch-wash { position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -189,9 +189,11 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 
 <!-- HERO -->
 <section class="pl-hero cine-hero" id="hero">
-  <!-- Background video: the speaker showreel on YouTube, muted and looping (same as the homepage hero). Still image shows until the video starts. -->
+  <!-- Background video: the homepage hero's self-hosted Sam-only clips from /video (no Dave Graf footage), straight cuts. Still image shows until the video starts. -->
   <div class="ch-media" aria-hidden="true"><div class="ch-push">
     <img src="/images/opt/sam-osborne-closeup-still.jpg" alt="" fetchpriority="high">
+    <video muted playsinline preload="auto" tabindex="-1"></video>
+    <video muted playsinline preload="auto" tabindex="-1"></video>
   </div></div>
   <span class="ch-wash" aria-hidden="true"></span>
   <span class="ch-grain" aria-hidden="true"></span>
@@ -342,23 +344,44 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   </div>
 </footer>
 
-<script src="/js/yt-bg.js"></script>
 <script>
-/* Cinematic hero: the speaker showreel (YouTube), muted and looping behind the copy */
+/* Cinematic hero: cycle the homepage hero's clips with straight cuts (two players, the next one preloaded) */
 (function(){
-  var hero=document.getElementById('hero'); if(!hero||!window.ytBg) return;
+  var hero=document.getElementById('hero'); if(!hero) return;
   var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData=navigator.connection && navigator.connection.saveData;
   if(reduce||saveData) return;
-  var push=hero.querySelector('.ch-push'), paused=false, started=false;
-  var yt=ytBg(push,'z-TtqL_fsKE',{onPlaying:function(){ started=true; }});
-  if(!yt) return;
+  var narrow=window.matchMedia && matchMedia('(max-width: 700px)').matches;
+  /* same clips and phone framing as the homepage hero (index.html #heroVid), minus sam-horseshoe (cut from the Composure showreel) */
+  var clips=[
+    {src:'/video/sam-closeup.mp4',end:5.4,mpos:'10% 40%'},
+    {src:'/video/sam-crowd.mp4',end:2.75,mpos:'0% 50%'},
+    {src:'/video/sam-boardroom.mp4',end:3.2,mpos:'45% 50%'},
+    {src:'/video/sam-stage-vest.mp4',end:7.4,mpos:'40% 50%'},
+    {src:'/video/sam-banquet-mic.mp4',end:4.1,mpos:'45% 50%'},
+    {src:'/video/sam-room-volunteer.mp4',end:3.35,mpos:'10% 40%'},
+    {src:'/video/sam-vest.mp4',end:6.1,mpos:'18% 40%'},
+    {src:'/video/sam-audience.mp4',end:8,mpos:'46% 30%'},
+    {src:'/video/sam-stage-wide.mp4',end:4.7,mpos:'45% 50%'},
+    {src:'/video/sam-stage-c.mp4',end:8,mpos:'50% 50%'}
+  ];
+  var v=hero.querySelectorAll('video'), cur=0, idx=0, timer=null, paused=false, started=false;
+  function load(el,c){ el.src=clips[c].src; el.style.objectPosition=narrow?clips[c].mpos:'50% 50%'; el.load(); }
+  function play(el){ var p=el.play(); if(p&&p.catch) p.catch(function(){}); }
+  function schedule(){ clearTimeout(timer); timer=setTimeout(cut, clips[idx].end*1000); }
+  function cut(){ if(paused) return;
+    var a=v[cur], b=v[1-cur]; idx=(idx+1)%clips.length;
+    b.currentTime=0; play(b); b.classList.add('on'); a.classList.remove('on'); a.pause();
+    load(a,(idx+1)%clips.length); cur=1-cur; schedule(); }
+  load(v[0],0); load(v[1],1);
+  v[0].addEventListener('playing',function once(){ v[0].removeEventListener('playing',once); v[0].classList.add('on'); started=true; schedule(); });
+  play(v[0]);
   var t=document.createElement('button'); t.type='button'; t.className='ch-pause'; t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); hero.appendChild(t);
   t.addEventListener('click',function(){ paused=!paused;
-    if(paused){ yt.pause(); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
-    else { yt.play(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
+    if(paused){ v[cur].pause(); clearTimeout(timer); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
+    else { play(v[cur]); schedule(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ if(paused||!started) return;
-    if(es[0].isIntersecting) yt.play(); else yt.pause(); },{threshold:0.05}).observe(hero);
+    if(es[0].isIntersecting){ play(v[cur]); schedule(); } else { v[cur].pause(); clearTimeout(timer); } },{threshold:0.05}).observe(hero);
 })();
 </script>
 <script src="/js/site-nav.js" defer></script>
