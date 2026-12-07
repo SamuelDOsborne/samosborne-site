@@ -92,6 +92,7 @@
     .hv-layer{position:absolute;inset:0;opacity:0}
     .hv-layer.on{opacity:1}
     .hv-layer video{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.06)}
+    .hero-vid .yt-bg{filter:saturate(1.08) contrast(1.06)}
     .hero-shade{position:absolute;inset:0;z-index:0;pointer-events:none;background:
       radial-gradient(90% 60% at 50% 72%,rgba(5,5,5,.6),rgba(5,5,5,0) 75%),
       linear-gradient(180deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,0) 20%,rgba(5,5,5,.35) 42%,rgba(5,5,5,.88) 70%,rgba(5,5,5,.96) 100%)}
@@ -471,8 +472,8 @@
   <!-- 1. HERO: full-screen video of Sam -->
   <section class="hero" id="top">
     <div class="hero-media" role="img" aria-label="Sam Osborne speaking on stage">
-      <!-- Background video: a sequence of self-hosted shots of Sam (muted). Opens on a close-up (sam-closeup.mp4) and the big ballroom audience (sam-crowd.mp4), both "once", then alternates Sam in different speaking situations. Shots change with straight cuts. The still (sam-osborne-closeup-still.jpg) shows until the video starts. -->
-      <div class="hero-vid" id="heroVid" aria-hidden="true" data-clips='[{"src":"video/sam-closeup.mp4","start":0,"end":5.4,"mpos":"10% 40%","once":true},{"src":"video/sam-crowd.mp4","start":0,"end":2.75,"mpos":"0% 50%","once":true},{"src":"video/sam-boardroom.mp4","start":0,"end":3.2,"mpos":"45% 50%"},{"src":"video/sam-horseshoe.mp4","start":0,"end":5.4,"pos":"30% 100%","mpos":"10% 40%"},{"src":"video/sam-stage-vest.mp4","start":0,"end":7.4,"mpos":"40% 50%"},{"src":"video/sam-banquet-mic.mp4","start":0,"end":4.1,"mpos":"45% 50%"},{"src":"video/sam-room-volunteer.mp4","start":0,"end":3.35,"mpos":"10% 40%"},{"src":"video/sam-vest.mp4","start":0,"end":6.1,"mpos":"18% 40%"},{"src":"video/sam-audience.mp4","start":0,"end":8,"pos":"100% 30%","mpos":"46% 30%"},{"src":"video/sam-stage-wide.mp4","start":0,"end":4.7,"mpos":"45% 50%"},{"src":"video/sam-stage-c.mp4","start":0,"end":8}]'></div>
+      <!-- Background video: the speaker showreel on YouTube, muted and looping. The still (sam-osborne-closeup-still.jpg) shows until the video starts. -->
+      <div class="hero-vid" id="heroVid" aria-hidden="true" data-yt-bg="z-TtqL_fsKE"></div>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
     <span class="grain" aria-hidden="true"></span>
@@ -498,8 +499,8 @@
       <span class="eyebrow rv">Watch the Reel</span>
       <h2 class="display split rv"><span class="ln"><span>He doesn&rsquo;t talk about composure.</span></span><span class="ln"><span class="gold"><em>He shows it.</em></span></span></h2>
     </div>
-    <div class="screen" id="reelScreen" data-youtube="TCNPbyjIv8U" data-title="Customer Experience Speaker | Sam Osborne" role="button" tabindex="0" aria-label="Play the speaker reel, 3 minutes 58 seconds, with sound">
-      <img src="https://i.ytimg.com/vi/TCNPbyjIv8U/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='images/opt/sam-osborne-on-stage.jpg'">
+    <div class="screen" id="reelScreen" data-youtube="z-TtqL_fsKE" data-title="Customer Experience Speaker | Sam Osborne" role="button" tabindex="0" aria-label="Play the speaker reel, 3 minutes 58 seconds, with sound">
+      <img src="https://i.ytimg.com/vi/z-TtqL_fsKE/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.src='images/opt/sam-osborne-on-stage.jpg'">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
       <span class="play-label" aria-hidden="true">Play the reel <span>&middot; 3:58 &middot; sound on</span></span>
     </div>
@@ -743,6 +744,7 @@
     </div>
   </footer>
 
+  <script src="js/yt-bg.js"></script>
   <script>
   (function(){
     /* ----- nav ----- */
@@ -814,37 +816,18 @@
     var saveData=navigator.connection&&navigator.connection.saveData;
     var hasIO='IntersectionObserver' in window;
 
-    /* ----- hero: a sequence of self-hosted shots of Sam, two <video>s taking turns with straight cuts ----- */
+    /* ----- hero: the speaker showreel (YouTube), muted and looping behind the copy ----- */
     (function heroVideo(){
       var box=document.getElementById('heroVid'), hero=document.querySelector('.hero');
-      if(!box||reduce||saveData) return;
-      var clips; try{ clips=JSON.parse(box.getAttribute('data-clips')); }catch(e){ return; }
-      clips=(clips||[]).filter(function(c){ return c.src; }); if(!clips.length) return;
-      var small=window.innerWidth<=980, slots=[], cur=0, idx=0, started=false, userPaused=false, switching=false;
-      function mk(){ var layer=document.createElement('div'); layer.className='hv-layer'; box.appendChild(layer);
-        var v=document.createElement('video'); v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); v.setAttribute('muted',''); v.preload='auto'; v.setAttribute('aria-hidden','true'); v.tabIndex=-1;
-        layer.appendChild(v); return {layer:layer,v:v,i:-1}; }
-      function play(v){ var r=v.play(); if(r&&r.catch) r.catch(function(){}); }
-      function load(slot,i){ var c=clips[i]; slot.i=i; slot.v.style.objectPosition=(small&&c.mpos)||c.pos||''; slot.v.src=c.src; slot.v.load();
-        if(c.start) slot.v.addEventListener('loadedmetadata',function f(){ slot.v.removeEventListener('loadedmetadata',f); slot.v.currentTime=c.start; }); }
-      function nextIdx(i){ for(var k=1;k<=clips.length;k++){ var n=(i+k)%clips.length; if(!(clips[n].once&&clips[n].played)) return n; } return i; }
-      function cut(){ var a=slots[cur], b=slots[1-cur]; if(switching||userPaused||b.v.readyState<2) return;
-        switching=true; play(b.v); b.layer.classList.add('on'); a.layer.classList.remove('on'); cur=1-cur; idx=b.i; clips[idx].played=true;
-        setTimeout(function(){ a.v.pause(); load(a,nextIdx(idx)); switching=false; },300); }
-      function tick(){ if(!started||userPaused) return; var s=slots[cur], c=clips[idx]; if(s.v.ended||s.v.currentTime>=c.end-0.12) cut(); }
-      slots=[mk(),mk()];
-      slots.forEach(function(s,k){
-        s.v.addEventListener('playing',function(){ if(started||k!==0) return; started=true; clips[0].played=true; s.layer.classList.add('on'); box.classList.add('on'); setTimeout(function(){ hero.classList.add('vid-live'); },1200); load(slots[1],nextIdx(0)); });
-        s.v.addEventListener('timeupdate',function(){ if(k===cur) tick(); });
-        s.v.addEventListener('ended',function(){ if(k===cur) tick(); });
-        s.v.addEventListener('canplay',function(){ if(k!==cur) tick(); });
-      });
-      load(slots[0],0); play(slots[0].v); setInterval(tick,100);
+      if(!box||reduce||saveData||!window.ytBg) return;
+      var userPaused=false, started=false;
+      var yt=ytBg(box,box.getAttribute('data-yt-bg'),{onPlaying:function(){ started=true; box.classList.add('on'); setTimeout(function(){ hero.classList.add('vid-live'); },1200); }});
+      if(!yt) return;
       var t=document.createElement('button'); t.type='button'; t.className='loop-toggle'; t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); hero.appendChild(t);
-      t.addEventListener('click',function(){ userPaused=!userPaused; var v=slots[cur].v;
-        if(userPaused){ v.pause(); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
-        else { play(v); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
-      if(hasIO) new IntersectionObserver(function(es){ if(userPaused||!started) return; var v=slots[cur].v; if(es[0].isIntersecting) play(v); else v.pause(); },{threshold:0.05}).observe(box);
+      t.addEventListener('click',function(){ userPaused=!userPaused;
+        if(userPaused){ yt.pause(); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
+        else { yt.play(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); } });
+      if(hasIO) new IntersectionObserver(function(es){ if(userPaused||!started) return; if(es[0].isIntersecting) yt.play(); else yt.pause(); },{threshold:0.05}).observe(box);
     })();
 
     /* ----- background loops: load each small self-hosted clip only when its section comes near, pause it off screen ----- */
