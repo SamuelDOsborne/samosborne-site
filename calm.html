@@ -990,7 +990,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <a href="#book" class="btn-primary">Book a Free 20-Min Fit Call</a>
       <a href="#offers" class="btn-ghost">See Sessions &amp; Pricing</a>
     </div>
-    <button class="reel-btn" type="button" data-stream="5fbe6dc81b04702d48532c37cac6b9f7" data-title="Sam Osborne speaker reel"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
+    <button class="reel-btn" type="button" data-youtube="z-TtqL_fsKE" data-title="Customer Experience Speaker | Sam Osborne"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
     <p class="hero-proof"><span class="hero-quote">&ldquo;A single session with Sam&hellip; had me reach feelings of &lsquo;balance&rsquo; and peace with both this person and with the situation.&rdquo;</span><span class="hero-attr">Corinne Westphal, Editor, France</span><span class="hero-stats">45+ client testimonials · 10 countries · Feel a clear shift, or it&rsquo;s free</span></p>
   </div>
 </section>
@@ -1676,6 +1676,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('open')) close(); });
   document.querySelectorAll('[data-stream]').forEach(function(b){
     b.addEventListener('click',function(){ open(STREAM+b.getAttribute('data-stream')+'/iframe?autoplay=true', b.getAttribute('data-title')); });
+  });
+  document.querySelectorAll('[data-youtube]').forEach(function(b){
+    b.addEventListener('click',function(){ open('https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-youtube')+'?autoplay=1&rel=0&modestbranding=1&playsinline=1', b.getAttribute('data-title')); });
   });
   document.querySelectorAll('.yt[data-yt]').forEach(function(b){
     b.addEventListener('click',function(){
