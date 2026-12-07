@@ -214,7 +214,8 @@
     .quote cite{display:block;margin-top:26px;font:600 .76rem/1.6 var(--body);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
     .quote cite span{display:block;color:var(--muted);font-weight:500;letter-spacing:.14em}
     .vids-head{text-align:center;margin-bottom:28px}
-    .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px);width:min(1280px,100% - 40px);margin:0 auto}
+    .vids-sec{padding:0 0 clamp(70px,9vw,130px)}
+    .vids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,28px);width:min(1480px,100% - 32px);margin:0 auto}
     .vid{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;cursor:pointer;border:0;background:#000;color:var(--text);text-align:left}
     .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s;filter:brightness(.7) saturate(.9)}
     .vid:hover img{transform:scale(1.07);filter:brightness(.85)}
@@ -515,6 +516,27 @@
     </div>
   </section>
 
+  <section class="vids-sec" id="video-testimonials" aria-label="Video testimonials">
+    <div class="vids-head"><span class="eyebrow rv">Hear it from them</span></div>
+    <div class="vids">
+      <div class="vid rv" role="button" tabindex="0" data-stream="16b06040a73f6acf4daa43f9e0458e39" data-title="Trisha Graham on Sam Osborne">
+        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/16b06040a73f6acf4daa43f9e0458e39/thumbnails/thumbnail.jpg" alt="" loading="lazy">
+        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+        <b>Trisha Graham<small>Morningstar Retirement</small></b>
+      </div>
+      <div class="vid rv" role="button" tabindex="0" data-stream="abaa78dcf8e735558b3bfb1d1e01d727" data-title="Kevin Husted on Sam Osborne">
+        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/abaa78dcf8e735558b3bfb1d1e01d727/thumbnails/thumbnail.jpg" alt="" loading="lazy">
+        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+        <b>Kevin Husted<small>Advisor Health Benefits Group</small></b>
+      </div>
+      <div class="vid rv" role="button" tabindex="0" data-stream="ce2c6c70c0c037142f57452ce26c22a8" data-title="Adam Sokolic on Sam Osborne">
+        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/ce2c6c70c0c037142f57452ce26c22a8/thumbnails/thumbnail.jpg" alt="" loading="lazy">
+        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+        <b>Adam Sokolic<small>Bluespring Wealth Partners</small></b>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. THE DEMONSTRATION -->
   <section class="demo" id="demonstration" aria-label="The live demonstration">
     <span id="method"></span>
@@ -588,25 +610,7 @@
         <cite>Christine Long<span>Strategic Marketing Leader &middot; Former EVP, PIMCO</span></cite>
       </figure>
     </div>
-    <div class="vids-head"><span class="eyebrow rv">Hear it from them</span></div>
-    <div class="vids">
-      <div class="vid rv" role="button" tabindex="0" data-stream="16b06040a73f6acf4daa43f9e0458e39" data-title="Trisha Graham on Sam Osborne">
-        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/16b06040a73f6acf4daa43f9e0458e39/thumbnails/thumbnail.jpg" alt="" loading="lazy">
-        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
-        <b>Trisha Graham<small>Morningstar Retirement</small></b>
-      </div>
-      <div class="vid rv" role="button" tabindex="0" data-stream="abaa78dcf8e735558b3bfb1d1e01d727" data-title="Kevin Husted on Sam Osborne">
-        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/abaa78dcf8e735558b3bfb1d1e01d727/thumbnails/thumbnail.jpg" alt="" loading="lazy">
-        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
-        <b>Kevin Husted<small>Advisor Health Benefits Group</small></b>
-      </div>
-      <div class="vid rv" role="button" tabindex="0" data-stream="ce2c6c70c0c037142f57452ce26c22a8" data-title="Adam Sokolic on Sam Osborne">
-        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/ce2c6c70c0c037142f57452ce26c22a8/thumbnails/thumbnail.jpg" alt="" loading="lazy">
-        <span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
-        <b>Adam Sokolic<small>Bluespring Wealth Partners</small></b>
-      </div>
-    </div>
-  </section>
+</section>
 
 
   <!-- 8. PHOTOS: two film strips sliding in opposite directions -->
