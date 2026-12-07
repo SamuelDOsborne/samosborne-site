@@ -1,0 +1,8 @@
+# Keep Cloudflare's behind-the-scenes copies (samosborne-site.pages.dev and
+# preview links like abc123.samosborne-site.pages.dev) out of Google, so
+# search results only show the real address, samosborne.net.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
