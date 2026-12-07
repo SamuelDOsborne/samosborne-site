@@ -126,6 +126,7 @@
       .scroll-cue{display:none}
       .hero h1{margin-top:16px!important}
       .hero-kicker{font-size:1.15rem;letter-spacing:.12em;gap:10px}
+      .screen{width:84%;border-radius:12px}
       .hero-copy{padding-bottom:56px}
     }
 
@@ -892,9 +893,7 @@
         var ticking=false;
     function scrollFrame(){
       ticking=false; var h=window.innerHeight;
-      /* reel screen grows to full as it centres */
-      var r=screen.getBoundingClientRect(), c=1-Math.min(1,Math.abs((r.top+r.height/2)-h/2)/(h*0.9));
-      screen.style.setProperty('--s',(0.84+0.16*c).toFixed(3));
+      /* reel screen stays still until played (no scroll zoom) */
       /* parallax backgrounds */
       par.forEach(function(el){ var b=el.parentNode.getBoundingClientRect(); if(b.bottom<0||b.top>h) return; var k=+el.getAttribute('data-parallax'); el.style.transform='translate3d(0,'+((b.top+b.height/2-h/2)*-k).toFixed(1)+'px,0)'; });
       /* photo rows drift sideways with the scroll */
