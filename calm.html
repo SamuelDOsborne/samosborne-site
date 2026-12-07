@@ -990,7 +990,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <a href="#book" class="btn-primary">Book a Free 20-Min Fit Call</a>
       <a href="#offers" class="btn-ghost">See Sessions &amp; Pricing</a>
     </div>
-    <button class="reel-btn" type="button" data-youtube="z-TtqL_fsKE" data-title="Customer Experience Speaker | Sam Osborne"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
+    <button class="reel-btn" type="button" data-youtube="TCNPbyjIv8U" data-title="Customer Experience Speaker | Sam Osborne"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
     <p class="hero-proof"><span class="hero-quote">&ldquo;A single session with Sam&hellip; had me reach feelings of &lsquo;balance&rsquo; and peace with both this person and with the situation.&rdquo;</span><span class="hero-attr">Corinne Westphal, Editor, France</span><span class="hero-stats">45+ client testimonials · 10 countries · Feel a clear shift, or it&rsquo;s free</span></p>
   </div>
 </section>
@@ -1617,34 +1617,47 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
   <button class="vbox-close" type="button" aria-label="Close video">&times;</button>
   <div class="vbox-frame"></div>
 </div>
-<script src="/js/yt-bg.js"></script>
 <script>
 /* ===== Cinematic layer ===== */
 (function(){
   var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/';
-  /* Background loop: the speaker showreel (YouTube), muted. Desktop only; never with reduced motion or data saver. */
-  var REEL='z-TtqL_fsKE';
+  /* Background loops cut from the speaker reel (seconds). Desktop only; never with reduced motion or data saver. */
+  var REEL='5fbe6dc81b04702d48532c37cac6b9f7';
   var LOOPS=[
-    /* The hero keeps its still: in the tall hero panel Sam walks behind the text. */
-    {box:'.interlude', id:REEL, before:'.interlude-copy'}
+    /* One-on-one conversation (12.5s) cutting to Sam on stage (to 24.1s). The hero keeps its still: in the tall hero panel Sam walks behind the text. */
+    {box:'.interlude', id:REEL, start:12.5, end:24.1, before:'.interlude-copy'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData=navigator.connection&&navigator.connection.saveData;
   if(!reduce) document.documentElement.classList.add('cine');
 
+  var sdk=null;
+  function loadSdk(){ if(sdk) return sdk; sdk=new Promise(function(res,rej){ var sc=document.createElement('script'); sc.src='https://embed.cloudflarestream.com/embed/sdk.latest.js'; sc.onload=function(){res(window.Stream)}; sc.onerror=rej; document.head.appendChild(sc); }); return sdk; }
+  function cover(f,box){ var w=box.clientWidth,h=box.clientHeight; if(w/h>16/9){ f.style.width=w+'px'; f.style.height=Math.ceil(w*9/16)+'px'; } else { f.style.height=h+'px'; f.style.width=Math.ceil(h*16/9)+'px'; } }
   function mount(cfg){
-    var box=document.querySelector(cfg.box); if(!box||!window.ytBg) return;
-    var userPaused=false, visible=true, started=false;
-    var yt=ytBg(box,cfg.id,{before:box.querySelector(cfg.before),className:'bg-loop',overscan:1.12,onPlaying:function(){ started=true; box.classList.add('has-loop'); }});
-    if(!yt) return;
+    var box=document.querySelector(cfg.box); if(!box) return;
+    var f=document.createElement('iframe'); f.className='bg-loop'; f.title='Background video'; f.setAttribute('aria-hidden','true'); f.tabIndex=-1; f.allow='autoplay; encrypted-media';
+    f.src=STREAM+cfg.id+'/iframe?muted=true&autoplay=true&controls=false&preload=auto&startTime='+cfg.start+'s';
+    var dip=document.createElement('div'); dip.className='bg-dip';
+    var ref=box.querySelector(cfg.before); box.insertBefore(f,ref); box.insertBefore(dip,ref);
+    cover(f,box); window.addEventListener('resize',function(){cover(f,box)});
     var t=box.querySelector(':scope > .loop-toggle'); if(!t){ t=document.createElement('button'); t.type='button'; t.className='loop-toggle'; box.appendChild(t); }
     t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video');
-    t.addEventListener('click',function(){
-      userPaused=!userPaused;
-      if(userPaused){ yt.pause(); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
-      else { yt.play(); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); }
-    });
-    if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(userPaused||!started) return; if(visible) yt.play(); else yt.pause(); },{threshold:0.05}).observe(box);
+    loadSdk().then(function(Stream){
+      var p=Stream(f), busy=false, userPaused=false, visible=true;
+      box.classList.add('has-loop');
+      p.addEventListener('playing',function(){ f.classList.add('on'); });
+      p.addEventListener('timeupdate',function(){
+        if(busy||p.currentTime<cfg.end-0.3) return; busy=true; dip.classList.add('on');
+        setTimeout(function(){ p.currentTime=cfg.start; setTimeout(function(){ dip.classList.remove('on'); busy=false; },380); },320);
+      });
+      t.addEventListener('click',function(){
+        userPaused=!userPaused;
+        if(userPaused){ p.pause(); f.classList.remove('on'); t.innerHTML='&#9654;&#xFE0E;'; t.setAttribute('aria-label','Play background video'); }
+        else { p.play(); f.classList.add('on'); t.innerHTML='&#10073;&#10073;'; t.setAttribute('aria-label','Pause background video'); }
+      });
+      if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible=es[0].isIntersecting; if(userPaused) return; if(visible) p.play(); else p.pause(); },{threshold:0.05}).observe(box);
+    }).catch(function(){ f.remove(); dip.remove(); });
   }
   if(!reduce && !saveData && window.innerWidth>1000){
     window.addEventListener('load',function(){ LOOPS.forEach(mount); });
