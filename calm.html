@@ -993,7 +993,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <a href="#book" class="btn-primary">Book a Free 20-Min Fit Call</a>
       <a href="#offers" class="btn-ghost">See Sessions &amp; Pricing</a>
     </div>
-    <button class="reel-btn" type="button" data-youtube="z-TtqL_fsKE" data-title="Customer Experience Speaker | Sam Osborne"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
+    <button class="reel-btn" type="button" data-stream="5f8a7e82d8cf0600822befb43056391a" data-title="Customer Experience Speaker | Sam Osborne"><span class="rb-icon" aria-hidden="true"></span><span>Watch Sam at work<small>Speaker reel &middot; with sound</small></span></button>
     <p class="hero-proof"><span class="hero-quote">&ldquo;A single session with Sam&hellip; had me reach feelings of &lsquo;balance&rsquo; and peace with both this person and with the situation.&rdquo;</span><span class="hero-attr">Corinne Westphal, Editor, France</span><span class="hero-stats">45+ client testimonials · 10 countries · Feel a clear shift, or it&rsquo;s free</span></p>
   </div>
 </section>
@@ -1625,10 +1625,10 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 (function(){
   var STREAM='https://customer-lilcuopn7rwe61gd.cloudflarestream.com/';
   /* Background loops cut from the speaker reel (seconds). Desktop only; never with reduced motion or data saver. */
-  var REEL='5fbe6dc81b04702d48532c37cac6b9f7';
+  var REEL='5f8a7e82d8cf0600822befb43056391a';
   var LOOPS=[
-    /* One-on-one conversation (12.5s) cutting to Sam on stage (to 24.1s). The hero keeps its still: in the tall hero panel Sam walks behind the text. */
-    {box:'.interlude', id:REEL, start:12.5, end:24.1, before:'.interlude-copy'}
+    /* 7 Dec 2026 reel: Sam among the audience (218s), one-on-one at a table, then with attendees by the camera (to 226.8s). The only stretch with no burned-in captions. The hero keeps its still: in the tall hero panel Sam walks behind the text. */
+    {box:'.interlude', id:REEL, start:218, end:226.8, before:'.interlude-copy'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData=navigator.connection&&navigator.connection.saveData;

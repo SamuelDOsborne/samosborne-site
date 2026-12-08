@@ -294,12 +294,12 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
     <div class="pl-q-head"><span class="pl-num">01</span><h2>Can I trust you with my&nbsp;stage?</h2></div>
     <p class="pl-answer"><strong>Yes, and you don&rsquo;t have to take my word for it.</strong> Watch the reel below. It&rsquo;s the real room, not a studio, and it shows exactly what your audience will see.</p>
     <div class="pl-reel">
-      <button class="pl-reel-poster" type="button" data-youtube="z-TtqL_fsKE" aria-label="Play the speaker reel, 3 minutes 58 seconds, with sound">
-        <img src="https://i.ytimg.com/vi/z-TtqL_fsKE/maxresdefault.jpg" alt="Sam Osborne customer experience speaker showreel" width="1280" height="720" loading="lazy" decoding="async">
+      <button class="pl-reel-poster" type="button" data-stream="5f8a7e82d8cf0600822befb43056391a" aria-label="Play the speaker reel, 3 minutes 58 seconds, with sound">
+        <img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/5f8a7e82d8cf0600822befb43056391a/thumbnails/thumbnail.jpg?time=218s&height=720" altalt="Sam Osborne customer experience speaker showreel" width="1280" height="720" loading="lazy" decoding="async">
         <span class="pl-reel-play" aria-hidden="true"></span>
       </button>
     </div>
-    <p class="pl-reel-note">Speaker reel, 3 min 58 sec, with sound. Video not loading on your network? <a href="https://youtu.be/z-TtqL_fsKE" target="_blank" rel="noopener">Watch it on YouTube instead</a>.</p>
+    <p class="pl-reel-note">Speaker reel, 3 min 58 sec, with sound. Video not loading on your network? <a href="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/5f8a7e82d8cf0600822befb43056391a/watch" target="_blank" rel="noopener">Open it in its own window</a>.</p>
     <ul class="pl-list">
       <li><b>Tailored, never off the shelf</b>A scoping call, optional staff interviews, and examples from your own teams.</li>
       <li><b>The demonstration runs either way</b>A backup volunteer is agreed with you in advance, so nothing depends on luck.</li>
@@ -469,7 +469,8 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 document.querySelectorAll('.pl-reel-poster').forEach(function(b){
   b.addEventListener('click',function(){
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-youtube')+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    var st=b.getAttribute('data-stream');
+    f.src=st?'https://customer-lilcuopn7rwe61gd.cloudflarestream.com/'+st+'/iframe?autoplay=true&preload=auto':'https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-youtube')+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
     f.title='Customer Experience Speaker | Sam Osborne';
     f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
     b.replaceWith(f);
