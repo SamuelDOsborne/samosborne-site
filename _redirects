@@ -46,3 +46,7 @@
 /meetingplanners    /planners   301
 /meeting-planners   /planners   301
 /planner            /planners   301
+
+# About page removed; send old links to the homepage
+/about       /   301
+/about.html  /   301
