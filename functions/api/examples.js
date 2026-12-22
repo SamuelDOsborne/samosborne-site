@@ -65,7 +65,7 @@ Shape: {"text":"..."}`,
     check: r => r.text ? { text: clip(r.text) } : null
   },
   mf: {
-    need: b => b.words || b.literal,
+    need: b => b.mf || b.words || b.literal || b.kind,
     ask: `For their situation, write 3 or 4 Motor Functions: the action under each label, in 3-4 words, starting with a physical verb a camera could record (e.g. "Looks away while I speak", "Promises what isn't delivered", "Tells me what not-to-do"). Use their label as "label" where they gave one.
 Shape: {"pairs":[{"label":"...","mf":"..."}]}`,
     check: r => Array.isArray(r.pairs) && r.pairs.length ? { pairs: r.pairs.slice(0, 4).filter(p => p && p.label && p.mf).map(p => ({ label: clip(p.label), mf: clip(p.mf) })) } : null

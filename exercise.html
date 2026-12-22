@@ -16,1105 +16,520 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#1A1A1A">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f5f7f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #1A1A1A; --deep: #121212; --raise: #232220;
-  --gold: #D4A574; --gold-2: #E8C497; --ink: #1A1A1A;
-  --text: #F5F2ED; --soft: #DAD5CD; --muted: #B8B2A9; --faint: #959087;
-  --line: rgba(255,255,255,.12); --line-2: rgba(255,255,255,.22);
-  --wash: rgba(212,165,116,.12); --edge: rgba(212,165,116,.45);
-  --cost: #E59E84;
-  --safe-b: env(safe-area-inset-bottom, 0px);
-  --pad: 20px;
+/* Same light look as /calm */
+:root{
+  --paper:#f5f7f6; --white:#fff; --ink:#111213; --soft:#55595b; --line:rgba(17,18,19,.14);
+  --night:#070707; --cream:#f4efe6; --gold:#E2B866; --bronze:#80591c;
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px); --pad:22px;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; scroll-padding-bottom: 120px; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 19px; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh; -webkit-tap-highlight-color: transparent; }
-a { color: var(--gold); text-underline-offset: 3px; }
-button { font: inherit; touch-action: manipulation; }
-.wrap { max-width: 560px; margin: 0 auto; padding: 0 var(--pad); }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding:80px 0 120px}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:4px;border-radius:4px}
+.wrap{width:100%;max-width:640px;margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* header */
-.head { position: sticky; top: 0; z-index: 20; background: rgba(26,26,26,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: calc(10px + env(safe-area-inset-top, 0px)); padding-bottom: 10px; min-height: 56px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-size: 17px; font-weight: 600; }
-.brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; background: var(--raise); }
-.count { font-size: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.progress { height: 3px; background: rgba(255,255,255,.08); }
-.progress span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .25s ease; }
+.head{position:sticky;top:0;z-index:20;background:rgba(245,247,246,.95);padding-top:env(safe-area-inset-top,0px)}
+.head-in{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 var(--pad)}
+.brand{font:italic 600 1.5rem/1 var(--display);letter-spacing:-.01em;text-decoration:none}
+.count{font-size:.94rem;font-weight:500;color:var(--soft);font-variant-numeric:tabular-nums}
+.progress{height:2px;background:var(--line)}
+.progress span{display:block;height:100%;width:100%;background:var(--bronze);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 
-/* screens */
-main { padding-top: 36px; }
-.screen { display: none; }
-.screen.on { display: block; animation: in .2s ease; }
-@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .screen.on { animation: none; } .progress span, .fill, .bar i { transition: none !important; } }
+main{flex:1;padding-top:clamp(36px,9vh,104px);padding-bottom:40px}
+.screen{display:none}
+.screen.on{display:block;animation:in .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
 
-.label { display: block; font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-h1, h2 { font-weight: 800; letter-spacing: -.03em; color: #fff; text-wrap: balance; outline: none; }
-h1 { font-size: clamp(2.3rem, 10vw, 3rem); line-height: 1.05; }
-h2 { font-size: clamp(1.75rem, 7.4vw, 2.15rem); line-height: 1.15; }
-.help { margin-top: 10px; font-size: 19px; color: var(--muted); }
-.mt { margin-top: 24px; }
+h1:focus,h1:focus-visible{outline:none!important}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-wrap:balance;outline:none}
+h1{font-size:clamp(2.6rem,9.5vw,4.1rem);line-height:1;overflow-wrap:anywhere}
+.intro{font-weight:600;font-size:.98rem;color:var(--bronze);margin-bottom:16px}
+.ask{margin-top:18px;font-size:1.08rem;color:var(--soft);max-width:46ch}
+.fine{font-size:.86rem;line-height:1.6;color:var(--soft)}
+.theirs{font:italic 500 clamp(1.5rem,5vw,1.9rem)/1.2 var(--display);color:var(--bronze);margin-bottom:14px;overflow-wrap:anywhere}
 
-textarea, input[type=text] { width: 100%; font: inherit; font-size: 19px; color: #fff; background: var(--deep); border: 1.5px solid var(--line-2); border-radius: 14px; padding: 15px 16px; transition: border-color .15s, box-shadow .15s; }
-textarea { min-height: 120px; resize: none; overflow: hidden; line-height: 1.5; display: block; }
-textarea:focus, input[type=text]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,165,116,.18); }
-button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-::placeholder { color: var(--faint); opacity: 1; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.field-label { display: block; margin-top: 22px; margin-bottom: 8px; font-size: 17px; font-weight: 600; color: var(--soft); }
+.field{margin-top:32px}
+.lines{display:grid;gap:12px}
+input[type=text]{width:100%;min-height:60px;padding:14px 18px;border-radius:14px;border:1px solid rgba(17,18,19,.4);background:var(--white);color:var(--ink);font:400 18px/1.4 var(--body)}
+input[type=text]::placeholder{color:#6b7073;opacity:1}
+input[type=text]:focus{outline:2px solid var(--bronze);outline-offset:0;border-color:transparent}
 
-.lock { margin-top: 20px; display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--muted); }
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opt{min-height:48px;padding:10px 20px;border-radius:99px;border:1px solid rgba(17,18,19,.4);background:none;font-weight:500;font-size:1rem}
+.opt[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){.opt:not([aria-pressed=true]):hover{border-color:var(--bronze);color:var(--bronze)}}
 
-/* options */
-.opts { display: grid; gap: 8px; margin-top: 22px; }
-.opt { position: relative; text-align: left; font-size: 18px; font-weight: 500; color: var(--soft); background: var(--raise); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px 12px 44px; min-height: 50px; cursor: pointer; line-height: 1.3; transition: border-color .15s, background .15s; }
-.opt::before { content: ""; position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 2px solid var(--faint); }
-.opt[aria-pressed="true"] { background: var(--wash); border-color: var(--gold); color: #fff; }
-.opt[aria-pressed="true"]::before { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 0 4px, transparent 5px); }
-@media (hover: hover) { .opt:hover { border-color: var(--edge); } }
-@media (min-width: 560px) { .opts { grid-template-columns: 1fr 1fr; } }
-.opts.stack { grid-template-columns: 1fr; }
+.link{background:none;border:0;min-height:44px;font-size:1rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (hover:hover){.link:hover{color:var(--bronze)}}
+.under{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 28px}
+.note{margin-top:14px;font-size:1rem}
+.note .link{color:var(--bronze)}
+.ex{margin-top:8px;border-top:1px solid var(--line)}
+.ex ul{list-style:none}
+.ex li,.ex p{padding:12px 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.45}
+.ex b{font-weight:600}
 
-/* chips (multi-select) */
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-.chip { text-align: left; font-size: 18px; font-weight: 500; color: var(--soft); background: var(--raise); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; min-height: 48px; cursor: pointer; line-height: 1.35; }
-.chip[aria-pressed="true"] { background: var(--wash); border-color: var(--gold); color: #fff; }
-@media (hover: hover) { .chip:hover { border-color: var(--edge); } }
-.empty { margin-top: 18px; font-size: 17px; color: var(--faint); }
+/* balance */
+.score{margin-top:40px}
+.score-now{display:flex;justify-content:space-between;align-items:baseline;gap:20px;font:600 clamp(2.3rem,9vw,3.4rem)/1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.score-now small{display:block;margin-top:8px;font:500 1rem/1.3 var(--body);color:var(--soft)}
+.score-now span:last-child{color:var(--bronze);text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin-top:18px;background:transparent;cursor:pointer;--v:80%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--v),#cbb58f var(--v))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--v),#cbb58f var(--v))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:var(--white);border:2px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--white);border:2px solid var(--ink)}
 
-/* examples */
-details.ex { margin-top: 14px; }
-details.ex summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 18px; font-weight: 600; color: var(--gold); list-style: none; min-height: 44px; }
-details.ex summary::-webkit-details-marker { display: none; }
-details.ex summary::after { content: "+"; font-size: 20px; font-weight: 400; }
-details.ex[open] summary::after { content: "\2013"; }
-.exlist { margin-top: 4px; padding: 16px 18px; border-radius: 14px; background: var(--raise); border: 1px solid var(--line); display: grid; gap: 14px; line-height: 1.45; font-size: 17px; color: var(--soft); }
-.exlist s { color: var(--faint); display: block; }
-.exlist span { color: #fff; }
-.exlist ul { padding-left: 18px; display: grid; gap: 6px; }
-.exlist .ex-h { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
-.exlist .ex-intro, .exlist .ex-foot { font-size: 16px; color: var(--muted); }
-.exlist .ex-foot { font-style: italic; }
-.arrow { color: var(--faint); }
-
-/* gentle notes */
-.gentle { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--wash); border: 1px solid rgba(212,165,116,.3); font-size: 17px; color: var(--soft); }
-.gentle p + p { margin-top: 6px; }
-.gentle mark { background: rgba(212,165,116,.28); color: #fff; border-radius: 4px; padding: 0 4px; }
-.gentle .linkish { background: none; border: 0; color: var(--gold); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; min-height: 44px; }
-
-/* motor function */
-.wc { margin-top: 8px; font-size: 16px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.wc.ok { color: var(--gold); }
-.cam { margin-top: 26px; font-size: 20px; font-weight: 700; color: #fff; }
-.mfhead { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--edge); background: var(--wash); }
-.mfhead small { display: block; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.mfhead b { display: block; margin-top: 2px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; color: var(--gold); line-height: 1.2; overflow-wrap: anywhere; }
-
-/* sliders */
-.scale { margin-top: 26px; padding: 22px 16px 16px; border-radius: 18px; background: var(--raise); border: 1px solid var(--line); }
-.big { text-align: center; font-size: 3.6rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
-.word { text-align: center; font-size: 18px; font-weight: 600; color: var(--gold); margin: 8px 0 18px; min-height: 1.5em; }
-.slider { display: grid; grid-template-columns: 48px 1fr 48px; gap: 10px; align-items: center; }
-.nudge { font-size: 24px; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line-2); background: var(--deep); color: var(--text); cursor: pointer; line-height: 1; }
-.nudge:active { border-color: var(--gold); background: var(--wash); }
-input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; background: transparent; cursor: pointer; }
-input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--gold), #8a8378 50%, var(--cost)); }
-input[type=range]::-moz-range-track { height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--gold), #8a8378 50%, var(--cost)); }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -12px; border-radius: 50%; background: #fff; border: 4px solid var(--bg); box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(0,0,0,.5); }
-input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid var(--bg); box-shadow: 0 0 0 2px #fff; }
-input[type=range]:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
-.ends { display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); margin-top: 8px; }
-.dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 26px; }
-.dot { font-size: 20px; font-weight: 700; min-height: 56px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--raise); color: var(--soft); cursor: pointer; }
-.dot[aria-pressed="true"] { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-@media (min-width: 560px) { .dots { grid-template-columns: repeat(10, 1fr); } .dot { min-height: 52px; } }
-
-/* list answers */
-.addrow { position: relative; margin-top: 12px; }
-.addrow input { padding-right: 84px; min-height: 58px; }
-.add { position: absolute; right: 7px; top: 7px; bottom: 7px; font-size: 17px; font-weight: 700; border: 0; color: var(--ink); background: var(--gold); border-radius: 10px; padding: 0 16px; cursor: pointer; }
-.add:disabled { opacity: .35; cursor: default; }
-.items { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
-.items:empty { display: none; }
-.items li { display: flex; gap: 8px; align-items: center; font-size: 18px; padding: 6px 4px 6px 14px; border-radius: 12px; background: var(--wash); border: 1px solid rgba(212,165,116,.3); color: #fff; }
-.items li span { flex: 1; overflow-wrap: anywhere; }
-.items li button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 22px; width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto; }
-.found { margin-top: 16px; font-size: 17px; color: var(--muted); }
-.found b { color: var(--gold); font-variant-numeric: tabular-nums; }
-
-/* seven areas */
-.prompt { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 12px 14px; border-radius: 12px; background: var(--raise); border: 1px solid var(--line); }
-.prompt p { font-size: 18px; color: #fff; font-weight: 600; }
-.prompt button { flex: 0 0 auto; background: none; border: 0; color: var(--gold); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; }
-.areas { margin-top: 18px; display: grid; gap: 8px; }
-details.area { border-radius: 14px; background: var(--raise); border: 1px solid var(--line); }
-details.area[open] { border-color: var(--edge); }
-details.area > summary { cursor: pointer; list-style: none; padding: 12px 16px; min-height: 54px; display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; color: #fff; }
-details.area > summary::-webkit-details-marker { display: none; }
-details.area > summary .nm { flex: 1; }
-details.area > summary .n { min-width: 28px; height: 28px; padding: 0 8px; border-radius: 99px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--muted); border: 1.5px solid var(--line-2); font-variant-numeric: tabular-nums; }
-details.area > summary .n.has { background: var(--gold); border-color: var(--gold); color: var(--ink); }
-details.area > summary::after { content: "+"; color: var(--gold); font-size: 22px; font-weight: 400; width: 14px; text-align: center; }
-details.area[open] > summary::after { content: "\2013"; }
-.area-in { padding: 0 14px 14px; }
-
-/* action bar: pinned on phones, inline on desktop */
-.nav { display: flex; gap: 10px; align-items: center; margin-top: 28px; }
-.btn { flex: 1; font-size: 19px; font-weight: 700; color: var(--ink); background: var(--gold); border: 0; border-radius: 999px; min-height: 56px; padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; transition: background .15s, opacity .15s, transform .1s; }
-.btn:active { transform: scale(.98); }
-@media (hover: hover) { .btn:hover { background: var(--gold-2); } }
-.btn:disabled { opacity: .4; cursor: default; transform: none; }
-.btn.quiet { background: var(--raise); color: var(--soft); border: 1.5px solid var(--line-2); }
-@media (hover: hover) { .btn.quiet:hover { background: var(--raise); border-color: var(--edge); color: #fff; } }
-.back { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--line-2); background: transparent; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-.back:hover { color: #fff; }
-@media (max-width: 720px) {
-  .nav { position: sticky; bottom: 0; z-index: 10; margin: 28px calc(var(--pad) * -1) 0; padding: 14px var(--pad) calc(12px + var(--safe-b)); background: linear-gradient(180deg, rgba(26,26,26,0), var(--bg) 30%); }
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 40px;border-radius:99px;border:0;background:var(--ink);color:#fff;font:600 1.05rem/1.2 var(--body);text-decoration:none;text-align:center;transition:background .3s}
+@media (hover:hover){.btn:hover{background:#34383a}}
+.nav{display:flex;align-items:center;gap:24px;margin-top:36px}
+.nav .btn{order:-1;min-width:220px}
+@media (max-width:640px){
+  .nav{position:sticky;bottom:0;z-index:10;gap:18px;margin:28px calc(var(--pad)*-1) 0;padding:16px var(--pad) calc(14px + var(--safe-b));background:linear-gradient(rgba(245,247,246,0),var(--paper) 26%)}
+  .nav .btn{order:0;flex:1;min-width:0}
 }
+.privacy{margin-top:28px}
 
-/* results */
-.mf-big { margin-top: 18px; font-size: clamp(2rem, 8.5vw, 2.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--gold); overflow-wrap: anywhere; text-wrap: balance; }
-.meta { margin-top: 10px; font-size: 17px; color: var(--muted); }
-.meta b { color: var(--soft); font-weight: 600; }
-.shift { margin-top: 20px; padding: 20px 18px; border-radius: 18px; background: var(--raise); border: 1px solid var(--line); }
-.shift h3 { font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-.moved { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.moved b { font-size: 3.4rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
-.moved span { font-size: 18px; color: var(--soft); }
-.row { display: grid; grid-template-columns: 54px 1fr 36px; align-items: center; gap: 10px; margin-top: 12px; font-size: 16px; font-weight: 600; color: var(--muted); }
-.track { height: 10px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-.fill { height: 100%; width: 0; border-radius: 99px; transition: width .25s ease; background: repeating-linear-gradient(135deg, var(--cost) 0 6px, #cf846b 6px 12px); }
-.fill.after { background: var(--gold); }
-.row b { text-align: right; color: #fff; font-size: 18px; font-variant-numeric: tabular-nums; }
-.note { margin-top: 14px; font-size: 18px; color: var(--soft); }
-.bars-l { display: flex; justify-content: space-between; align-items: baseline; margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--soft); }
-.bars-l span { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
-.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px; }
-.bar { display: grid; gap: 4px; justify-items: center; }
-.bar .col { width: 100%; height: 44px; border-radius: 8px; background: rgba(255,255,255,.06); display: flex; align-items: flex-end; overflow: hidden; }
-.bar i { display: block; width: 100%; height: 0; background: var(--gold); border-radius: 8px 8px 0 0; transition: height .3s ease; }
-.bar.cost i { background: var(--cost); }
-.bar em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-.bar strong { font-size: 15px; color: #fff; font-variant-numeric: tabular-nums; }
-details.mine { margin-top: 14px; border-radius: 14px; background: var(--raise); border: 1px solid var(--line); }
-details.mine summary { cursor: pointer; list-style: none; padding: 14px 16px; min-height: 52px; font-size: 18px; font-weight: 600; color: #fff; display: flex; justify-content: space-between; align-items: center; }
-details.mine summary::-webkit-details-marker { display: none; }
-details.mine summary::after { content: "+"; color: var(--gold); font-size: 22px; font-weight: 400; }
-details.mine[open] summary::after { content: "\2013"; }
-.recap { padding: 0 16px 16px; display: grid; gap: 14px; }
-.recap b { display: block; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-.recap i { font-style: normal; color: var(--muted); font-size: 16px; display: block; margin-top: 4px; }
-.recap p, .recap li { font-size: 18px; color: #fff; overflow-wrap: anywhere; }
-.recap ul { padding-left: 20px; display: grid; gap: 4px; }
-.recap .none { color: var(--faint); }
-.mini { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 10px; }
-[hidden] { display: none !important; }
-.mini button { background: none; border: 0; color: var(--muted); font-size: 17px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 4px; }
-.mini button:hover { color: #fff; }
-.cta { margin-top: 28px; padding: 24px 20px; border-radius: 20px; background: linear-gradient(180deg, rgba(212,165,116,.15), rgba(212,165,116,.04)); border: 1px solid rgba(212,165,116,.32); }
-.cta p.help { color: var(--soft); }
-.cta .btn { display: flex; width: 100%; margin-top: 20px; }
-.cta .btn.more { margin-top: 12px; text-align: center; line-height: 1.25; padding: 14px 24px; }
-.quote { margin-top: 22px; padding-left: 14px; border-left: 3px solid var(--edge); }
-.quote p { font-size: 18px; color: var(--soft); }
-.quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 16px; color: var(--gold); }
+/* result */
+.res{margin-top:36px;display:grid;gap:22px}
+.res-row{display:flex;justify-content:space-between;font-weight:500;font-size:1rem}
+.res-row b{font-weight:600;font-variant-numeric:tabular-nums}
+.res-bar{height:8px;margin-top:10px;border-radius:8px;background:#cbb58f;overflow:hidden}
+.res-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
+.found{margin-top:48px}
+.found h2{font-size:1.8rem;line-height:1.1;margin-bottom:12px}
+.found ul{list-style:none;border-top:1px solid var(--line)}
+.found li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.found+.found{margin-top:36px}
+.cta{background:var(--night);color:var(--cream);margin-top:56px;padding:clamp(56px,9vw,88px) 0}
+.cta h2{font-size:clamp(2.4rem,8vw,3.6rem);line-height:1}
+.cta p{margin-top:18px;color:rgba(244,239,230,.76)}
+.cta .btn{background:var(--gold);color:#1a1206;margin-top:30px}
+@media (hover:hover){.cta .btn:hover{background:#f0cd86}}
+.cta .link{color:var(--cream);display:inline-flex;align-items:center}
+.cta .after{margin-top:14px}
+.cta blockquote{margin-top:44px;padding-top:32px;border-top:1px solid rgba(244,239,230,.18);font:500 1.65rem/1.25 var(--display);color:var(--cream)}
+.cta cite{display:block;margin-top:14px;font:400 .92rem/1.5 var(--body);color:rgba(244,239,230,.7)}
+.cta :focus-visible{outline-color:var(--gold)}
+@media (max-width:640px){.cta .btn{width:100%}}
+body.done main{padding-bottom:0}
 
-footer { margin-top: 40px; padding: 18px 0 calc(28px + var(--safe-b)); border-top: 1px solid var(--line); font-size: 16px; color: var(--faint); }
-footer p + p { margin-top: 8px; }
-footer a { color: var(--soft); }
-.toast { position: fixed; left: 50%; bottom: calc(96px + var(--safe-b)); transform: translate(-50%, 12px); background: #fff; color: var(--ink); font-size: 17px; font-weight: 600; padding: 10px 18px; border-radius: 99px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 30; }
-.toast.on { opacity: 1; transform: translate(-50%, 0); }
-@media (min-width: 900px) { main { padding-top: 64px; } }
-
-/* one-page print summary (screen-hidden) */
-#sheet { display: none; }
-@media print {
-  @page { size: auto; margin: 10mm 12mm; }
-  html, body { background: #fff !important; color: #111; font-size: 10pt; line-height: 1.35; }
-  .head, .screen, footer, .toast { display: none !important; }
-  main { padding: 0 !important; max-width: none; }
-  #sheet { display: block !important; color: #111; }
-  #sheet .s-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5pt solid #8a5a2b; padding-bottom: 4pt; }
-  #sheet .s-top b { font-size: 13pt; font-weight: 800; letter-spacing: -.01em; }
-  #sheet .s-top span { font-size: 9pt; color: #555; }
-  #sheet .s-mf { margin-top: 8pt; font-size: 20pt; font-weight: 800; color: #8a5a2b; letter-spacing: -.02em; line-height: 1.1; }
-  #sheet .s-meta { margin-top: 4pt; font-size: 10pt; color: #333; }
-  #sheet .s-k { display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a5a2b; margin-bottom: 1pt; }
-  #sheet .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 16pt; margin-top: 8pt; }
-  #sheet p { font-size: 9.5pt; color: #111; overflow-wrap: anywhere; }
-  #sheet table { width: 100%; border-collapse: collapse; margin-top: 8pt; font-size: 8.5pt; table-layout: fixed; }
-  #sheet th, #sheet td { border-bottom: .5pt solid #ccc; padding: 3pt 4pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-  #sheet th { font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; color: #8a5a2b; }
-  #sheet th:first-child, #sheet td:first-child { width: 21%; font-weight: 700; }
-  #sheet td ul { list-style: none; display: inline; } #sheet td li { display: inline; }
-  #sheet td li { color: #222; }
-  #sheet td .c { font-weight: 700; color: #111; }
-  #sheet .s-foot { margin-top: 10pt; padding-top: 4pt; border-top: .5pt solid #ccc; font-size: 8pt; color: #555; }
-}
+footer{border-top:1px solid var(--line);padding:24px 0 calc(28px + var(--safe-b))}
+footer p+p{margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-b));transform:translate(-50%,10px);background:var(--ink);color:#fff;font-size:1rem;font-weight:500;padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:30}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{.head,.nav,.cta,.under,.toast{display:none!important}body{background:#fff}main{padding-top:0}}
 </style>
 </head>
 <body>
-<header class="head" id="head">
-  <div class="wrap">
-    <a class="brand" href="/calm"><img src="/images/opt/sam-avatar.jpg" alt="" width="64" height="64">Sam Osborne</a>
+<header class="head">
+  <div class="head-in">
+    <a class="brand" href="/calm">Sam Osborne</a>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <div class="progress" aria-hidden="true"><span id="prog"></span></div>
 </header>
 
-<main class="wrap">
-
-  <!-- 0 · Intro -->
-  <section class="screen" id="s-intro">
-    <span class="label">Free exercise</span>
-    <h1 id="hello">Under Your Skin</h1>
-    <p class="help">Do it with the first person who came to mind. About 10&nbsp;minutes.</p>
-    <p class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A574" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Answers stay on this device. What you type is sent to an AI to write examples, and isn&rsquo;t stored.</p>
-    <div class="nav"><button class="btn" type="button" id="startbtn">Start</button></div>
-    <div class="mini" id="resume" hidden><button type="button" id="restart">Start over</button></div>
-  </section>
+<main>
 
   <!-- 1 · Who -->
-  <section class="screen" id="s-who" data-step="1">
-    <span class="label">Name them</span>
-    <h2>Who&rsquo;s getting under your skin right now?</h2>
-    <p class="help">The one person who carries the most charge. First name or initials is enough.</p>
-    <label class="sr" for="a-who">First name or initials</label>
-    <input class="mt" type="text" id="a-who" data-key="who" maxlength="80" autocomplete="off" autocapitalize="words" enterkeyhint="next" data-focus placeholder="First name or initials">
-    <div class="gentle" id="who-note" role="status" hidden></div>
-    <div class="opts" role="group" aria-label="Where is this person in your life? (optional)">
-      <button class="opt" type="button" aria-pressed="false">A family member</button>
-      <button class="opt" type="button" aria-pressed="false">My partner</button>
-      <button class="opt" type="button" aria-pressed="false">Someone at work</button>
-      <button class="opt" type="button" aria-pressed="false">A client or customer</button>
-      <button class="opt" type="button" aria-pressed="false">A friend</button>
-      <button class="opt" type="button" aria-pressed="false">Someone else</button>
+  <section class="screen wrap" id="s-who">
+    <p class="intro" id="hello">The Under-Your-Skin Exercise. Six questions, about 10&nbsp;minutes.</p>
+    <h1>Who gets under your skin?</h1>
+    <p class="ask">Pick one person who gets to you, not someone who is harming you.</p>
+    <div class="field">
+      <label class="sr" for="a-who">First name or initials</label>
+      <input type="text" id="a-who" maxlength="40" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="First name or initials">
     </div>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next id="who-next">Next question</button></div>
-  </section>
-
-  <!-- 2 · What they did -->
-  <section class="screen" id="s-literal" data-step="2">
-    <span class="label">What they did</span>
-    <h2>What exactly did they say or do?</h2>
-    <p class="help">Pick one moment. The words, or what a camera would have caught.</p>
-    <label class="sr" for="a-literal">Exactly what they said or did</label>
-    <textarea class="mt" id="a-literal" data-key="literal" data-flag="camera" rows="3" data-focus></textarea>
-    <div class="gentle" data-flagnote="literal" role="status" hidden></div>
-    <details class="ex"><summary>See examples</summary><div class="exlist" data-ex="literal"></div></details>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>Next question</button></div>
-  </section>
-
-  <!-- 3 · Motor Function -->
-  <section class="screen" id="s-mf" data-step="3">
-    <span class="label">Your Motor Function</span>
-    <h2>Say the action in 3&ndash;4 words, starting with a verb.</h2>
-    <p class="help">Something a camera could record.</p>
-    <div class="gentle" id="mf-suggest" hidden><p>Suggested: <mark id="mf-sugg-text"></mark></p><p><button type="button" class="linkish" id="mf-use">Use this</button></p></div>
-    <label class="field-label" for="a-mf">The action, in 3&ndash;4 words</label>
-    <input type="text" id="a-mf" data-key="mf" data-flag="camera" maxlength="80" autocomplete="off" enterkeyhint="next" data-focus aria-describedby="mf-wc">
-    <p class="wc" id="mf-wc" aria-live="polite">0 words</p>
-    <div class="gentle" data-flagnote="mf" role="status" hidden></div>
-    <div class="gentle" id="mf-hint" role="status" hidden></div>
-    <details class="ex"><summary>See examples</summary><div class="exlist" data-ex="mf"></div></details>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>Next question</button></div>
-  </section>
-
-  <!-- 4 · Score it -->
-  <section class="screen" id="s-score" data-step="4">
-    <span class="label">Score it</span>
-    <h2>How one-sided does it feel right now?</h2>
-    <p class="help">0 = all upside. 100 = all cost. Most start near&nbsp;100.</p>
-    <div class="scale">
-      <div class="big" aria-hidden="true" id="v-before">80</div>
-      <div class="word" id="w-before"></div>
-      <div class="slider">
-        <button class="nudge" type="button" data-nudge="before" data-by="-1" aria-label="Lower">&minus;</button>
-        <input type="range" id="r-before" min="0" max="100" step="1" value="80" aria-label="How one-sided it feels, 0 to 100">
-        <button class="nudge" type="button" data-nudge="before" data-by="1" aria-label="Higher">+</button>
-      </div>
-      <div class="ends"><span>All upside</span><span>All cost</span></div>
+    <div class="opts" role="group" aria-label="Who are they to you? (optional)">
+      <button class="opt" type="button" aria-pressed="false" data-kind="Someone at work">Work</button>
+      <button class="opt" type="button" aria-pressed="false" data-kind="A client or customer">Client</button>
+      <button class="opt" type="button" aria-pressed="false" data-kind="My partner">Partner</button>
+      <button class="opt" type="button" aria-pressed="false" data-kind="A family member">Family</button>
+      <button class="opt" type="button" aria-pressed="false" data-kind="A friend">Friend</button>
+      <button class="opt" type="button" aria-pressed="false" data-kind="An ex">Ex</button>
     </div>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>Next question</button></div>
+    <p class="note" data-note role="status" hidden></p>
+    <div class="nav"><button class="btn" type="button" data-next>Start</button></div>
+    <p class="fine privacy">Your answers stay on this device. If you tap &ldquo;See examples,&rdquo; what you&rsquo;ve typed is sent to an AI to write them, and isn&rsquo;t stored.</p>
   </section>
 
-  <!-- 5 · Turn the mirror -->
-  <section class="screen" id="s-mirror" data-step="5" data-areas="mirror">
-    <span class="label">Turn the mirror</span>
-    <div class="mfhead"><small>Your Motor Function</small><b data-mf></b></div>
-    <h2 class="mt">Where have <em>you</em> done this exact action, in any form?</h2>
-    <p class="help">Keep going until you can honestly say you&rsquo;ve done it as much as they have. Who was there, when, what you said. Tap an area to add a moment.</p>
-    <div class="areas"></div>
-    <p class="found" aria-live="polite" data-total></p>
-    <div class="gentle" data-areanote role="status" hidden>Most people find more than they expect. Add at least three before moving on. That&rsquo;s where the shift comes from.</div>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>Next question</button></div>
-  </section>
-
-  <!-- 6 · The other side -->
-  <section class="screen" id="s-benefits" data-step="6" data-areas="benefits">
-    <span class="label">The other side</span>
-    <div class="mfhead"><small>Your Motor Function</small><b data-mf></b></div>
-    <h2 class="mt">From the moment you saw them do it, how has it served you?</h2>
-    <div class="prompt"><p id="bprompt" aria-live="polite"></p><button type="button" id="bprompt-next">Another question</button></div>
-    <p class="help">Small counts. Tap an area to add a benefit.</p>
-    <div class="areas"></div>
-    <p class="found" aria-live="polite" data-total></p>
-    <div class="gentle" data-areanote role="status" hidden>Most people find more than they expect. Add at least three before moving on. That&rsquo;s where the shift comes from.</div>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>Next question</button></div>
-  </section>
-
-  <!-- 7 · Look again + reflect -->
-  <section class="screen" id="s-again" data-step="7">
-    <span class="label">Look again</span>
-    <h2>Look at it again. Where is it now?</h2>
-    <p class="help">Don&rsquo;t aim for a number. Just notice.</p>
-    <div class="scale">
-      <div class="big" aria-hidden="true" id="v-after">80</div>
-      <div class="word" id="w-after"></div>
-      <div class="slider">
-        <button class="nudge" type="button" data-nudge="after" data-by="-1" aria-label="Lower">&minus;</button>
-        <input type="range" id="r-after" min="0" max="100" step="1" value="80" aria-label="New score, 0 to 100">
-        <button class="nudge" type="button" data-nudge="after" data-by="1" aria-label="Higher">+</button>
-      </div>
-      <div class="ends"><span>All upside</span><span>All cost</span></div>
+  <!-- 2 · The action -->
+  <section class="screen wrap" id="s-action">
+    <h1>What does <span data-name></span> do that gets to you?</h1>
+    <p class="ask">Just the action, in a few words. Something a camera could record.</p>
+    <div class="field">
+      <label class="sr" for="a-mf">What they do, in a few words</label>
+      <input type="text" id="a-mf" maxlength="80" autocomplete="off" enterkeyhint="next" placeholder="Interrupts before I finish">
     </div>
-    <label class="field-label" for="a-notice">What do you see differently now?</label>
-    <textarea id="a-notice" data-key="notice" rows="3"></textarea>
-    <div class="nav"><button class="back" type="button" data-prev aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="btn" type="button" data-next>See my results</button></div>
+    <p class="note" data-note role="status" hidden></p>
+    <div class="under"><button class="link" type="button" data-examples="mf" aria-expanded="false">See examples</button></div>
+    <div class="ex" data-ex="mf" aria-live="polite" hidden></div>
+    <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>Next</button></div>
   </section>
 
+  <!-- 3 · Score -->
+  <section class="screen wrap" id="s-before">
+    <h1>How do you see <span data-name></span> right now?</h1>
+    <p class="ask">Slide to what feels true. Most people start close to all&nbsp;cost.</p>
+    <div class="score" data-score="before"></div>
+    <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </section>
 
-  <!-- Result + CTA -->
+  <!-- 4 · The mirror -->
+  <section class="screen wrap" id="s-mirror" data-list="mirror">
+    <p class="theirs" data-mf></p>
+    <h1>Where have you done the same&nbsp;thing?</h1>
+    <p class="ask">To anyone, in any form. Find three real moments: who was there, and what you did.</p>
+    <div class="field lines"></div>
+    <p class="note" data-note role="status" hidden></p>
+    <div class="under"><button class="link" type="button" data-add>Add another</button><button class="link" type="button" data-examples="mirror" aria-expanded="false">See examples</button></div>
+    <div class="ex" data-ex="mirror" aria-live="polite" hidden></div>
+    <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </section>
+
+  <!-- 5 · The other side -->
+  <section class="screen wrap" id="s-benefits" data-list="benefits">
+    <p class="theirs" data-mf></p>
+    <h1>How has it served&nbsp;you?</h1>
+    <p class="ask">Because of it, what did you learn, build or get stronger at? Find three. Small ones count.</p>
+    <div class="field lines"></div>
+    <p class="note" data-note role="status" hidden></p>
+    <div class="under"><button class="link" type="button" data-add>Add another</button><button class="link" type="button" data-examples="benefits" aria-expanded="false">See examples</button></div>
+    <div class="ex" data-ex="benefits" aria-live="polite" hidden></div>
+    <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>Next</button></div>
+  </section>
+
+  <!-- 6 · Look again -->
+  <section class="screen wrap" id="s-after">
+    <h1>Now look at <span data-name></span> again.</h1>
+    <p class="ask">Don&rsquo;t aim for a number. Just notice.</p>
+    <div class="score" data-score="after"></div>
+    <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>See my result</button></div>
+  </section>
+
+  <!-- Result -->
   <section class="screen" id="s-done">
-    <span class="label">Your result</span>
-    <h2>Here&rsquo;s where you landed.</h2>
-    <p class="mf-big" id="r-mf"></p>
-    <p class="meta" id="r-meta"></p>
-    <div class="shift">
-      <h3>Found by area</h3>
-      <div class="bars-l">Your moments <span id="r-mcount"></span></div>
-      <div class="bars" id="r-mirror"></div>
-      <div class="bars-l">Benefits <span id="r-bcount"></span></div>
-      <div class="bars" id="r-benefits"></div>
+    <div class="wrap">
+      <h1 id="r-title"></h1>
+      <p class="ask" id="r-note"></p>
+      <div class="res">
+        <div><div class="res-row"><span>Before</span><b id="r-before"></b></div><div class="res-bar" aria-hidden="true"><i id="b-before"></i></div></div>
+        <div><div class="res-row"><span>Now</span><b id="r-after"></b></div><div class="res-bar" aria-hidden="true"><i id="b-after"></i></div></div>
+      </div>
+      <div class="found"><h2>Where you&rsquo;ve done it too</h2><ul id="r-mirror"></ul></div>
+      <div class="found"><h2>How it has served you</h2><ul id="r-benefits"></ul></div>
+      <div class="under"><button class="link" type="button" id="dl">Save my answers</button><button class="link" type="button" id="back">Change an answer</button><button class="link" type="button" id="clear">Start over</button></div>
     </div>
-    <div class="shift">
-      <div class="moved"><b id="moved">0</b><span id="moved-l">points toward balance</span></div>
-      <div class="row"><span>Before</span><div class="track"><div class="fill" id="f-before"></div></div><b id="d-before">0</b></div>
-      <div class="row"><span>After</span><div class="track"><div class="fill after" id="f-after"></div></div><b id="d-after">0</b></div>
-      <p class="note" id="note"></p>
-    </div>
-    <details class="mine">
-      <summary>See my answers</summary>
-      <div class="recap" id="recap"></div>
-    </details>
-    <div class="mini"><button type="button" id="dl">Save</button><button type="button" id="pr">Print</button><button type="button" id="clear">Start over</button></div>
-
     <div class="cta">
-      <h2>This is where a session begins.</h2>
-      <p class="help">We work through what you named today, one-to-one, by video.</p>
-      <a class="btn" href="https://calendly.com/sam-samosborne/20min" target="_blank" rel="noopener">Book a free 20-minute call</a>
-      <a class="btn quiet more" href="/calm">Learn more about Sam and working with him</a>
-      <div class="quote">
-        <p>&ldquo;One session with Sam cleared more black clouds than anything I have ever previously experienced.&rdquo;</p>
-        <cite>Graham Harvey &middot; Professional Speakers Australia Hall of Fame</cite>
+      <div class="wrap">
+        <h2>This is where a session begins.</h2>
+        <p>Work it through one-to-one with Sam, by video.</p>
+        <a class="btn" href="https://calendly.com/sam-samosborne/20min" target="_blank" rel="noopener">Book a free 20-min fit call</a>
+        <p class="after"><a class="link" href="/calm">See how private sessions work</a></p>
+        <blockquote>&ldquo;One session with Sam cleared more black clouds than anything I have ever previously experienced.&rdquo;<cite>Graham Harvey, Professional Speakers Australia Hall of Fame</cite></blockquote>
       </div>
     </div>
   </section>
+</main>
 
-  <div id="sheet" aria-hidden="true"></div>
-
-  <footer>
+<footer>
+  <div class="wrap fine">
     <p>This exercise is educational and is not therapy or a substitute for professional care. If you&rsquo;re in crisis, please contact a licensed professional or local emergency services.</p>
-    <p class="noprint">Prefer paper? <a href="/downloads/under-your-skin-exercise.pdf" target="_blank" rel="noopener">Printable PDF</a> &middot; <a href="/calm">Work With Sam</a> &middot; <a href="/privacy">Privacy</a></p>
+    <p>Prefer paper? <a href="/downloads/under-your-skin-exercise.pdf" target="_blank" rel="noopener">Printable PDF</a> &middot; <a href="/calm">Work With Sam</a> &middot; <a href="/privacy">Privacy</a></p>
     <p>Based on The Demartini Method&reg;, created by Dr. John F. Demartini. Property of the Demartini Institute. <a href="https://www.drdemartini.com" target="_blank" rel="noopener">www.DrDemartini.com</a> Sam Osborne is a trained Demartini Method Facilitator.</p>
     <p>&copy; 2026 Sam Osborne &middot; <a href="/">samosborne.net</a></p>
-  </footer>
-</main>
+  </div>
+</footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 /* ============================================================
    EDITABLE COPY
-   Change wording here. The logic below reads from these objects.
    ============================================================ */
 
-/* The Seven Areas of Life, in display order. */
-var AREAS = [
-  { key: 'spiritual', name: 'Spiritual',       short: 'Spi' },
-  { key: 'mental',    name: 'Mental',          short: 'Men' },
-  { key: 'vocational',name: 'Vocational',      short: 'Voc' },
-  { key: 'financial', name: 'Financial',       short: 'Fin' },
-  { key: 'family',    name: 'Family/Domestic', short: 'Fam' },
-  { key: 'social',    name: 'Social',          short: 'Soc' },
-  { key: 'physical',  name: 'Physical',        short: 'Phy' }
-];
-
-/* Every example on the page. Shown only behind "See examples". Never written into an input. */
+/* Built-in examples, shown behind "See examples" if the AI can't answer.
+   The AI writes for the seven areas of life; AREAS gives each its plain name. */
+var AREAS = { vocational:'At work', family:'At home', social:'With friends', financial:'With money', mental:'In your head', physical:'With your health', spiritual:'With your values' };
 var EXAMPLES = {
-  who: ['My manager, Priya', 'My husband, Dave', 'My brother Mark'],
-  words: ['My boss strung me along.', 'My husband never listens.', 'My mum is so critical.'],
-  literal: [
-    { label: 'My boss strung me along',   literal: 'He said, “You’ll make partner next year.” A year later, he didn’t raise it.' },
-    { label: 'She dismissed me',          literal: 'She looked at her phone while I was presenting.' },
-    { label: 'My husband never listens',  literal: 'He kept watching the game while I told him about my day.' },
-    { label: 'My mum is critical',        literal: 'She said, “Are you really wearing that?”' }
-  ],
-  source: {
-    observed: ['I was in the meeting.', 'I was at the dinner table.'],
-    reported: ['A colleague told me.', 'My sister told me.', 'I saw it in a group chat.']
+  mf: {
+    'Someone at work':      ['Interrupts before I finish', 'Asks to approve every email', 'Presents my idea as theirs'],
+    'A client or customer': ['Joins the call late', 'Asks for a lower price', 'Raises their voice on calls'],
+    'My partner':           ['Watches the game while I talk', 'Asks to see the receipt', 'Closes the door mid-conversation'],
+    'A family member':      ['Comments on what I wear', 'Sits while I clear the table', 'Tells me where to sit'],
+    'A friend':             ['Cancels plans by text', 'Calls only to borrow things', 'Repeats what I told them'],
+    'An ex':                ['Leaves my messages unanswered', 'Arrives late for pickup', 'Tells our friends their version'],
+    '':                     ['Interrupts before I finish', 'Looks away while I speak', 'Promises what isn\u2019t delivered']
   },
-  sting: 'In “You’ll make partner next year,” the charge might sit in the promise itself, the confidence it was said with, or the year of silence that followed.',
-  mf: [
-    { label: 'Strung me along', mf: 'Promises what isn’t delivered' },
-    { label: 'Dismissive',      mf: 'Looks away while I speak' },
-    { label: 'Controlling',     mf: 'Requests approval before sending' },
-    { label: 'Ignores me',      mf: 'Withholds a reply' },
-    { label: 'Rude',            mf: 'Interrupts before I finish' }
-  ],
   mirror: {
-    intro: 'Worked example: a manager who said “You’ll make partner next year,” and ‘Promises what isn’t delivered.’ Use these as places to look, then write your own moment.',
-    footer: 'Tightest matches have the same order: you promised first, to get a yes, then didn’t deliver.',
-    areas: {
-      spiritual:  ['Spoke a vow or commitment aloud and later acted against it', 'Told someone “it’ll all work out” and it didn’t', 'Committed to a practice and stopped showing up'],
-      mental:     ['“I’ll read that / take that course” and never opened it', '“Let me think it over and get back to you,” then no reply', 'Promised yourself you’d stop replaying something, then kept replaying it'],
-      vocational: ['Told a client “You’ll have it Friday,” and it went out Tuesday', 'Told someone on your team “We’ll look at a raise soon,” then didn’t', 'A pitch or proposal promised more than you delivered'],
-      financial:  ['“I’ll pay you back,” then paid late, less, or never', '“We’ll save for that,” then spent it elsewhere', 'Projections in a plan that didn’t materialize'],
-      family:     ['“I’ll be home for dinner,” then stayed late', 'Told your partner “This weekend I’ll fix it”', 'Promised the kids or your parents a trip or visit, then cancelled'],
-      social:     ['“Let’s get coffee soon” and never sent a date', 'RSVP’d yes and didn’t go', '“I’ve got your back,” then stayed quiet'],
-      physical:   ['Told your doctor “I’ll cut back,” then didn’t', 'Signed up for a gym or race and stopped going', '“After this project I’ll rest,” then took the next one']
-    }
+    vocational: ['When did a colleague, client or someone on your team get this from you?'],
+    family:     ['When did your partner, a parent or your kids get it?'],
+    social:     ['Which friend would say you\u2019ve done it to them?'],
+    mental:     ['When have you done it to yourself?']
   },
   benefits: {
-    intro: 'Worked example: a manager who said “You’ll make partner next year,” and ‘Promises what isn’t delivered.’ Use these as places to look, then write your own moment.',
-    footer: 'Their undelivered promise delivered something to you.',
-    areas: {
-      spiritual:  ['Got clear on what you actually want from your work', 'Learned to trust your own read over someone else’s promise', 'Prompted a look at the promises you make'],
-      mental:     ['Learned to ask “What exactly has to happen, and by when?”', 'Got sharper at spotting vague commitments', 'Started keeping a written record of your wins'],
-      vocational: ['Built the case for your own promotion', 'Started conversations with recruiters and other firms', 'Now give your own team clear criteria'],
-      financial:  ['Negotiated harder on your next offer', 'Built savings so one person’s word doesn’t decide your future', 'Started asking for terms in writing'],
-      family:     ['Talked with your partner about what really matters', 'More evenings at home once you stopped over-working for the promise', 'Became the parent who keeps their word on small things'],
-      social:     ['Rebuilt your network outside the company', 'Found allies who’d heard the same promise', 'Now mentor someone in the same spot'],
-      physical:   ['Stopped the late nights spent chasing it', 'Took the holiday you’d been putting off', 'Energy and drive to go after what you want']
-    }
+    vocational: ['What did you get better at because you had to?'],
+    family:     ['Who did you grow closer to because of it?'],
+    financial:  ['What did you earn, save or ask for that you wouldn\u2019t have?'],
+    mental:     ['What do you now see sooner, or say more clearly?']
   }
 };
 
-/* Examples that follow what the person types. Everything runs on the device; nothing is sent anywhere.
-   LABEL_EXAMPLES: if any of "words" appears in their "Say it your way" answer (or literal line),
-   the Literal Line and Motor Function screens show this example first. Add entries freely.
-   RELATION_EXAMPLES: chosen on screen 1; swaps the general examples on screens 3 and 4. */
-var LABEL_EXAMPLES = [
-  { words: ['bossy', 'bossed', 'bossing', 'ordered me', 'orders me', 'ordering me'], label: 'Bossy', literal: 'He said, \u201CPut that down and do this first.\u201D', mf: 'Directs my next task' },
-  { words: ['controlling', 'controls', 'micromanages', 'micromanaging', 'micromanager'], label: 'Controlling', literal: 'He said, \u201CSend me the file before you send it to anyone else.\u201D', mf: 'Requests approval before sending' },
-  { words: ['narcissist', 'narcissistic', 'self-centered', 'self-centred', 'self-absorbed', 'egotistical'], label: 'Narcissist', literal: 'He talked about his promotion for twenty minutes and didn\u2019t ask about my week.', mf: 'Talks without asking questions' },
-  { words: ['selfish', 'greedy'], label: 'Selfish', literal: 'She took the last two slices before anyone else had one.', mf: 'Takes before offering' },
-  { words: ['dismissive', 'dismissed', 'dismissing', 'brushed me off', 'brushes me off'], label: 'Dismissive', literal: 'She looked at her phone while I was talking.', mf: 'Looks away while I speak' },
-  { words: ['rude', 'interrupts', 'interrupted', 'interrupting', 'talks over', 'talked over'], label: 'Rude', literal: 'He started talking before I finished my sentence.', mf: 'Interrupts before I finish' },
-  { words: ['disrespectful', 'disrespected', 'disrespects', 'disrespect'], label: 'Disrespectful', literal: 'She rolled her eyes and said, \u201CHere we go.\u201D', mf: 'Rolls eyes while I speak' },
-  { words: ['manipulative', 'manipulated', 'manipulating', 'manipulates', 'gaslighting', 'gaslit', 'gaslights'], label: 'Manipulative', literal: 'He said, \u201CI never said that,\u201D about something I heard him say.', mf: 'Says \u201CI never said that\u201D' },
-  { words: ['liar', 'lied', 'lying', 'lies', 'dishonest'], label: 'Liar', literal: 'She said the report had been sent. It went out two days later.', mf: 'Says \u201Cdone\u201D before doing' },
-  { words: ['lazy', "doesn't pull", 'pull his weight', 'pull her weight', 'pulls his weight', 'pulls her weight'], label: 'Lazy', literal: 'He stayed on the couch while I carried the groceries in.', mf: 'Sits while I carry' },
-  { words: ['arrogant', 'cocky', 'know-it-all', 'know it all', 'acts superior'], label: 'Arrogant', literal: 'He explained my own job to me in front of the client.', mf: 'Explains my work to others' },
-  { words: ['condescending', 'patronizing', 'patronising', 'talks down', 'talked down'], label: 'Condescending', literal: 'She said, \u201CLet me make this simple for you.\u201D', mf: 'Offers to simplify for me' },
-  { words: ['critical', 'criticized', 'criticised', 'criticizes', 'criticises', 'judgmental', 'judgemental', 'judging', 'judges me', 'judged me'], label: 'Critical', literal: 'She said, \u201CAre you really wearing that?\u201D', mf: 'Questions my clothes aloud' },
-  { words: ['ignored', 'ignores', 'ignoring', 'ghosted', 'ghosting', 'silent treatment', "doesn't listen", 'never listens', "didn't listen"], label: 'Ignores me', literal: 'He kept watching the game while I told him about my day.', mf: 'Watches screen while I speak' },
-  { words: ['mean to me', 'so mean', 'was mean', 'is mean', 'cruel', 'nasty', 'humiliated', 'embarrassed me'], label: 'Mean', literal: 'He laughed and said, \u201CNice haircut,\u201D to the whole table.', mf: 'Comments on my appearance' },
-  { words: ['cold', 'distant', 'shut me out', 'shuts me out', 'unaffectionate', 'withdrawn'], label: 'Cold', literal: 'She turned away when I went to hug her.', mf: 'Turns away from touch' },
-  { words: ['passive-aggressive', 'passive aggressive', 'sulking', 'sulked', 'sulks'], label: 'Passive-aggressive', literal: 'He said, \u201CFine,\u201D and closed the door.', mf: 'Answers in one word' },
-  { words: ['unreliable', 'flaky', 'flake', 'bailed', 'bails', 'cancelled on me', 'canceled on me'], label: 'Flaky', literal: 'She cancelled dinner an hour before, by text.', mf: 'Cancels plans by text' },
-  { words: ['jealous', 'possessive', 'suspicious'], label: 'Jealous', literal: 'He asked, \u201CWho was that?\u201D when my phone rang.', mf: 'Asks who called me' },
-  { words: ['needy', 'clingy', 'smothering'], label: 'Needy', literal: 'She called four times while I was out with friends.', mf: 'Calls while I\u2019m out' },
-  { words: ['stingy', 'cheapskate'], label: 'Stingy', literal: 'He asked to split the bill item by item.', mf: 'Splits the bill exactly' },
-  { words: ['hypocrite', 'hypocritical', 'double standard'], label: 'Hypocrite', literal: 'She told me to cut back on drinking while holding a glass of wine.', mf: 'Advises while doing it' },
-  { words: ['incompetent', 'useless', 'clueless'], label: 'Incompetent', literal: 'She sent the client the wrong file twice.', mf: 'Sends the wrong file' },
-  { words: ['unfair', 'favoritism', 'favouritism', 'plays favorites', 'plays favourites'], label: 'Unfair', literal: 'He said, \u201CI\u2019m giving the account to Dana.\u201D', mf: 'Assigns work to another' },
-  { words: ['blames', 'blamed', 'blaming', 'toxic'], label: 'Blames me', literal: 'He raised his voice and said, \u201CThis is your fault.\u201D', mf: 'Says \u201Cyour fault\u201D aloud' },
-  { words: ['took credit', 'takes credit', 'stole my idea', 'stole credit'], label: 'Took credit', literal: 'He said, \u201CI had an idea,\u201D and presented my slide.', mf: 'Presents my slide as his' },
-  { words: ['fraud', 'scam', 'scammed', 'defrauded', 'conned', 'con man', 'strung me along', 'strings me along', 'broken promise', 'broke his promise', 'broke her promise', 'empty promises'], label: 'Fraud', literal: 'He said, \u201CThe money will be back in your account by Friday.\u201D It wasn\u2019t.', mf: 'Promises what isn\u2019t delivered' }
+/* If someone types a label instead of an action, offer the action under it. */
+var LABELS = [
+  { words: ['bossy', 'bossed', 'bossing', 'ordered me', 'orders me', 'ordering me'], action: 'Directs my next task' },
+  { words: ['controlling', 'controls', 'micromanages', 'micromanaging', 'micromanager'], action: 'Requests approval before sending' },
+  { words: ['narcissist', 'narcissistic', 'self-centered', 'self-centred', 'self-absorbed', 'egotistical'], action: 'Talks without asking questions' },
+  { words: ['selfish', 'greedy'], action: 'Takes before offering' },
+  { words: ['dismissive', 'dismissed', 'dismissing', 'brushed me off', 'brushes me off'], action: 'Looks away while I speak' },
+  { words: ['rude', 'interrupts', 'interrupted', 'interrupting', 'talks over', 'talked over'], action: 'Interrupts before I finish' },
+  { words: ['disrespectful', 'disrespected', 'disrespects', 'disrespect'], action: 'Rolls eyes while I speak' },
+  { words: ['manipulative', 'manipulated', 'manipulating', 'manipulates', 'gaslighting', 'gaslit', 'gaslights'], action: 'Says \u201CI never said that\u201D' },
+  { words: ['liar', 'lied', 'lying', 'lies', 'dishonest'], action: 'Says \u201Cdone\u201D before doing' },
+  { words: ['lazy', "doesn't pull", 'pull his weight', 'pull her weight', 'pulls his weight', 'pulls her weight'], action: 'Sits while I carry' },
+  { words: ['arrogant', 'cocky', 'know-it-all', 'know it all', 'acts superior'], action: 'Explains my work to others' },
+  { words: ['condescending', 'patronizing', 'patronising', 'talks down', 'talked down'], action: 'Offers to simplify for me' },
+  { words: ['critical', 'criticized', 'criticised', 'criticizes', 'criticises', 'judgmental', 'judgemental', 'judging', 'judges me', 'judged me'], action: 'Questions my clothes aloud' },
+  { words: ['ignored', 'ignores', 'ignoring', 'ghosted', 'ghosting', 'silent treatment', "doesn't listen", 'never listens', "didn't listen"], action: 'Watches screen while I speak' },
+  { words: ['mean to me', 'so mean', 'was mean', 'is mean', 'cruel', 'nasty', 'humiliated', 'embarrassed me'], action: 'Comments on my appearance' },
+  { words: ['cold', 'distant', 'shut me out', 'shuts me out', 'unaffectionate', 'withdrawn'], action: 'Turns away from touch' },
+  { words: ['passive-aggressive', 'passive aggressive', 'sulking', 'sulked', 'sulks'], action: 'Answers in one word' },
+  { words: ['unreliable', 'flaky', 'flake', 'bailed', 'bails', 'cancelled on me', 'canceled on me'], action: 'Cancels plans by text' },
+  { words: ['jealous', 'possessive', 'suspicious'], action: 'Asks who called me' },
+  { words: ['needy', 'clingy', 'smothering'], action: 'Calls while I\u2019m out' },
+  { words: ['stingy', 'cheapskate'], action: 'Splits the bill exactly' },
+  { words: ['hypocrite', 'hypocritical', 'double standard'], action: 'Advises while doing it' },
+  { words: ['incompetent', 'useless', 'clueless'], action: 'Sends the wrong file' },
+  { words: ['unfair', 'favoritism', 'favouritism', 'plays favorites', 'plays favourites'], action: 'Assigns work to another' },
+  { words: ['blames', 'blamed', 'blaming', 'toxic'], action: 'Says \u201Cyour fault\u201D aloud' },
+  { words: ['took credit', 'takes credit', 'stole my idea', 'stole credit'], action: 'Presents my slide as his' },
+  { words: ['fraud', 'scam', 'scammed', 'defrauded', 'conned', 'con man', 'strung me along', 'strings me along', 'broken promise', 'broke his promise', 'broke her promise', 'empty promises'], action: 'Promises what isn\u2019t delivered' }
 ];
-
-var RELATION_EXAMPLES = {
-  family: {
-    words: ['My brother never pulls his weight.', 'Mum is so critical.', 'My sister is bossy.'],
-    literal: [
-      { label: 'Never pulls his weight', literal: 'He stayed on his phone while I cleared the table.' },
-      { label: 'Mum is critical',        literal: 'She said, \u201CAre you really wearing that?\u201D' },
-      { label: 'My sister is bossy',     literal: 'She said, \u201CSit at the end, not next to Dad.\u201D' }
-    ]
-  },
-  partner: {
-    words: ['He never listens.', 'She\u2019s controlling about money.', 'He shuts me out.'],
-    literal: [
-      { label: 'He never listens',     literal: 'He kept watching the game while I told him about my day.' },
-      { label: 'Controlling about money', literal: 'She asked to see the receipt for the jacket.' },
-      { label: 'He shuts me out',      literal: 'He went to the spare room and closed the door.' }
-    ]
-  },
-  work: {
-    words: ['She dismissed me in front of the team.', 'My boss micromanages me.', 'He took credit for my idea.'],
-    literal: [
-      { label: 'She dismissed me', literal: 'She looked at her phone while I presented.' },
-      { label: 'He micromanages',  literal: 'He asked me to cc him on every email to the client.' },
-      { label: 'He took credit',   literal: 'He said, \u201CI had an idea,\u201D and presented my slide.' }
-    ]
-  },
-  client: {
-    words: ['He\u2019s impossible to please.', 'She disrespects my time.', 'He\u2019s squeezing me on price.'],
-    literal: [
-      { label: 'Impossible to please', literal: 'He sent the draft back with forty comments.' },
-      { label: 'Disrespects my time',  literal: 'She joined the call twenty minutes late.' },
-      { label: 'Squeezing me on price', literal: 'He said, \u201CYour competitor will do it for half.\u201D' }
-    ]
-  },
-  friend: {
-    words: ['She\u2019s flaky.', 'He only calls when he needs something.', 'She talked behind my back.'],
-    literal: [
-      { label: 'She\u2019s flaky',          literal: 'She cancelled dinner an hour before, by text.' },
-      { label: 'Only calls when he needs something', literal: 'He called and asked to borrow the truck.' },
-      { label: 'Talked behind my back',  literal: 'She told Amy what I\u2019d said about my marriage.' }
-    ]
-  }
-};
-
-/* Screen 1 option text -> RELATION_EXAMPLES key. "Someone else" uses the general examples. */
-var RELATION_KEYS = { 'A family member': 'family', 'My partner': 'partner', 'Someone at work': 'work', 'A client or customer': 'client', 'A friend': 'friend' };
-
-/* Rotating helper prompts on the benefits screen. */
-var BENEFIT_PROMPTS = [
-  'What has this pushed you to learn, build, or become?',
-  'Where has it made you stronger, sharper, or more determined?',
-  'If a close friend had lived this, what would it have given them?'
-];
-
-/* Flag words. Lowercase, matched as whole words or phrases. Add to any list. */
-var FLAGS = {
-  judgment:   ['manipulated', 'manipulative', 'criticized', 'dismissed', 'disrespectful', 'unfair', 'selfish', 'lazy', 'rude', 'arrogant', 'mean', 'cruel', 'toxic', 'narcissist', 'liar', 'fraud', 'scam', 'stole', 'cheated', 'bossy', 'narcissistic', 'self-centered', 'dismissive', 'condescending', 'patronizing', 'judgmental', 'flaky', 'needy', 'clingy', 'possessive', 'stingy', 'hypocrite', 'hypocritical', 'incompetent', 'gaslighting', 'gaslit', 'passive-aggressive', 'dishonest'],
-  diagnostic: ['abusive', 'alcoholic', 'crazy', 'controlling', 'unloving'],
-  scale:      ['always', 'never', 'constantly', 'extremely', 'every time', 'deeply'],
-  impact:     ['made me feel', 'hurt me', 'humiliated me', 'upset me', 'disrespected me', 'triggered me']
-};
-
-/* What the gentle note says. "verdict" is used on Say it your way; "camera" on the literal line and Motor Function. */
-var FLAG_NOTES = {
-  verdict: 'These are verdicts. We\u2019ll find the action under them next.',
-  camera:  'Labels aren\u2019t endpoints. What would a camera have caught?',
-  extra: {
-    scale:      '\u201CAlways\u201D and \u201Cnever\u201D stretch one moment into all of them. Pick one time.',
-    impact:     'That\u2019s the effect on you. What did they do?',
-    diagnostic: 'That\u2019s a diagnosis. What did you see or hear?'
-  }
-};
-
-/* Words that suggest a group rather than one person on the Who screen. */
-var GROUP_WORDS = ['people', 'everyone', 'everybody', 'they', 'them', 'clients', 'customers', 'men', 'women', 'guys', 'lawyers', 'attorneys', 'doctors', 'politicians', 'managers', 'bosses', 'coworkers', 'co-workers', 'colleagues', 'society', 'the world', 'the government', 'the media', 'my family', 'my parents', 'my kids', 'my team', 'millennials', 'boomers', 'teachers', 'cops', 'the police'];
 
 var COPY = {
-  whoEmpty: 'Pick one person and one moment. A first name or initials is enough.',
-  whoGroup: 'Pick one person and one moment.',
-  whoGroupBtn: 'It\u2019s one person. Continue',
-  mfEmpty: 'Write the action first. Three or four words, starting with a verb.',
-  mfNotYet: 'Picture the moment on video. What do their hands, face, or mouth do? Start with that verb.',
-  areasBtn: 'Continue anyway'
+  who:      'Add a first name or initials to start.',
+  action:   'Write what they do in a few words, starting with a verb.',
+  label:    'That\u2019s a label. What did they do? For example: ',
+  use:      'Use this',
+  list0:    'Write at least one. That\u2019s where the shift comes from.',
+  list:     'Three is where it starts to shift. Can you find one more?',
+  anyway:   'Continue anyway',
+  waiting:  'Writing examples for you\u2026',
+  row:      { mirror: ['A time you did it', 'Another time', 'One more'], benefits: ['One way it served you', 'Another way', 'One more'] }
 };
 
 /* ============================================================
    LOGIC
    ============================================================ */
 (function(){
-  var KEY='uys-exercise-v3';
-  function blankAreas(){ var o={}; AREAS.forEach(function(a){ o[a.key]=[]; }); return o; }
-  var S={step:0,kind:'',name:'',who:'',words:'',literal:'',source:'',sting:[],stingText:'',mf:'',before:80,pull:0,
-         mirror:blankAreas(),benefits:blankAreas(),after:null,notice:'',differently:'',v:4};
+  var KEY='uys-exercise-v4', OLD=['uys-exercise-v3','uys-exercise-v2','uys-exercise-v1'];
+  var S={step:0,who:'',kind:'',mf:'',before:80,after:null,mirror:[],benefits:[]};
+  function $(id){ return document.getElementById(id); }
+  function all(q,el){ return [].slice.call((el||document).querySelectorAll(q)); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function str(v,n){ return typeof v==='string'?v.slice(0,n):''; }
+  function pct(v){ v=Math.round(+v); return v>=0&&v<=100?v:80; }
 
-  // restore (and carry over the few answers that still fit from the older version)
+  // restore answers, including ones saved by the earlier, longer version
   try{
-    var raw=localStorage.getItem(KEY);
-    if(raw){
-      var o=JSON.parse(raw);
-      for(var k in o) if(k in S && k!=='mirror' && k!=='benefits') S[k]=o[k];
-      ['mirror','benefits'].forEach(function(g){ if(o[g]) AREAS.forEach(function(a){ if(Array.isArray(o[g][a.key])) S[g][a.key]=o[g][a.key].map(String); }); });
-      if(o.v!==4){ S.v=4; if(S.step>0) S.step=1; }   // screens were renumbered in the 7-step version
-    } else {
-      var old=localStorage.getItem('uys-exercise-v2')||localStorage.getItem('uys-exercise-v1');
-      if(old){
-        var p=JSON.parse(old);
-        ['kind','name','before','pull','notice','differently'].forEach(function(f){ if(f in p) S[f]=p[f]; });
-        if(p.specific) S.literal=p.specific;
-        S.step=1;
-      }
+    var o=JSON.parse(localStorage.getItem(KEY)||'null'), prior=!o&&JSON.parse(localStorage.getItem(OLD[0])||'null'), d=o||prior;
+    if(d){
+      S.who=str(d.who,40); S.kind=str(d.kind,40); S.mf=str(d.mf,80);
+      if(typeof d.before==='number') S.before=pct(d.before);
+      if(typeof d.after==='number') S.after=pct(d.after);
+      ['mirror','benefits'].forEach(function(g){
+        var a=d[g]||[]; if(!Array.isArray(a)) a=Object.keys(a).reduce(function(m,k){ return m.concat(a[k]); },[]);
+        S[g]=a.map(function(x){ return str(x,300); }).filter(Boolean);
+      });
+      S.step=o?(+o.step||0):0;
     }
   }catch(e){}
-  if(typeof S.step!=='number'||S.step<0) S.step=0;
-  if(!Array.isArray(S.sting)) S.sting=[];
-  ['name','who','words','literal','stingText','mf','notice','differently','kind','source'].forEach(function(f){ if(typeof S[f]!=='string') S[f]=''; });
-
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
-  function wipe(){ try{ localStorage.removeItem(KEY); localStorage.removeItem('uys-exercise-v2'); localStorage.removeItem('uys-exercise-v1'); }catch(e){} }
-  function $(id){ return document.getElementById(id); }
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
-  function words(s){ s=String(s).trim(); return s?s.split(/\s+/).length:0; }
-  function cut(s,n){ s=String(s).replace(/\s+/g,' ').trim(); return s.length>n?s.slice(0,n-1).trim()+'\u2026':s; }
+  function filled(g){ return S[g].map(function(x){ return x.trim(); }).filter(Boolean); }
+
+  var screens=all('.screen'), LAST=screens.length-1;
   var DESKTOP=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var tt; function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){ t.classList.remove('on'); },1800); }
+  function note(sc,html){ var n=sc.querySelector('[data-note]'); if(n){ n.innerHTML=html||''; n.hidden=!html; } }
 
-  // greet by first name if they just signed up on this device
-  try{ var nm=(localStorage.getItem('uys-first-name')||'').trim().split(' ')[0]; if(nm) $('hello').textContent='It\u2019s yours, '+nm.slice(0,30)+'.'; }catch(e){}
+  try{ var nm=(localStorage.getItem('uys-first-name')||'').trim().split(' ')[0]; if(nm) $('hello').textContent='It\u2019s yours, '+nm.slice(0,30)+'. Six questions, about 10\u00A0minutes.'; }catch(e){}
 
-  /* ---------- examples (read-only text) ---------- */
-  function ul(a){ return '<ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'; }
-  /* ---------- AI-written examples ----------
-     What they type is sent to /api/examples (a Cloudflare function on this site), which asks an AI model
-     for examples fitted to their words. If it is not set up or fails, the built-in examples stay. */
-  var AI_ON=location.protocol.indexOf('http')===0;
-  var AI_STEP={ 's-literal':'literal', 's-mf':'mf', 's-mirror':'mirror', 's-benefits':'benefits' };
-  var AI_NEED={
-    words:function(){ return S.name.trim()||S.kind; },
-    literal:function(){ return S.kind||S.who.trim(); },
-    sting:function(){ return S.literal.trim(); },
-    mf:function(){ return S.literal.trim(); },
-    mirror:function(){ return S.mf.trim(); },
-    benefits:function(){ return S.mf.trim(); }
-  };
-  var AI={ got:{}, wait:{}, off:false };
-  function aiPayload(step){
-    return { step:step, kind:S.kind, literal:S.literal, mf:S.mf };
-  }
-  function aiKey(step){ return JSON.stringify(aiPayload(step)); }
-  function aiNow(step){ var g=AI.got[step]; return g && g.key===aiKey(step) ? g.data : null; }
-  function aiHead(){ return '<div class="ex-h">Written for you</div>'; }
-  function aiWait(step){ return AI.wait[step]===aiKey(step) ? '<p class="ex-intro ai-wait">Writing examples for you&hellip;</p>' : ''; }
-  function aiFetch(step,done){
-    if(!AI_ON || AI.off || !AI_NEED[step] || !AI_NEED[step]()) return;
-    var key=aiKey(step);
-    if(aiNow(step) || AI.wait[step]===key) return;
-    try{ var c=sessionStorage.getItem('uys-ai:'+key); if(c){ AI.got[step]={key:key,data:JSON.parse(c)}; if(done) done(); return; } }catch(e){}
-    AI.wait[step]=key; if(done) done();
-    var ctl=window.AbortController?new AbortController():null, timer=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
-    fetch('/api/examples',{ method:'POST', headers:{'content-type':'application/json'}, body:key, signal:ctl?ctl.signal:undefined })
-      .then(function(r){ if(r.status===503||r.status===404||r.status===405) AI.off=true; if(!r.ok){ r.text().then(function(t){ try{ console.warn('AI examples unavailable ('+r.status+'): '+t.slice(0,300)); }catch(e){} }); return null; } return r.json(); })
-      .catch(function(){ return null; })
-      .then(function(d){
-        clearTimeout(timer);
-        if(AI.wait[step]===key) delete AI.wait[step];
-        if(d && !d.error){ AI.got[step]={key:key,data:d}; try{ sessionStorage.setItem('uys-ai:'+key,JSON.stringify(d)); }catch(e){} }
-        if(done) done();
-      });
-  }
-  function aiRefresh(sc){
-    var step=AI_STEP[sc.id]; if(!step) return;
-    function redraw(){ if(screens[S.step]!==sc) return; if(step==='mirror'||step==='benefits') drawAreaEx(step); else renderEx(sc); if(step==='mf') drawSugg(); }
-    aiFetch(step,redraw);
-    if(step==='mirror') aiFetch('benefits');   // get the next screen's examples ready
-  }
-
-  /* examples that follow what they typed (all on the device) */
-  var LABEL_RX=LABEL_EXAMPLES.map(function(e){
-    return e.words.map(function(w){
-      var pat=w.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+').replace(/'/g,"['\u2019]");
-      return new RegExp('(^|[^a-z0-9])('+pat+')(?![a-z0-9])','i');
-    });
-  });
-  function labelHits(text){
-    var t=String(text||''), out=[];
-    LABEL_EXAMPLES.forEach(function(e,i){
-      for(var j=0;j<LABEL_RX[i].length;j++){ var m=t.match(LABEL_RX[i][j]); if(m){ out.push({e:e,word:m[2],at:m.index}); break; } }
-    });
-    out.sort(function(a,b){ return a.at-b.at; });
-    return out.slice(0,3);
-  }
-  function relation(){ return RELATION_EXAMPLES[RELATION_KEYS[S.kind]]||null; }
-  function pair(label,right){ return '<div><s>'+esc(label)+'</s><span><span class="arrow" aria-hidden="true">&rarr; </span>'+esc(right)+'</span></div>'; }
-  function yours(hits,key){
-    return '<div class="ex-h">For your words</div>'+hits.map(function(h){ return pair('\u201C'+h.word+'\u201D',h.e[key]); }).join('')+'<div class="ex-h">More examples</div>';
-  }
-  var EXR={
-    who:function(){ return ul(EXAMPLES.who); },
-    words:function(){ var r=relation(), base=ul(r?r.words:EXAMPLES.words), a=aiNow('words');
-      return a?aiHead()+ul(a.items):aiWait('words')+base; },
-    literal:function(){
-      var a=aiNow('literal'), r0=relation();
-      if(a) return aiHead()+a.pairs.map(function(x){ return pair(x.label,x.literal); }).join('');
-      var hits=labelHits(S.words), r=relation(), used={};
-      hits.forEach(function(h){ used[h.e.literal]=1; });
-      var rest=(r?r.literal:EXAMPLES.literal).filter(function(x){ return !used[x.literal]; });
-      return aiWait('literal')+(hits.length?yours(hits,'literal'):'')+rest.map(function(x){ return pair(x.label,x.literal); }).join('');
-    },
-    source:function(){ return '<div><div class="ex-h">Observed</div>'+ul(EXAMPLES.source.observed)+'</div><div><div class="ex-h">Reported</div>'+ul(EXAMPLES.source.reported)+'</div>'; },
-    sting:function(){ var a=aiNow('sting'); return a?aiHead()+'<p>'+esc(a.text)+'</p>':aiWait('sting')+'<p>'+esc(EXAMPLES.sting)+'</p>'; },
-    mf:function(){
-      var a=aiNow('mf');
-      if(a) return aiHead()+a.pairs.map(function(x){ return pair(x.label,x.mf); }).join('');
-      var hits=labelHits(S.words+'\n'+S.literal), used={};
-      hits.forEach(function(h){ used[h.e.mf]=1; });
-      var rest=EXAMPLES.mf.filter(function(x){ return !used[x.mf]; });
-      return aiWait('mf')+(hits.length?yours(hits,'mf'):'')+rest.map(function(x){ return pair(x.label,x.mf); }).join('');
-    }
-  };
-  var EX_SUMMARY={ literal:function(){ return labelHits(S.words); }, mf:function(){ return labelHits(S.words+'\n'+S.literal); } };
-  function renderEx(scope){
-    (scope||document).querySelectorAll('[data-ex]').forEach(function(el){
-      var k=el.getAttribute('data-ex'), f=EXR[k]; if(!f) return;
-      el.innerHTML=f();
-      var sum=el.parentNode.querySelector('summary'); if(!sum) return;
-      var hits=EX_SUMMARY[k]?EX_SUMMARY[k]():[];
-      if(aiNow(k)){ sum.textContent='See examples written for you'; return; }
-      sum.textContent=hits.length?'See examples for \u201C'+hits[0].word.toLowerCase()+'\u201D'+(hits.length>1?' and more':''):'See examples';
-    });
-  }
-  renderEx();
-
-  /* ---------- flag words ---------- */
-  var FLAG_RX=[];
-  Object.keys(FLAGS).forEach(function(cat){
-    FLAGS[cat].forEach(function(w){
-      var pat=w.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');
-      FLAG_RX.push({cat:cat,word:w,rx:new RegExp('(^|[^a-z0-9])('+pat+')(?![a-z0-9])','i')});
-    });
-  });
-  function findFlags(text){
-    var t=String(text||''), out=[], seen={};
-    FLAG_RX.forEach(function(f){ var m=t.match(f.rx); if(m && !seen[f.word]){ seen[f.word]=1; out.push({cat:f.cat,word:m[2]}); } });
-    return out;
-  }
-  function flagNote(el,mode,text){
-    var hits=findFlags(text);
-    if(!hits.length){ el.hidden=true; el.innerHTML=''; return; }
-    var cats={}; hits.forEach(function(h){ cats[h.cat]=1; });
-    var h='<p>'+hits.map(function(x){ return '<mark>'+esc(x.word)+'</mark>'; }).join(' ')+'</p><p>'+esc(FLAG_NOTES[mode])+'</p>';
-    if(mode==='camera') ['scale','impact','diagnostic'].forEach(function(c){ if(cats[c]) h+='<p>'+esc(FLAG_NOTES.extra[c])+'</p>'; });
-    el.innerHTML=h; el.hidden=false;
-  }
-  function runFlags(field){
-    var mode=field.getAttribute('data-flag'); if(!mode) return;
-    var note=document.querySelector('[data-flagnote="'+field.getAttribute('data-key')+'"]');
-    if(note) flagNote(note,mode,field.value);
-  }
-
-  /* ---------- screens ---------- */
-  var screens=[].slice.call(document.querySelectorAll('.screen'));
-  var LAST=screens.length-1;
-  var TOTAL=7;
-  if(S.step>LAST) S.step=1;
-  function idx(id){ for(var i=0;i<screens.length;i++) if(screens[i].id===id) return i; return -1; }
-
-  function wordScore(v){ v=+v; return v>=90?'Almost all cost':v>=70?'Mostly cost':v>=56?'Leaning toward cost':v>=45?'Close to balanced':v>=25?'Leaning toward upside':'Mostly upside'; }
-  var mfShown=function(){ return S.mf.trim()||'Your Motor Function'; };
-
+  /* ---------- moving between questions ---------- */
+  var nudged=false;
   function show(n){
-    n=Math.max(0,Math.min(LAST,n));
-    S.step=n;
-    var sc=screens[n];
-    if(sc.id==='s-again' && S.after===null) S.after=S.before;
+    n=Math.max(0,Math.min(LAST,n)); S.step=n; nudged=false;
+    if(screens[n].id==='s-after' && S.after===null) S.after=S.before;
     save();
     screens.forEach(function(s,i){ s.classList.toggle('on',i===n); });
-    var ft=document.querySelector('footer'); if(ft) ft.hidden=n!==0;   // disclaimer and links on the opening page only
-    $('prog').style.width=(n/LAST*100)+'%';
-    var k=+sc.getAttribute('data-step')||0; $('count').textContent=k?(k+' of '+TOTAL):(n===LAST?'Done':'');
-    document.querySelectorAll('[data-mf]').forEach(function(b){ b.textContent=mfShown(); });
-    syncRange('after');
-    resetGuards(sc);
-    renderEx(sc);
-    if(sc.id==='s-mirror'||sc.id==='s-benefits') drawAreaEx(sc.getAttribute('data-areas'));
-    aiRefresh(sc);
-    if(sc.id==='s-mf'){ mfCount(); drawSugg(); }
-    if(n===LAST) renderDone();
+    var sc=screens[n], name=S.who.trim().replace(/^my /i,'your ')||'this person';
+    all('[data-name]').forEach(function(e){ e.textContent=name; });
+    all('[data-mf]').forEach(function(e){ e.textContent='\u201C'+S.mf.trim()+'\u201D'; });
+    note(sc,'');
+    var nb=sc.querySelector('[data-next]'); if(nb&&sc.hasAttribute('data-list')) nb.textContent='Next';
+    all('[data-examples]',sc).forEach(function(b){ closeEx(b); });
+    ['before','after'].forEach(drawScore);
+    $('count').textContent=n===LAST?'Your result':(n+1)+' of '+LAST;
+    $('prog').style.transform='scaleX('+(n+(n===LAST?0:1))/LAST+')';
+    document.querySelector('footer').hidden=n>0&&n<LAST;
+    document.body.classList.toggle('done',n===LAST);
+    if(n===LAST) result();
     window.scrollTo(0,0);
-    sizeAll();
-    var field=sc.querySelector('[data-focus]');
-    if(DESKTOP && field) field.focus({preventScroll:true});
-    else { var h=sc.querySelector('h1,h2'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
+    var f=sc.querySelector('input[type=text]');
+    if(DESKTOP&&f) f.focus({preventScroll:true});
+    else { var h=sc.querySelector('h1'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
   }
-  function next(){ show(S.step+1); }
+  function next(){
+    var sc=screens[S.step], g=sc.getAttribute('data-list');
+    if(sc.id==='s-who' && !S.who.trim()){ note(sc,COPY.who); $('a-who').focus(); return; }
+    if(sc.id==='s-action' && !S.mf.trim()){ note(sc,COPY.action); $('a-mf').focus(); return; }
+    if(sc.id==='s-action' && !nudged && labelNote()){ nudged=true; return; }
+    if(g && filled(g).length<3 && !nudged){
+      nudged=true; note(sc,filled(g).length?COPY.list:COPY.list0); sc.querySelector('[data-next]').textContent=COPY.anyway; return;
+    }
+    show(S.step+1);
+  }
+  all('[data-next]').forEach(function(b){ b.addEventListener('click',next); });
+  all('[data-prev]').forEach(function(b){ b.addEventListener('click',function(){ show(S.step-1); }); });
 
-  /* guards: a gentle stop on a few screens; most screens always move on */
-  var nudged={};
-  function resetGuards(sc){
-    nudged={};
-    $('who-next').textContent='Next question';
-    $('who-note').hidden=true;
-    $('mf-hint').hidden=true;
-    sc.querySelectorAll('[data-areanote]').forEach(function(n){ n.hidden=true; });
-    var nb=sc.querySelector('[data-areas] [data-next]'); if(nb) nb.textContent='Next question';
-  }
-  var GUARD={
-    's-who':function(){
-      var v=S.who.trim(), note=$('who-note');
-      if(!v){ note.textContent=COPY.whoEmpty; note.hidden=false; $('a-who').focus(); return false; }
-      if(isGroup(v) && !nudged.who){ nudged.who=1; note.textContent=COPY.whoGroup; note.hidden=false; $('who-next').textContent=COPY.whoGroupBtn; return false; }
-      return true;
-    },
-    's-mf':function(){
-      if(S.mf.trim()) return true;
-      var h=$('mf-hint'); h.textContent=COPY.mfEmpty; h.hidden=false; $('a-mf').focus(); return false;
-    },
-    's-mirror':function(){ return areaGuard('mirror'); },
-    's-benefits':function(){ return areaGuard('benefits'); }
-  };
-  function areaGuard(g){
-    if(covered(g)>=3 || nudged[g]) return true;
-    nudged[g]=1;
-    var sc=$('s-'+g); sc.querySelector('[data-areanote]').hidden=false; sc.querySelector('[data-next]').textContent=COPY.areasBtn;
-    return false;
-  }
-  document.querySelectorAll('[data-next]').forEach(function(b){ b.addEventListener('click',function(){
-    var g=GUARD[screens[S.step].id]; if(g && !g()) return; next();
-  }); });
-  document.querySelectorAll('[data-prev]').forEach(function(b){ b.addEventListener('click',function(){ show(S.step-1); }); });
+  /* ---------- 1 · who ---------- */
+  $('a-who').value=S.who;
+  $('a-who').addEventListener('input',function(){ S.who=this.value; save(); note(screens[0],''); });
+  $('a-who').addEventListener('keydown',enter);
+  function enter(e){ if(e.key==='Enter'&&!e.isComposing){ e.preventDefault(); next(); } }
+  var opts=all('.opt');
+  function drawOpts(){ opts.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-kind')===S.kind?'true':'false'); }); }
+  opts.forEach(function(b){ b.addEventListener('click',function(){ var k=b.getAttribute('data-kind'); S.kind=S.kind===k?'':k; save(); drawOpts(); }); });
+  drawOpts();
 
-  /* ---------- who ---------- */
-  var GROUP_RX=GROUP_WORDS.map(function(w){ return new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+'(?![a-z0-9\u2019\'])','i'); });
-  function isGroup(v){ return GROUP_RX.some(function(r){ return r.test(v); }); }
-  $('a-who').addEventListener('input',function(){
-    if(nudged.who){ nudged.who=0; $('who-next').textContent='Next question'; }
-    var note=$('who-note'); if(!note.hidden && this.value.trim() && !isGroup(this.value)) note.hidden=true;
+  /* ---------- 2 · the action ---------- */
+  var RX=LABELS.map(function(l){ return new RegExp('(^|[^a-z0-9])('+l.words.map(function(w){
+    return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+').replace(/'/g,"['\u2019]"); }).join('|')+')(?![a-z0-9])','i'); });
+  function labelNote(){
+    var i=0; while(i<RX.length && !RX[i].test(S.mf)) i++;
+    // the suggested actions themselves never count as labels
+    if(i===RX.length || LABELS.some(function(l){ return l.action===S.mf.trim(); })) return false;
+    note(screens[1],esc(COPY.label)+'<b>'+esc(LABELS[i].action)+'</b>. <button type="button" class="link">'+COPY.use+'</button>');
+    screens[1].querySelector('[data-note] button').addEventListener('click',function(){ setMf(LABELS[i].action); });
+    return true;
+  }
+  function setMf(t){ $('a-mf').value=S.mf=t; save(); note(screens[1],''); $('a-mf').focus(); }
+  $('a-mf').value=S.mf;
+  $('a-mf').addEventListener('input',function(){ S.mf=this.value; nudged=false; save(); note(screens[1],''); });
+  $('a-mf').addEventListener('keydown',enter);
+
+  /* ---------- 3 and 6 · score ---------- */
+  all('[data-score]').forEach(function(box){
+    var k=box.getAttribute('data-score');
+    box.innerHTML='<div class="score-now" aria-hidden="true"><span><b></b>%<small>cost</small></span><span><b></b>%<small>benefit</small></span></div><input type="range" min="0" max="100" step="1" aria-label="How much is cost, 0 to 100">';
+    box.querySelector('input').addEventListener('input',function(){ S[k]=pct(this.value); save(); drawScore(k); });
   });
+  function drawScore(k){
+    var box=document.querySelector('[data-score='+k+']'), v=S[k]===null?S.before:S[k], b=all('b',box), r=box.querySelector('input');
+    b[0].textContent=v; b[1].textContent=100-v; r.value=v; r.style.setProperty('--v',v+'%');
+    r.setAttribute('aria-valuetext',v+'% cost, '+(100-v)+'% benefit');
+  }
 
-  /* ---------- text fields ---------- */
-  function size(t){ t.style.height='auto'; t.style.height=Math.max(t.scrollHeight+3,120)+'px'; }
-  function sizeAll(){ document.querySelectorAll('.screen.on textarea').forEach(size); }
-  document.querySelectorAll('textarea[data-key], input[data-key]').forEach(function(t){
-    var k=t.getAttribute('data-key'); t.value=S[k]||'';
-    runFlags(t);
-    t.addEventListener('input',function(){
-      S[k]=t.value; save(); runFlags(t);
-      if(t.tagName==='TEXTAREA') size(t);
-      if(k==='literal') S.sting=S.sting.filter(function(s){ return t.value.indexOf(s)>-1; });
-      if(k==='mf'){ mfCount(); $('mf-hint').hidden=true; drawSugg(); }
-    });
-    // Return moves to the next question. In a text box, Shift+Return still starts a new line.
-    {
-      if(t.tagName==='TEXTAREA') t.setAttribute('enterkeyhint','next');
-      t.addEventListener('keydown',function(e){
-        if(e.key!=='Enter' || e.isComposing || e.keyCode===229) return;
-        if(t.tagName==='TEXTAREA' && (e.shiftKey || e.altKey)) return;
-        e.preventDefault(); var b=screens[S.step].querySelector('[data-next]'); if(b) b.click();
+  /* ---------- 4 and 5 · three short lines ---------- */
+  all('[data-list]').forEach(function(sc){
+    var g=sc.getAttribute('data-list'), box=sc.querySelector('.lines'), names=COPY.row[g];
+    function row(i){
+      var inp=document.createElement('input'); inp.type='text'; inp.maxLength=300; inp.autocomplete='off';
+      inp.value=S[g][i]||''; inp.placeholder=names[Math.min(i,names.length-1)]; inp.setAttribute('aria-label',inp.placeholder); inp.setAttribute('enterkeyhint','next');
+      inp.addEventListener('input',function(){
+        while(S[g].length<i) S[g].push('');
+        S[g][i]=inp.value; save();
+        if(nudged && filled(g).length>=3){ nudged=false; note(sc,''); sc.querySelector('[data-next]').textContent='Next'; }
       });
+      inp.addEventListener('keydown',function(e){
+        if(e.key!=='Enter'||e.isComposing) return; e.preventDefault();
+        if(inp.nextElementSibling) inp.nextElementSibling.focus(); else next();
+      });
+      box.appendChild(inp); return inp;
     }
-    t.addEventListener('focus',function(){ if(!DESKTOP) setTimeout(function(){ t.scrollIntoView({block:'center',behavior:'smooth'}); },300); });
+    for(var i=0;i<Math.max(3,S[g].length);i++) row(i);
+    sc.querySelector('[data-add]').addEventListener('click',function(){ row(box.children.length).focus(); });
   });
 
-  /* ---------- name it options ---------- */
-  var opts=[].slice.call(document.querySelectorAll('#s-who .opt'));
-  opts.forEach(function(c){
-    c.setAttribute('aria-pressed',c.textContent===S.kind?'true':'false');
-    c.addEventListener('click',function(){
-      var on=c.getAttribute('aria-pressed')!=='true';
-      opts.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-      c.setAttribute('aria-pressed',on?'true':'false'); S.kind=on?c.textContent:''; save(); buzz();
+  /* ---------- examples ----------
+     Only when someone taps "See examples" is anything sent: the action and who the person is to them
+     (never the name) go to /api/examples, which asks an AI. If that fails, the built-in ones show. */
+  var got={};
+  function lines(step,a){
+    if(step==='mf') return '<ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+    return '<ul>'+Object.keys(AREAS).map(function(k){ return a[k]&&a[k][0]?'<li><b>'+AREAS[k]+':</b> '+esc(a[k][0])+'</li>':''; }).join('')+'</ul>';
+  }
+  function builtIn(step){ return lines(step,step==='mf'?(EXAMPLES.mf[S.kind]||EXAMPLES.mf['']):EXAMPLES[step]); }
+  function closeEx(b){ b.setAttribute('aria-expanded','false'); b.textContent='See examples'; document.querySelector('[data-ex='+b.getAttribute('data-examples')+']').hidden=true; }
+  all('[data-examples]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(b.getAttribute('aria-expanded')==='true'){ closeEx(b); return; }
+      var step=b.getAttribute('data-examples'), box=document.querySelector('[data-ex='+step+']');
+      var body=JSON.stringify({step:step,kind:S.kind,mf:S.mf.trim()});
+      b.setAttribute('aria-expanded','true'); b.textContent='Hide examples'; box.hidden=false; box._want=body;
+      if(got[body]){ box.innerHTML=got[body]; return; }
+      if(step==='mf' && !S.kind && !S.mf.trim()){ box.innerHTML=builtIn(step); return; }
+      box.innerHTML='<p>'+COPY.waiting+'</p>';
+      var ctl=window.AbortController?new AbortController():null, timer=setTimeout(function(){ if(ctl) ctl.abort(); },12000);
+      fetch('/api/examples',{method:'POST',headers:{'content-type':'application/json'},body:body,signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(r){ got[body]=lines(step,step==='mf'?r.pairs.map(function(p){ return p.mf; }):r.areas); return got[body]; })
+        .catch(function(){ return builtIn(step); })
+        .then(function(h){ clearTimeout(timer); if(box._want===body) box.innerHTML=h; });
     });
   });
 
-  /* ---------- motor function ---------- */
-  function mfCount(){
-    var n=words(S.mf), el=$('mf-wc'), ok=n>=3&&n<=4;
-    el.textContent=n+(n===1?' word':' words')+(ok?' \u00B7 good length':n>4?' \u00B7 try trimming to 3\u20134':n?' \u00B7 aim for 3\u20134':'');
-    el.classList.toggle('ok',ok);
-  }
-  // AI suggestion: one tap to use it, then edit
-  function drawSugg(){
-    var a=aiNow('mf'), box=$('mf-suggest'), top=a&&a.pairs&&a.pairs[0]?a.pairs[0].mf:'';
-    if(!top || S.mf.trim()){ box.hidden=true; return; }
-    $('mf-sugg-text').textContent=top; box.hidden=false;
-  }
-  $('mf-use').addEventListener('click',function(){
-    var t=$('mf-sugg-text').textContent, i=$('a-mf'); if(!t) return;
-    i.value=t; S.mf=t; save(); mfCount(); runFlags(i); $('mf-suggest').hidden=true; $('mf-hint').hidden=true; buzz(); i.focus();
-  });
-
-  /* ---------- sliders ---------- */
-  function syncRange(k){
-    var v=S[k]===null?S.before:S[k], r=$('r-'+k);
-    r.value=v; $('v-'+k).textContent=v; $('w-'+k).textContent=wordScore(v);
-    r.setAttribute('aria-valuetext',v+' out of 100, '+wordScore(v));
-  }
-  function setScore(k,v){ S[k]=Math.max(0,Math.min(100,Math.round(+v))); syncRange(k); save(); }
-  ['before','after'].forEach(function(k){ $('r-'+k).addEventListener('input',function(){ setScore(k,this.value); }); syncRange(k); });
-  document.querySelectorAll('[data-nudge]').forEach(function(b){
-    var k=b.getAttribute('data-nudge'), by=+b.getAttribute('data-by'), hold, rep;
-    function step(){ setScore(k,(S[k]===null?S.before:S[k])+by); }
-    function stop(){ clearTimeout(hold); clearInterval(rep); }
-    b.addEventListener('click',function(e){ if(e.detail===0) step(); });
-    b.addEventListener('pointerdown',function(){ step(); buzz(); hold=setTimeout(function(){ rep=setInterval(step,70); },380); });
-    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ b.addEventListener(ev,stop); });
-  });
-
-  /* ---------- seven areas (mirror + benefits) ---------- */
-  function count(g){ var n=0; AREAS.forEach(function(a){ n+=S[g][a.key].length; }); return n; }
-  function covered(g){ var n=0; AREAS.forEach(function(a){ if(S[g][a.key].length) n++; }); return n; }
-  function totalLine(g){
-    var n=count(g), c=covered(g), noun=g==='mirror'?(n===1?'moment':'moments'):(n===1?'benefit':'benefits');
-    return '<b>'+n+'</b> '+noun+' across <b>'+c+'</b> of 7 areas';
-  }
-  function drawAreaEx(g){
-    var ex=EXAMPLES[g], a=aiNow(g), waiting=aiWait(g);
-    document.querySelectorAll('[data-areaex^="'+g+':"]').forEach(function(el){
-      var key=el.getAttribute('data-areaex').split(':')[1], h='';
-      if(a && a.areas[key] && a.areas[key].length){
-        h+=aiHead()+'<p class="ex-intro">'+(g==='mirror'?'Places to look for \u201C'+esc(cut(S.mf,60))+'\u201D. Then write your own moment.':'Ways it may have served you. Then write your own.')+'</p>'+ul(a.areas[key]);
-      } else h+=waiting+'<p class="ex-intro">'+esc(ex.intro)+'</p>'+ul(ex.areas[key]||[])+'<p class="ex-foot">'+esc(ex.footer)+'</p>';
-      el.innerHTML=h;
-      var sum=el.parentNode.querySelector('summary'); if(sum) sum.textContent=a&&a.areas[key]&&a.areas[key].length?'See examples written for you':'See examples';
+  /* ---------- result ---------- */
+  function gap(v){ return Math.abs(v-50); }
+  function result(){
+    var a=S.after===null?S.before:S.after, moved=gap(S.before)-gap(a);
+    $('r-title').textContent=moved>0?'You moved '+moved+(moved===1?' point':' points')+' toward balance.':'You\u2019ve found where it starts.';
+    $('r-note').textContent=moved>=15?'That\u2019s what seeing the other side does.':moved>0?'A first crack in the story.':'If the number barely moved, that\u2019s normal. There\u2019s more to see.';
+    [['before',S.before],['after',a]].forEach(function(x){
+      $('r-'+x[0]).textContent=x[1]+'% cost, '+(100-x[1])+'% benefit';
+      var i=$('b-'+x[0]); i.style.transform='scaleX('+S.before/100+')'; void i.offsetWidth; i.style.transform='scaleX('+x[1]/100+')';
+    });
+    ['mirror','benefits'].forEach(function(g){
+      var l=filled(g); $('r-'+g).innerHTML=l.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('');
+      $('r-'+g).parentNode.hidden=!l.length;
     });
   }
-  document.querySelectorAll('[data-areas]').forEach(function(sc){
-    var g=sc.getAttribute('data-areas'), box=sc.querySelector('.areas'), total=sc.querySelector('[data-total]');
-    var noun=g==='mirror'?'moment':'benefit';
-    function updTotal(){ total.innerHTML=totalLine(g); if(covered(g)>=3){ var n=sc.querySelector('[data-areanote]'); n.hidden=true; sc.querySelector('[data-next]').textContent='Next question'; } }
-    AREAS.forEach(function(a){
-      var id=g+'-'+a.key;
-      var det=document.createElement('details'); det.className='area';
-      det.innerHTML=
-        '<summary><span class="nm">'+esc(a.name)+'</span><span class="n" aria-hidden="true"></span><span class="sr" data-srn></span></summary>'+
-        '<div class="area-in">'+
-          '<div class="addrow"><label class="sr" for="in-'+id+'">Add a '+noun+' in '+esc(a.name)+'</label>'+
-          '<input type="text" id="in-'+id+'" maxlength="300" enterkeyhint="enter" autocomplete="off" placeholder="Add a '+noun+'"><button class="add" type="button">Add</button></div>'+
-          '<ul class="items" aria-label="'+esc(a.name)+' '+noun+'s"></ul>'+
-          '<details class="ex"><summary>See examples</summary><div class="exlist" data-areaex="'+g+':'+a.key+'"></div></details>'+
-        '</div>';
-      box.appendChild(det);
-      var inp=det.querySelector('input'), btn=det.querySelector('.add'), list=det.querySelector('.items'), badge=det.querySelector('.n'), srn=det.querySelector('[data-srn]');
-      function draw(){
-        var arr=S[g][a.key];
-        list.innerHTML='';
-        arr.forEach(function(txt,ix){
-          var li=document.createElement('li');
-          li.innerHTML='<span>'+esc(txt)+'</span><button type="button" aria-label="Remove: '+esc(cut(txt,40))+'">&times;</button>';
-          li.querySelector('button').addEventListener('click',function(){ arr.splice(ix,1); save(); draw(); inp.focus(); });
-          list.appendChild(li);
-        });
-        badge.textContent=arr.length; badge.classList.toggle('has',arr.length>0);
-        srn.textContent=', '+arr.length+' added';
-        updTotal();
-      }
-      function sync(){ btn.disabled=!inp.value.trim(); }
-      function add(){ var v=inp.value.trim(); if(!v) return; S[g][a.key].push(v.slice(0,300)); inp.value=''; sync(); save(); draw(); buzz(); inp.focus(); }
-      btn.addEventListener('click',add);
-      inp.addEventListener('input',sync);
-      inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); add(); } });
-      det.addEventListener('toggle',function(){ if(det.open && DESKTOP) inp.focus({preventScroll:true}); });
-      sync(); draw();
-    });
-    updTotal();
-    drawAreaEx(g);
-  });
-
-  // rotating helper prompt on the benefits screen
-  var bp=0; function drawPrompt(){ $('bprompt').textContent=BENEFIT_PROMPTS[bp%BENEFIT_PROMPTS.length]; }
-  $('bprompt-next').addEventListener('click',function(){ bp++; drawPrompt(); });
-  drawPrompt();
-
-  /* ---------- results ---------- */
-  function bars(el,g,cls){
-    var max=0; AREAS.forEach(function(a){ max=Math.max(max,S[g][a.key].length); });
-    el.innerHTML=AREAS.map(function(a){
-      var n=S[g][a.key].length;
-      return '<div class="bar'+(cls?' '+cls:'')+'" role="img" aria-label="'+esc(a.name)+': '+n+'"><strong aria-hidden="true">'+n+'</strong><div class="col"><i data-h="'+(max?Math.max(n?14:0,Math.round(n/Math.max(max,3)*100)):0)+'"></i></div><em aria-hidden="true">'+a.short+'</em></div>';
-    }).join('');
-    setTimeout(function(){ el.querySelectorAll('i').forEach(function(i){ i.style.height=i.getAttribute('data-h')+'%'; }); },60);
-  }
-  function list(a){ return a.length?'<ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'<p class="none">Nothing added</p>'; }
-  function areaRecap(g){
-    var h='';
-    AREAS.forEach(function(a){ if(S[g][a.key].length) h+='<i>'+esc(a.name)+'</i>'+list(S[g][a.key]); });
-    return h||'<p class="none">Nothing added</p>';
-  }
-  function renderDone(){
-    $('r-mf').textContent=S.mf.trim()||'No Motor Function yet';
-    $('r-meta').innerHTML=(S.who.trim()?'<b>'+esc(S.who.trim())+'</b>':'')+(S.kind?(S.who.trim()?' \u00B7 ':'')+esc(S.kind):'');
-    $('r-mcount').textContent=count('mirror')+' across '+covered('mirror')+' of 7';
-    $('r-bcount').textContent=count('benefits')+' across '+covered('benefits')+' of 7';
-    bars($('r-mirror'),'mirror','');
-    bars($('r-benefits'),'benefits','');
-    var b=S.before, a=S.after===null?S.before:S.after, diff=b-a;
-    $('d-before').textContent=b; $('d-after').textContent=a; $('moved').textContent=Math.abs(diff);
-    $('moved-l').textContent=diff>=0?(Math.abs(diff)===1?'point toward balance':'points toward balance'):'points further from balance';
-    $('f-before').style.width='0'; $('f-after').style.width='0';
-    setTimeout(function(){ $('f-before').style.width=b+'%'; $('f-after').style.width=a+'%'; },60);
-    $('note').textContent=diff>=15?'That\u2019s what seeing the other side does. A session takes it all the way.':
-      diff>0?'A first crack in the story. A session keeps going until it\u2019s balanced.':
-      'If it barely moved, that\u2019s normal. This is where a session begins.';
-    var h='';
-    if(S.who) h+='<div><b>Who'+(S.kind?' &middot; '+esc(S.kind):'')+'</b><p>'+esc(S.who)+'</p></div>';
-    if(S.literal) h+='<div><b>What they said or did</b><p>'+esc(S.literal)+'</p></div>';
-    h+='<div><b>Motor Function</b><p>'+esc(S.mf||'\u2014')+'</p></div>';
-    h+='<div><b>Where I&rsquo;ve done it &middot; '+count('mirror')+'</b>'+areaRecap('mirror')+'</div>';
-    h+='<div><b>How it has served me &middot; '+count('benefits')+'</b>'+areaRecap('benefits')+'</div>';
-    if(S.notice) h+='<div><b>What I see differently now</b><p>'+esc(S.notice)+'</p></div>';
-    $('recap').innerHTML=h;
-    renderSheet(a);
-  }
-
-  // one-page print summary: answers are trimmed so it always fits a page
-  function renderSheet(after){
-    function cell(g,a){
-      var arr=S[g][a.key]; if(!arr.length) return '<span class="c">0</span>';
-      var more=arr.length>1?' <span>+'+(arr.length-1)+' more</span>':'';
-      return '<span class="c">'+arr.length+' \u00B7 </span><ul>'+arr.slice(0,1).map(function(x){ return '<li>'+esc(cut(x,80))+'</li>'; }).join('')+'</ul>'+more;
-    }
-    var diff=S.before-after, h='';
-    h+='<div class="s-top"><b>Under Your Skin</b><span>samosborne.net/exercise</span></div>';
-    h+='<div class="s-mf">'+esc(S.mf.trim()||'No Motor Function yet')+'</div>';
-    h+='<div class="s-meta">'+esc(cut(S.who.trim()||'\u2014',60))+(S.kind?' \u00B7 '+esc(S.kind):'')+'</div>';
-    h+='<div class="s-grid">';
-    h+='<div><span class="s-k">What they said or did</span><p>'+esc(cut(S.literal||'\u2014',130))+'</p></div>';
-    h+='<div><span class="s-k">What I see differently now</span><p>'+esc(cut(S.notice||'\u2014',130))+'</p></div>';
-    h+='<div><span class="s-k">One-sidedness</span><p>Before '+S.before+' \u2192 After '+after+' \u00B7 '+Math.abs(diff)+(diff>=0?' points toward balance':' points further from balance')+'</p></div>';
-    h+='<div><span class="s-k">Found</span><p>'+count('mirror')+' moments across '+covered('mirror')+' of 7 areas \u00B7 '+count('benefits')+' benefits across '+covered('benefits')+' of 7</p></div>';
-    h+='</div>';
-    h+='<table><thead><tr><th>Area</th><th>Where I&rsquo;ve done it</th><th>How it has served me</th></tr></thead><tbody>';
-    AREAS.forEach(function(a){ h+='<tr><td>'+esc(a.name)+'</td><td>'+cell('mirror',a)+'</td><td>'+cell('benefits',a)+'</td></tr>'; });
-    h+='</tbody></table>';
-    h+='<div class="s-foot">Educational, not therapy. Book a free 20-minute call with Sam: calendly.com/sam-samosborne/20min &middot; &copy; 2026 Sam Osborne</div>';
-    $('sheet').innerHTML=h;
-  }
-
   function asText(){
-    var a=S.after===null?S.before:S.after, L=[];
-    function areas(g){ AREAS.forEach(function(ar){ L.push('  '+ar.name+':'); if(S[g][ar.key].length) S[g][ar.key].forEach(function(x){ L.push('    - '+x); }); else L.push('    -'); }); }
-    L.push('THE UNDER-YOUR-SKIN EXERCISE','samosborne.net','');
-    L.push('MOTOR FUNCTION: '+(S.mf||'-'),'');
-    L.push('1. WHO'+(S.kind?' ('+S.kind+')':''),S.who||'-','');
-    L.push('2. WHAT THEY SAID OR DID',S.literal||'-','');
-    L.push('3. MOTOR FUNCTION',S.mf||'-','');
-    L.push('4. SCORE IT','One-sided: '+S.before+' / 100','');
-    L.push('5. WHERE I HAVE DONE IT ('+count('mirror')+' across '+covered('mirror')+' of 7 areas)'); areas('mirror'); L.push('');
-    L.push('6. HOW IT HAS SERVED ME ('+count('benefits')+' across '+covered('benefits')+' of 7 areas)'); areas('benefits'); L.push('');
-    L.push('7. LOOK AGAIN','New score: '+a+' / 100','What I see differently now: '+(S.notice||'-'),'');
-    L.push('Next step: book a free 20-minute call with Sam: https://calendly.com/sam-samosborne/20min');
-    return L.join('\n');
+    var a=S.after===null?S.before:S.after;
+    function ls(g){ var l=filled(g); return l.length?l.map(function(x){ return '- '+x; }).join('\n'):'-'; }
+    return ['THE UNDER-YOUR-SKIN EXERCISE','samosborne.net','','WHO',S.who||'-','','WHAT THEY DO',S.mf||'-','',
+      'WHERE I\u2019VE DONE IT TOO',ls('mirror'),'','HOW IT HAS SERVED ME',ls('benefits'),'',
+      'BEFORE: '+S.before+'% cost, '+(100-S.before)+'% benefit','NOW: '+a+'% cost, '+(100-a)+'% benefit','',
+      'Next step: book a free 20-minute fit call with Sam: https://calendly.com/sam-samosborne/20min'].join('\n');
   }
   $('dl').addEventListener('click',function(){
-    save();
     var text=asText();
     try{
       var file=new File([text],'under-your-skin-exercise.txt',{type:'text/plain'});
       if(!DESKTOP && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file],title:'My Under-Your-Skin Exercise'}).catch(function(){}); return; }
     }catch(e){}
-    try{
-      var u=URL.createObjectURL(new Blob([text],{type:'text/plain'})), el=document.createElement('a');
-      el.href=u; el.download='under-your-skin-exercise.txt'; document.body.appendChild(el); el.click(); el.remove();
-      setTimeout(function(){ URL.revokeObjectURL(u); },1000); toast('Answers saved');
-    }catch(e){ window.print(); }
+    var u=URL.createObjectURL(new Blob([text],{type:'text/plain'})), el=document.createElement('a');
+    el.href=u; el.download='under-your-skin-exercise.txt'; document.body.appendChild(el); el.click(); el.remove();
+    setTimeout(function(){ URL.revokeObjectURL(u); },1000); toast('Answers saved');
   });
-  $('pr').addEventListener('click',function(){ renderDone(); window.print(); });
-  window.addEventListener('beforeprint',function(){ if(!$('sheet').innerHTML) renderDone(); });
-  function reset(){ if(!confirm('Clear your answers from this device and start over?')) return; wipe(); location.href=location.pathname; }
-  $('clear').addEventListener('click',reset);
-  $('restart').addEventListener('click',reset);
+  $('back').addEventListener('click',function(){ show(1); });
+  $('clear').addEventListener('click',function(){
+    if(!confirm('Clear your answers from this device and start over?')) return;
+    try{ [KEY].concat(OLD).forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
+    location.href=location.pathname;
+  });
 
-  var resumeAt=S.step;
-  if(S.name||S.who||resumeAt>0){ $('resume').hidden=false; $('startbtn').textContent='Pick up where I left off'; }
-  $('startbtn').addEventListener('click',function(){ show(resumeAt>0?resumeAt:1); resumeAt=0; });
-  show(0);
+  show(S.who.trim()?S.step:0);   // come back to where they left off
 })();
 </script>
 </body>
