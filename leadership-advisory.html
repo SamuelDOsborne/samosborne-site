@@ -408,10 +408,6 @@ nav.scrolled { background: rgba(26,26,26,.88); border-bottom-color: rgba(255,255
   max-width: 64ch; margin-left: auto; margin-right: auto;
 }
 
-.pricing-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 60px;
-  max-width: 1200px; margin-left: auto; margin-right: auto;
-}
 .pricing-card {
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
   border-radius: 22px; padding: 44px 34px; text-align: center;
@@ -425,106 +421,10 @@ nav.scrolled { background: rgba(26,26,26,.88); border-bottom-color: rgba(255,255
   border-color: rgba(212,165,116,.32);
 }
 .pricing-card.featured:hover { background: rgba(212,165,116,.10); border-color: rgba(212,165,116,.5); }
-.pricing-flag {
-  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-  background: var(--gold); color: var(--charcoal);
-  font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
-  padding: 5px 12px; border-radius: 999px;
-}
-.pricing-label {
-  font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 14px; display: block;
-}
-.pricing-title {
-  font-size: clamp(1.2rem, 2.1vw, 1.85rem); font-weight: 700; letter-spacing: -.03em;
-  color: var(--off); margin-bottom: 12px;
-}
-.pricing-amount {
-  font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 700; letter-spacing: -.04em;
-  color: var(--white); line-height: 1; margin-bottom: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.pricing-amount .from {
-  display: inline-block;
-  font-size: .42em; font-weight: 500; letter-spacing: -.01em;
-  color: rgba(240,237,232,.5); margin-right: 6px; vertical-align: middle;
-  text-transform: uppercase;
-}
-.pricing-detail { font-size: .82rem; color: rgba(240,237,232,.36); margin-bottom: 32px; }
-.pricing-features { list-style: none; text-align: left; margin-bottom: 32px; flex: 1; }
-.pricing-features li {
-  font-size: .86rem; color: rgba(240,237,232,.68);
-  padding-left: 22px; position: relative; margin-bottom: 11px; line-height: 1.6;
-}
-.pricing-features li::before {
-  content: '✓'; position: absolute; left: 0;
-  color: var(--slate); font-weight: 700; font-size: 12px; top: 1px;
-}
-.pricing-card.featured .pricing-features li::before { color: var(--gold); }
-
-.founders-card {
-  margin-top: 16px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(212,165,116,.08) 0%, rgba(212,165,116,.03) 100%);
-  border: 1px solid rgba(212,165,116,.38);
-  padding: 40px 44px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 36px;
-  align-items: center;
-  position: relative;
-  transition: background .3s ease, border-color .3s ease;
-}
-.founders-card:hover {
-  background: linear-gradient(180deg, rgba(212,165,116,.12) 0%, rgba(212,165,116,.05) 100%);
-  border-color: rgba(212,165,116,.55);
-}
-.founders-flag {
-  position: absolute; top: -10px; left: 44px;
-  background: var(--gold); color: var(--charcoal);
-  font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  padding: 5px 14px; border-radius: 999px;
-}
-.founders-body { text-align: left; }
-.founders-label {
-  font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--gold); margin-bottom: 10px; display: block;
-}
-.founders-title {
-  font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 700; letter-spacing: -.03em;
-  color: var(--off); margin-bottom: 8px;
-}
-.founders-detail {
-  font-size: clamp(.92rem, 1.2vw, 1.02rem); font-weight: 300;
-  color: rgba(240,237,232,.62); line-height: 1.6;
-  max-width: 60ch; margin-bottom: 18px;
-}
-.founders-features {
-  list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px;
-  font-size: .82rem; color: rgba(240,237,232,.55);
-}
-.founders-features li {
-  position: relative; padding-left: 14px;
-}
-.founders-features li::before {
-  content: "·"; position: absolute; left: 0; top: -1px;
-  color: var(--gold); font-weight: 700;
-}
-.founders-pricing {
-  text-align: right; flex-shrink: 0;
-  display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
-}
-.founders-amount {
-  font-size: clamp(1.8rem, 2.8vw, 2.4rem); font-weight: 700; letter-spacing: -.03em;
-  color: var(--white); line-height: 1; font-variant-numeric: tabular-nums;
-}
-.founders-amount .from {
-  display: block;
-  font-size: .42em; font-weight: 500; letter-spacing: -.01em;
-  color: rgba(240,237,232,.5); margin-bottom: 2px;
-  text-transform: uppercase;
-}
-.founders-card .btn-primary { white-space: nowrap; }
+.engagement-card { max-width: 760px; margin: 44px auto 0; align-items: center; gap: 28px; }
+.engagement-card p { font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.65; color: rgba(240,237,232,.78); max-width: 52ch; }
+.private-link { text-align: center; margin-top: 32px; font-size: 1.05rem; color: rgba(240,237,232,.78); }
+.private-link a { color: var(--gold); }
 
 .details {
   border: 1px solid rgba(255,255,255,.1); border-radius: 13px;
@@ -698,44 +598,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
    "provider": {
     "@id": "https://samosborne.net/#person"
    },
-   "areaServed": "Worldwide",
-   "offers": [
-    {
-     "@type": "Offer",
-     "name": "Foundation (6 sessions)",
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "price": 9500,
-      "minPrice": 9500,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "name": "Comprehensive (12 sessions)",
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "price": 18000,
-      "minPrice": 18000,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "name": "Executive Partner",
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "price": 36000,
-      "minPrice": 36000,
-      "priceCurrency": "USD"
-     }
-    },
-    {
-     "@type": "Offer",
-     "name": "The Leader's Year (12-month partnership, by invitation)",
-     "description": "Quoted individually"
-    }
-   ]
+   "areaServed": "Worldwide"
   }
  ]
 }
@@ -1035,81 +898,16 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   <div class="section-content">
     <div class="reveal" style="text-align:center;">
       <span class="eyebrow">Investment</span>
-      <h2 class="t-xl" style="color:var(--off); margin-top:10px;">Four engagement options.</h2>
-      <p class="t-body" style="max-width:48ch; margin:16px auto 0; text-align:center;">Private facilitations for the relationships carrying the most charge in your work. Each option is sized to a different scope of professional ecosystem.</p>
+      <h2 class="t-xl" style="color:var(--off); margin-top:10px;">Company-Sponsored and Extended Engagements</h2>
     </div>
-    <div class="pricing-grid reveal-stagger">
-
-      <div class="pricing-card">
-        <span class="pricing-label">Foundation</span>
-        <div class="pricing-title">6 Sessions</div>
-        <div class="pricing-amount"><span class="from">From</span>$9,500</div>
-        <p class="pricing-detail">Two hours per session · Completed within 3 months</p>
-        <ul class="pricing-features">
-          <li>6 private facilitations</li>
-          <li>One charged relationship per session</li>
-          <li>Focused on your highest-priority professional dynamics</li>
-          <li>Conducted via video conference</li>
-          <li>Direct access between sessions for context and continuity</li>
-        </ul>
-        <a href="#contact" class="btn-primary">Schedule Consultation</a>
-      </div>
-
-      <div class="pricing-card featured">
-        <span class="pricing-label">Comprehensive</span>
-        <div class="pricing-title">12 Sessions</div>
-        <div class="pricing-amount"><span class="from">From</span>$18,000</div>
-        <p class="pricing-detail">Two hours per session · Completed within 6 months</p>
-        <ul class="pricing-features">
-          <li>12 private facilitations</li>
-          <li>Deeper work across your professional ecosystem</li>
-          <li>Adversaries, clients, partners, boards, rivals, key staff</li>
-          <li>Conducted via video conference</li>
-          <li>Direct access between sessions for context and continuity</li>
-          <li>Better per-session value for committed engagements</li>
-        </ul>
-        <a href="#contact" class="btn-primary">Schedule Consultation</a>
-      </div>
-
-      <div class="pricing-card">
-        <span class="pricing-label">Strategic</span>
-        <div class="pricing-title">Executive Partner</div>
-        <div class="pricing-amount"><span class="from">From</span>$36,000</div>
-        <p class="pricing-detail">12-month engagement · Scope defined in consultation</p>
-        <ul class="pricing-features">
-          <li>Year-long private facilitation partnership</li>
-          <li>Full professional ecosystem coverage</li>
-          <li>Priority scheduling and direct access</li>
-          <li>Designed for chief customer officers, CEOs and senior executives operating in high-charge environments</li>
-          <li>Includes onsite or in-person sessions where relevant</li>
-          <li>Limited availability</li>
-        </ul>
-        <a href="#contact" class="btn-primary">Schedule Consultation</a>
-      </div>
-
+    <div class="pricing-card featured engagement-card reveal">
+      <p>For organizations sponsoring a leader, or leaders who want longer-term private work. Scope and fees are set in a consultation.</p>
+      <a href="#contact" class="btn-primary">Schedule Consultation</a>
     </div>
 
-    <article class="founders-card">
-      <span class="founders-flag">By Invitation</span>
-      <div class="founders-body">
-        <span class="founders-label">The Leader&#x2019;s Year</span>
-        <div class="founders-title">A 12-Month Private Partnership</div>
-        <p class="founders-detail">For chief customer officers, CEOs, and senior executives navigating a defining year: a merger, a leadership transition, a labor dispute, a regulatory crisis, or the moment where the relationships at the top will determine what the next decade of the organization looks like. Sequential private facilitation across the full professional ecosystem, with priority scheduling, in-person sessions where relevant, and the depth that only a year of structured work can provide.</p>
-        <ul class="founders-features">
-          <li>Year-long structured engagement</li>
-          <li>Full ecosystem coverage</li>
-          <li>Priority scheduling</li>
-          <li>In-person where relevant</li>
-          <li>Confidentiality protocols per engagement agreement</li>
-        </ul>
-      </div>
-      <div class="founders-pricing">
-        <div class="founders-amount" style="font-size:clamp(1.4rem,2.6vw,2rem)">Quoted individually</div>
-        <a href="#contact" class="btn-primary">Schedule Consultation</a>
-      </div>
-    </article>
+    <p class="private-link reveal">Looking for a private session for yourself? <a href="/calm">Start here.</a></p>
 
-    <p class="reveal" style="text-align:center; margin-top:44px; font-size:.84rem; color:rgba(240,237,232,.36); max-width:64ch; margin-left:auto; margin-right:auto;">Every engagement — including The Leader&#x2019;s Year — begins with a private consultation to confirm fit, context, and timing, and is governed by a written engagement agreement covering payment terms, scheduling, rescheduling, cancellation, and refunds, provided before any commitment. Custom scopes are available where the standard options do not match the situation. See our <a href="terms.html">Terms of Engagement</a>.</p>
+    <p class="reveal" style="text-align:center; margin-top:44px; font-size:.84rem; color:rgba(240,237,232,.36); max-width:64ch; margin-left:auto; margin-right:auto;">Every engagement begins with a private consultation to confirm fit, context, and timing, and is governed by a written engagement agreement covering payment terms, scheduling, rescheduling, cancellation, and refunds, provided before any commitment. See our <a href="terms.html">Terms of Engagement</a>.</p>
   </div>
 </section>
 
@@ -1123,7 +921,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <details class="details"><summary><span>How is this different from executive coaching?</span><span class="chev">▼</span></summary><div class="details-body"><p>Executive coaching usually develops skills, habits, or strategy. This work addresses the emotional charge distorting how you perceive specific people. You are not learning techniques to manage difficult relationships — you are working on how those relationships are held in perception.</p></div></details>
       <details class="details"><summary><span>Is this therapy or mental health treatment?</span><span class="chev">▼</span></summary><div class="details-body"><p>No. The Demartini Method is a structured, educational facilitation process, not psychotherapy or counseling. It does not diagnose or treat any medical, psychological, or mental health condition, and it is not a substitute for care from a licensed mental health professional. If you are dealing with a mental health condition, please work with a qualified provider — this work can sit alongside that care, not replace it.</p></div></details>
       <details class="details"><summary><span>Will this make me softer with difficult people?</span><span class="chev">▼</span></summary><div class="details-body"><p>No. Firmness that you choose is a tool; anger that gets pulled out of you is a tell. The work removes the second without touching the first. What changes is that difficult people lose the ability to set the tempo by provoking you — your intensity becomes something you deploy deliberately rather than something they can trigger on demand.</p></div></details>
-      <details class="details"><summary><span>What if I need more than 6 or 12 sessions?</span><span class="chev">▼</span></summary><div class="details-body"><p>Most clients find that 6–12 facilitations address the relationships carrying the most charge. Where the ecosystem is broader, the Strategic engagement extends the work across a full year. The aim is not ongoing dependency — it is focused work, scoped to your reality.</p></div></details>
+      <details class="details"><summary><span>How many sessions will I need?</span><span class="chev">▼</span></summary><div class="details-body"><p>The scope of company-sponsored and extended engagements is set in a consultation. The aim is not ongoing dependency — it is focused work, scoped to your reality.</p></div></details>
       <details class="details"><summary><span>How quickly will I see results?</span><span class="chev">▼</span></summary><div class="details-body"><p>Many clients report a noticeable shift in how they hold the relationship during or shortly after a session. Individual experiences vary, and no specific result or timeframe is guaranteed. The practical test is how the relationship feels the next time you walk onto that unit, into that huddle, or into that boardroom.</p></div></details>
       <details class="details"><summary><span>What happens during a session?</span><span class="chev">▼</span></summary><div class="details-body"><p>Each session is a structured facilitation. You identify the person and the trait carrying charge, score how one-sided it currently feels, and I guide you through a precise sequence of questions designed to reveal where that same trait appears in your own form and to bring your perception of that person into balance.</p></div></details>
       <details class="details"><summary><span>How is confidentiality handled?</span><span class="chev">▼</span></summary><div class="details-body"><p>Sessions are private, and your information is kept confidential under the terms of our written engagement agreement. To be clear: this is not a legally privileged relationship. Communications with a facilitator are not protected by attorney&ndash;client, therapist&ndash;patient, or any similar privilege, and are not shielded from subpoena or discovery. For that reason, the work is deliberately structured so you never need to share patient information, privileged material, confidential business information, or anyone&rsquo;s identity &mdash; the method operates on your perception of the person, not the facts of the matter.</p></div></details>
@@ -1157,10 +955,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
         <div class="form-group"><label for="f-option">Engagement Option *</label>
           <select id="f-option" name="engagement_option" required>
             <option value="">Select an option…</option>
-            <option>Foundation (6 Sessions)</option>
-            <option>Comprehensive (12 Sessions)</option>
-            <option>Strategic (12-month Executive Partner)</option>
-            <option>The Leader&#x2019;s Year (By Invitation)</option>
+            <option>Company-sponsored engagement</option>
+            <option>Extended private engagement</option>
             <option>Not sure yet — help me scope it</option>
           </select>
         </div>
