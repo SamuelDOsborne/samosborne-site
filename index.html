@@ -193,23 +193,6 @@
     .xbar-err:empty,.xbar-hp{display:none}
     @media (max-width:1100px){.xbar .wrap{width:calc(100% - 32px)}.xbar-lead{display:none}.xbar-field{flex:0 1 520px}.xbar-field .btn{padding:0 20px}.xbar-more{display:none}}
 
-    /* Big-idea statement band, right under the hero */
-    .idea{position:relative;padding:clamp(110px,14vw,200px) 0;text-align:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(226,184,102,.09),transparent 70%),var(--bg)}
-    .idea::before,.idea::after{content:"";position:absolute;left:50%;width:1px;height:clamp(50px,7vw,90px);transform:translateX(-50%);background:linear-gradient(transparent,var(--gold))}
-    .idea::before{top:0}.idea::after{bottom:0;background:linear-gradient(var(--gold),transparent)}
-    .idea .wrap{max-width:1180px}
-    .idea blockquote{margin-top:clamp(26px,3vw,40px);font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.01em}
-    .idea .ln{padding-bottom:.24em}
-    .idea .l1{font-size:clamp(1.9rem,4.2vw,4.4rem);color:var(--text)}
-    .idea .l2{margin-top:.6em;font-size:clamp(1.5rem,3.1vw,3.2rem);color:rgba(244,239,230,.8)}
-    .idea .l3{margin-top:clamp(14px,2vw,28px);font-size:clamp(2.6rem,5.5vw,6.2rem);font-style:italic}
-    .idea .ln>span{text-wrap:balance}
-    .idea .blame{color:#E08A62;font-style:italic}
-    .idea .rule{display:block;width:64px;height:1px;margin:clamp(30px,4vw,50px) auto 0;background:var(--gold);opacity:.6}
-    .rv-on .idea .split .ln>span{transition-duration:1.4s}
-    .rv-on .idea .split.in .ln:nth-child(2)>span{transition-delay:.35s}
-    .rv-on .idea .split.in .ln:nth-child(3)>span{transition-delay:.9s}
-    @media (max-width:760px){.idea .idea-br{display:none}.idea{padding:110px 0}.idea .l1{font-size:clamp(1.7rem,7.6vw,2.4rem)}.idea .l2{font-size:clamp(1.3rem,5.8vw,1.9rem)}.idea .l3{font-size:clamp(1.9rem,8.6vw,3.1rem)}}
 
     @media (prefers-reduced-motion:reduce){.reel-arrow.in{animation:none}}
     .screen{position:relative;width:min(860px,100% - 40px);margin:0 auto;aspect-ratio:16/9;border-radius:clamp(10px,1.4vw,22px);overflow:hidden;background:#000;box-shadow:0 60px 160px -40px rgba(226,184,102,.35),0 0 0 1px var(--line);transform:scale(var(--s,1));transition:transform .15s linear;cursor:pointer}
@@ -632,19 +615,6 @@
         <p class="xbar-note">Free. Occasional notes from Sam. Unsubscribe anytime.</p>
         <p class="xbar-err" role="alert"></p>
       </form>
-    </div>
-  </section>
-
-  <!-- 2b. THE BIG IDEA -->
-  <section class="idea" id="big-idea" aria-label="Sam Osborne's core idea">
-    <div class="wrap">
-      <span class="eyebrow rv">The Big Idea</span>
-      <blockquote class="split rv">
-        <span class="ln l1"><span>The customer who gets <span class="blame">under your skin</span> is showing you a trait <span class="gold">you haven&rsquo;t owned in yourself yet.</span></span></span>
-        <span class="ln l2"><span>See it, own it, and the charge is gone.</span></span>
-        <span class="ln l3"><span class="gold">That&rsquo;s how customers stay,<br> and so do your best people.</span></span>
-      </blockquote>
-      <span class="rule rv" aria-hidden="true"></span>
     </div>
   </section>
 
