@@ -112,6 +112,16 @@
    "subjectOf": [
     {
      "@type": "PodcastEpisode",
+     "name": "Why That Person Gets Under Your Skin (and How to Get Them Out)",
+     "url": "https://podcasts.apple.com/us/podcast/why-that-person-gets-under-your-skin-and-how-to-get-them-out/id1444223443?i=1000806190784",
+     "datePublished": "2026-12-07",
+     "partOfSeries": {
+      "@type": "PodcastSeries",
+      "name": "Dancing in the Discomfort Zone with Anne Bonney"
+     }
+    },
+    {
+     "@type": "PodcastEpisode",
      "name": "Sam Osborne: Own the Trigger, Own the Room in Uncertain Markets",
      "url": "https://open.spotify.com/episode/4bnQmrlKwreG7aFnFggImt",
      "partOfSeries": {
@@ -513,6 +523,21 @@ nav.scrolled { background: rgba(26,26,26,.88); border-bottom-color: rgba(255,255
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-caption strong { color: var(--off); font-weight: 600; }
 .video-caption { padding: 16px 18px; font-size: .84rem; font-weight: 500; color: rgba(240,237,232,.7); letter-spacing: -.005em; }
+
+/* Featured walkthrough: the method, live on a podcast */
+.walkthrough { max-width: 920px; margin: 88px auto 0; text-align: center; }
+.walkthrough h3 { font-size: clamp(1.7rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em; color: var(--off); }
+.walkthrough .walk-intro { max-width: 60ch; margin: 18px auto 0; font-size: 1.05rem; line-height: 1.65; color: rgba(240,237,232,.78); }
+.walkthrough .video-card { margin-top: 32px; }
+.walkthrough .video-card:hover { transform: none; }
+/* Crops the caption lettering off the bottom of the episode's cover image */
+.walkthrough .yt { overflow: hidden; }
+.walkthrough .yt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.29); transform-origin: 70% 0; }
+.walkthrough .yt-play { width: 84px; height: 84px; }
+.walkthrough blockquote { margin: 30px auto 0; max-width: 40ch; font-size: 1.2rem; line-height: 1.5; font-style: italic; color: var(--off); }
+.walkthrough blockquote cite { display: block; margin-top: 10px; font-size: .9rem; font-style: normal; color: rgba(240,237,232,.66); }
+.walkthrough .walk-links { margin-top: 24px; font-size: .95rem; color: rgba(240,237,232,.66); }
+@media (max-width: 760px) { .walkthrough { margin-top: 64px; } .walkthrough .yt-play { width: 64px; height: 64px; } }
 
 .episode-card { max-width: 920px; margin: 16px auto 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); padding: 22px 22px 18px; }
 .episode-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -1018,7 +1043,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   <div class="heard-on">
     <span class="heard-label">As heard on</span>
   <a href="#listen" class="heard-list">
-    <span>KPFK Radio · Inner Vision</span><i></i><span>Flip the Box</span><i></i><span>Air-Check Your Life</span><i></i><span>Badass Leaders</span><i></i><span>Crafting Solutions to Conflict</span><i></i><span>One Big Tip</span><i></i><span>Real Estate Elevated</span>
+    <span>KPFK Radio · Inner Vision</span><i></i><span>Dancing in the Discomfort Zone</span><i></i><span>Flip the Box</span><i></i><span>Air-Check Your Life</span><i></i><span>Badass Leaders</span><i></i><span>Crafting Solutions to Conflict</span><i></i><span>One Big Tip</span><i></i><span>Real Estate Elevated</span>
   </a>
   </div>
 </section>
@@ -1153,6 +1178,17 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
           </div>
         </div>
       </div>
+    </div>
+    <div class="walkthrough reveal" id="watch">
+      <span class="eyebrow">Watch the Method Live</span>
+      <h3>One sideways look. Weeks of resentment.<br>Then the questions start.</h3>
+      <p class="walk-intro">On her podcast, Anne Bonney brought up a story coach she couldn&rsquo;t stop being angry with. Sam walked her through the first questions of the Demartini Method on the spot.</p>
+      <div class="video-card">
+        <button class="yt" type="button" data-yt="ma0GtwDiIIc" data-start="883" data-end="1796" aria-label="Play: Sam Osborne walks Anne Bonney through the Demartini Method"><img src="https://i.ytimg.com/vi/ma0GtwDiIIc/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async" onerror="this.remove()"><span class="yt-play" aria-hidden="true"></span></button>
+        <div class="video-caption"><strong>Dancing in the Discomfort Zone</strong> &middot; with Anne Bonney, CSP &middot; 15-minute walkthrough</div>
+      </div>
+      <blockquote>&ldquo;I haven&rsquo;t been triggered by a person this much in a long time.&rdquo;<cite>Anne Bonney, before the first question</cite></blockquote>
+      <p class="walk-links">Full 41-minute episode: <a href="https://www.youtube.com/watch?v=ma0GtwDiIIc" target="_blank" rel="noopener">YouTube</a> &middot; <a href="https://podcasts.apple.com/us/podcast/why-that-person-gets-under-your-skin-and-how-to-get-them-out/id1444223443?i=1000806190784" target="_blank" rel="noopener">Apple Podcasts</a></p>
     </div>
   </div>
 </section>
@@ -1689,7 +1725,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
   document.querySelectorAll('.yt[data-yt]').forEach(function(b){
     b.addEventListener('click',function(){
       var w=document.createElement('div'); w.className='yt';
-      w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1" title="'+b.getAttribute('aria-label').replace('Play: ','')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+      w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&controls=1&rel=0&playsinline=1&modestbranding=1'+(b.dataset.start?'&start='+b.dataset.start:'')+(b.dataset.end?'&end='+b.dataset.end:'')+'" title="'+b.getAttribute('aria-label').replace('Play: ','')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
       b.replaceWith(w);
     });
   });
