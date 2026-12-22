@@ -36,8 +36,6 @@ PRICES = {
     "$3,500", "$5,000", "$7,500", "$10,000", "$12,500", "$17,500", "$20,000",
     # private sessions
     "$1,100", "$4,500",
-    # leadership advisory
-    "$9,500", "$18,000", "$36,000",
     # composure through conflict (two presenters)
     "$15,000",
     # hidden camino
