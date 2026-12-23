@@ -544,6 +544,131 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   .testimonial-mark { font-size: 3rem; }
   footer { padding: 44px 20px 34px; }
 }
+/* ---------- Phones: built for thumb scrolling ----------
+   Desktop is untouched: .m-only blocks exist for phones, .m-hide text is dropped there,
+   .m-more text sits behind a "Keep reading" button (the script at the end adds it). */
+@media (min-width: 701px) { .m-only { display: none !important; } }
+@media (max-width: 700px) {
+  .m-hide { display: none !important; }
+  .m-folded { display: none !important; }
+
+  /* text is there the moment it scrolls in: no fade, no blur */
+  body.spotlight .reveal, body.spotlight .reveal-stagger > * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+
+  /* hero: photo fills the screen, words sit low */
+  .hero { display: flex; align-items: flex-end; min-height: calc(94svh); padding-top: 56px; }
+  .hero-photo { position: absolute; inset: 56px 0 auto 0; width: 100%; height: 66svh; min-height: 0; background-position: 27% 20%; }
+  .hero-photo::after { background: linear-gradient(180deg, rgba(5,5,5,0) 35%, rgba(5,5,5,.6) 68%, #050505 100%); }
+  .hero-copy { position: relative; z-index: 2; padding: 30svh 20px 30px; }
+  .hero-kicker { margin-bottom: 12px; text-shadow: 0 1px 12px #000; }
+  .hero h1 { margin-bottom: 16px; text-shadow: 0 2px 22px rgba(0,0,0,.8); }
+  .hero-rule { display: none; }
+  .hero-sub { font-size: 17px; color: rgba(255,255,255,.84); }
+  .hero-tagline { font-size: 16px; color: rgba(255,255,255,.7); margin-bottom: 22px; }
+  .hero-actions, .hero-actions .btn-primary, .engagement-card .btn-primary { width: 100%; }
+
+  /* sections: left aligned, tighter, readable text */
+  .section { padding: 56px 20px 48px !important; overflow: hidden; }
+  .section .reveal { text-align: left !important; }
+  .section .eyebrow, .section h2.t-xl, .section .t-body, .section .reveal > p { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .section .reveal { margin-bottom: 0 !important; }
+  .t-body, .section-light .reveal > p { font-size: 17px !important; line-height: 1.6; font-weight: 400 !important; color: rgba(255,255,255,.76) !important; }
+  .method-credential, .hero-sub, .hero-tagline { font-weight: 400; }
+  #investment > .section-content > p { font-size: 14px !important; color: rgba(255,255,255,.62) !important; margin-top: 24px !important; }
+  #investment > .section-content > .private-link { font-size: 17px !important; color: rgba(255,255,255,.8) !important; }
+  #consultation-form > p { font-size: 13px !important; color: rgba(255,255,255,.62) !important; }
+  .method-credential { font-size: 17px; line-height: 1.6; margin: 0; }
+  .two-col p, .highlight-box p, .objection-card p, .problem-card p, .method-card p { font-size: 16px !important; line-height: 1.6; text-align: left; color: rgba(255,255,255,.76) !important; }
+  .credential-row { flex-direction: column; gap: 12px; margin-top: 24px; padding-top: 22px; }
+  .credential-row span { font-size: 12px; color: rgba(255,255,255,.7); }
+  .two-col { margin-top: 28px; gap: 36px; grid-template-columns: minmax(0, 1fr); }
+  .two-col p { margin-bottom: 0; }
+  .two-col p + p, .objection-card p + p { margin-top: 14px; }
+  .highlight-box { margin-top: 32px; padding: 24px 20px; }
+  .objection-grid { margin-top: 28px; }
+  .objection-card { padding: 26px 20px; }
+  .objection-q { font-size: 22px; }
+
+  /* moving picture behind the stage statement */
+  .adv-scene-sec { padding: 0 0 26px !important; }
+  .adv-scene { position: relative; height: 58svh; min-height: 360px; max-height: 540px; overflow: hidden; background: #000; }
+  .adv-scene img, .adv-scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .adv-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #050505 0%, rgba(5,5,5,.05) 22%, rgba(5,5,5,.35) 55%, #050505 100%); }
+  .adv-scene-sec .section-content { position: relative; z-index: 2; margin-top: -120px; padding: 0 20px; }
+  .intro-statement { max-width: none; font-family: var(--sp-display, Georgia, serif); font-size: 29px; font-weight: 600; line-height: 1.12; letter-spacing: -.01em; color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,.85); }
+
+  /* portrait runs into the "who this is for" headline */
+  .adv-portrait img { height: 60svh !important; max-height: 560px; object-fit: cover; object-position: 62% 50%; }
+  .adv-portrait { position: relative; }
+  .adv-portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #050505 0%, rgba(5,5,5,0) 18%, rgba(5,5,5,.1) 55%, #050505 100%); }
+  #who { padding-top: 0 !important; margin-top: -70px; background: none !important; z-index: 2; overflow: visible; }
+
+  /* side-swipe rows: the next card always peeks */
+  .problem-grid, .problem-grid.problem-grid-four, .method-cards, .testimonial-grid, .process-list { display: flex; gap: 12px; max-width: none; margin: 26px -20px 0; padding: 14px 20px 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .problem-grid::-webkit-scrollbar, .method-cards::-webkit-scrollbar, .testimonial-grid::-webkit-scrollbar, .process-list::-webkit-scrollbar { display: none; }
+  .problem-grid > *, .method-cards > *, .testimonial-grid > *, .process-list > * { flex: 0 0 82%; scroll-snap-align: start; }
+  body.spotlight .section .sp-card { box-shadow: none !important; }
+  .problem-card { display: flex; flex-direction: column; padding: 26px 20px 20px; }
+  .problem-card h3 { font-size: 27px !important; }
+  .problem-card .details { margin: 0; padding: 0; border: 0 !important; background: none !important; }
+  .problem-card .details summary { display: none; }
+  .problem-card .details .details-body { border: 0; padding-top: 0 !important; margin-top: 0 !important; }
+  .problem-card .details .details-body p { color: rgba(255,255,255,.72) !important; }
+  .adv-pick { margin-top: auto; min-height: 48px; border: 1px solid rgba(226,184,102,.55); background: none; color: var(--sp-accent, #E2B866); font: 600 15px 'Inter', sans-serif; cursor: pointer; }
+  .problem-card p + .adv-pick { margin-top: auto; }
+  .problem-card > p { margin-bottom: 20px; }
+  .adv-pick[aria-pressed="true"] { background: var(--sp-accent, #E2B866); color: #000; }
+  .adv-picked { min-height: 24px; margin-top: 12px; font-size: 15px; color: rgba(255,255,255,.75); }
+
+  /* the six steps become numbered cards */
+  .process-list { counter-reset: step; }
+  .process-list li { counter-increment: step; flex-basis: 66%; margin: 0; padding: 20px 18px; border: 1px solid rgba(226,184,102,.28); font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.88); }
+  .process-list li::before { content: counter(step); position: static; display: block; width: auto; height: auto; border: 0; margin-bottom: 10px; font-family: var(--sp-display, Georgia, serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--sp-accent, #E2B866); }
+
+  /* 100 / 0 slides to 50 / 50 */
+  .adv-balance { display: flex; height: 40px; margin: 4px 0 18px; font-size: 13px; font-weight: 600; }
+  .adv-balance span { display: flex; align-items: center; padding: 0 10px; overflow: hidden; white-space: nowrap; transition: flex-basis 1.8s cubic-bezier(.6,0,.2,1) .3s; }
+  .adv-balance .cost { flex: 0 0 100%; background: rgba(255,255,255,.16); color: #fff; }
+  .adv-balance .gain { flex: 1 1 0; min-width: 0; padding: 0; justify-content: flex-end; background: var(--sp-accent, #E2B866); color: #000; }
+  .adv-balance.on .cost { flex-basis: 50%; }
+  .adv-balance.on .gain { padding: 0 10px; }
+  .shift-label { font-size: 12px; color: rgba(255,255,255,.65); }
+  .shift-metric { padding: 22px 18px; }
+
+  .testimonial-card { padding: 24px 22px; }
+  .testimonial-quote { font-family: var(--sp-display, Georgia, serif); font-size: 24px; font-weight: 500; line-height: 1.25; color: #fff; }
+  .testimonial-mark { display: none; }
+  .testimonial-card .testimonial-tag { position: static; align-self: flex-start; margin-bottom: 16px; padding: 0; border: 0 !important; background: none !important; font-size: 12px; }
+  .testimonial-name { font-size: 16px; }
+  .testimonial-role { font-size: 14px; color: rgba(255,255,255,.65); }
+  .endorsement-disclaimer { font-size: 13px; color: rgba(255,255,255,.6); margin-top: 18px; }
+  .engagement-card { margin-top: 26px; padding: 26px 20px; }
+  .engagement-card p { font-size: 17px; }
+
+  .adv-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0; border: 0; background: none; color: var(--sp-accent, #E2B866); font: 600 16px 'Inter', sans-serif; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+
+  /* questions and form: finger-sized; 16px fields stop iPhones zooming in */
+  .section > .section-content > .reveal > .details { padding: 0 16px; }
+  .section > .section-content > .reveal > .details:first-child { margin-top: 26px; }
+  .section > .section-content > .reveal > .details > summary { min-height: 58px; font-size: 16px; }
+  .details .details-body p { font-size: 16px !important; padding-bottom: 16px; }
+  #consultation-form { margin-top: 28px !important; }
+  .form-grid { gap: 16px; margin-bottom: 16px; }
+  .form-grid.m-two { grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+  .form-group label { font-size: 14px; }
+  .form-group .field-note { font-size: 13px; color: rgba(255,255,255,.65); }
+  .form-group input, .form-group select, .form-group textarea { font-size: 16px; min-height: 50px; }
+
+  /* thumb bar */
+  .adv-thumb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040; padding: 12px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(5,5,5,.93); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+  .adv-thumb.on { transform: none; visibility: visible; transition: transform .3s ease; }
+  .adv-thumb::before, .adv-thumb i { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,.18); }
+  .adv-thumb i { background: var(--sp-accent, #E2B866); transform: scaleX(0); transform-origin: 0 50%; }
+  .adv-thumb-row { display: flex; gap: 10px; }
+  body.spotlight .adv-thumb .btn-primary { flex: 1; min-height: 50px; padding: 0 8px !important; letter-spacing: .1em !important; }
+  .adv-thumb-alt { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 50px; border: 1px solid rgba(226,184,102,.55); color: var(--sp-accent, #E2B866); font-size: 14px; font-weight: 600; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .adv-thumb, .adv-thumb.on, .adv-balance span { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -634,16 +759,16 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   <span class="hero-kicker">Leadership Advisory · Private Facilitation</span>
   <h1>There's one person you're still arguing with in your head.</h1>
   <div class="hero-rule"></div>
-  <p class="hero-sub">Private facilitation for customer experience leaders, service and sales leaders, and executives whose emotional charge around specific people — a key client, a board member, a customer who will not be satisfied, a rival — is costing them judgment, composure, and command of the room.</p>
+  <p class="hero-sub">Private facilitation for customer experience leaders, service and sales leaders, and executives whose emotional charge around specific people<span class="m-hide"> — a key client, a board member, a customer who will not be satisfied, a rival —</span> is costing them judgment, composure, and command of the room.</p>
   <p class="hero-tagline">One relationship at a time. Not coping strategies — the perception itself.</p>
-  <p class="hero-credential">If you watched the live demonstration and immediately thought of someone, this is where that same work gets applied to your actual leadership.</p>
+  <p class="hero-credential m-hide">If you watched the live demonstration and immediately thought of someone, this is where that same work gets applied to your actual leadership.</p>
   <div class="hero-actions">
     <a href="#contact" class="btn-primary">Schedule Consultation</a>
   </div>
   </div>
 </section>
 
-<div class="marquee-band">
+<div class="marquee-band m-hide">
   <div class="marquee-track">
     <span class="marquee-item">Private Facilitation <span class="mdot"></span></span>
     <span class="marquee-item">One Relationship At A Time <span class="mdot"></span></span>
@@ -662,7 +787,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   </div>
 </div>
 
-<section class="section section-dark" style="padding:80px 40px;">
+<section class="section section-dark adv-scene-sec" style="padding:80px 40px;">
+  <div class="adv-scene m-only" aria-hidden="true"><img src="/images/opt/planners-volunteer.jpg" alt="" loading="lazy" style="object-position:24% 40%"><video muted playsinline preload="none" tabindex="-1" data-src="/video/sam-room-volunteer.mp4" data-end="3.3" style="object-position:24% 40%"></video></div>
   <div class="section-content reveal" style="text-align:center;">
     <p class="intro-statement">On stage, one volunteer moves from charge to clarity while the room watches. This is that same work — applied privately, to the relationships shaping your leadership.</p>
   </div>
@@ -672,7 +798,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
 <section class="section section-dark" style="padding:0 40px 90px;">
   <div class="section-content reveal" style="text-align:center;">
     <span class="eyebrow">The Method — And Who Delivers It</span>
-    <p class="method-credential">The work draws on the Demartini Method, developed by Dr. John Demartini. Sam Osborne is a <strong>trained Demartini Method Facilitator</strong> — this is not a licensed script read secondhand, but practiced work he delivers directly, backed by his own study of perception since 2008, work in the method since 2014, and five years demonstrating it live in front of professional audiences, executives, and boards.</p>
+    <p class="method-credential">The work draws on the Demartini Method, developed by Dr. John Demartini. Sam Osborne is a <strong>trained Demartini Method Facilitator</strong><span class="m-more" data-more="Sam&rsquo;s background"> — this is not a licensed script read secondhand, but practiced work he delivers directly, backed by his own study of perception since 2008, work in the method since 2014, and five years demonstrating it live in front of professional audiences, executives, and boards.</span></p>
     <div class="credential-row">
       <span>95% Rated Excellent · CAI National Law Seminar 2026</span>
       <span>Endorsed by the President · College of Community Association Lawyers</span>
@@ -700,28 +826,35 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <div class="problem-card">
         <h3>The Key Client</h3>
         <p>The client who belittles your staff, the account that overrides you in front of the team. Their behavior sets the tone for everyone, and you leave still arguing with them in your head.</p>
+        <button type="button" class="adv-pick m-only" data-context="Key Client / Account" aria-pressed="false">This is my person</button>
       </div>
       <div class="problem-card">
         <h3>The Customer</h3>
         <p>Frustrated, angry, and certain someone is to blame. They escalate every concern, and the complaint lands on your desk. Resentment creeps in, and your judgment stops being clean.</p>
+        <button type="button" class="adv-pick m-only" data-context="Customer (pattern, no customer details)" aria-pressed="false">This is my person</button>
       </div>
       <div class="problem-card">
         <h3>The Boss</h3>
         <p>Their scrutiny changes your posture. You over-prepare, second-guess, and start performing competence instead of exercising it.</p>
+        <button type="button" class="adv-pick m-only" data-context="Boss / Executive Leadership" aria-pressed="false">This is my person</button>
       </div>
       <div class="problem-card">
         <h3>The Board</h3>
         <p>Every meeting becomes a firing squad. One member's hostility triggers your defensiveness before the agenda even starts — and the whole room reads it.</p>
+        <button type="button" class="adv-pick m-only" data-context="Board / Board President" aria-pressed="false">This is my person</button>
       </div>
       <div class="problem-card">
         <h3>The Rival</h3>
         <p>A peer competing for the same ground — the promotion, the budget, the beds. Their presence pulls you off your own game and into theirs.</p>
+        <button type="button" class="adv-pick m-only" data-context="Rival / Peer" aria-pressed="false">This is my person</button>
       </div>
       <div class="problem-card">
         <h3>The Direct Report</h3>
         <p>Their resistance pulls you toward micromanagement, avoidance, or frustration. Delegation becomes distorted by charge, and the work suffers for it.</p>
+        <button type="button" class="adv-pick m-only" data-context="Direct Reports / Staff" aria-pressed="false">This is my person</button>
       </div>
     </div>
+    <p class="adv-picked m-only" id="advPicked" role="status"></p>
   </div>
 </section>
 
@@ -735,8 +868,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <div>
         <h3>Sequential Facilitation</h3>
         <p>Each session applies the method to a different charged relationship in your work. One session for the client who undermines your team. One for the customer who will not be satisfied. One for the boss or board member whose presence changes your posture the moment they enter the room.</p>
-        <p>This is not generic professional development. It is precision work applied to the relationships where emotional charge is quietly distorting judgment, care, and authority.</p>
-        <p>You do not learn coping strategies. You work directly on the perception itself.</p>
+        <p class="m-more">This is not generic professional development. It is precision work applied to the relationships where emotional charge is quietly distorting judgment, care, and authority.</p>
+        <p class="m-more">You do not learn coping strategies. You work directly on the perception itself.</p>
       </div>
       <div>
         <h3>The Shift Inside Each Session</h3>
@@ -751,6 +884,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
 
         <div class="shift-metric">
           <span class="shift-label">The measurable shift</span>
+          <div class="adv-balance m-only" aria-hidden="true"><span class="cost">Cost</span><span class="gain">Benefit</span></div>
           <div class="shift-row">
             <span class="shift-before">100% cost · 0% benefit</span>
             <span class="shift-arrow">&rarr;</span>
@@ -796,18 +930,18 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <div class="objection-card">
         <div class="objection-q">&ldquo;Won&rsquo;t this make me a pushover?&rdquo;</div>
         <p>This is the question every leader asks, and it deserves a straight answer: <strong>no — the opposite.</strong> Charge is not what makes you strong. It is what makes you readable.</p>
-        <p>When a difficult client or board member can provoke you, they control the tempo, and your response narrows to whatever answers the provocation. Dissolve the charge and your firmness is still fully available — you simply choose when to use it, rather than having it drawn out of you on their schedule.</p>
+        <p class="m-more">When a difficult client or board member can provoke you, they control the tempo, and your response narrows to whatever answers the provocation. Dissolve the charge and your firmness is still fully available — you simply choose when to use it, rather than having it drawn out of you on their schedule.</p>
       </div>
       <div class="objection-card">
         <div class="objection-q">&ldquo;Isn&rsquo;t this just suppressing what I feel?&rdquo;</div>
         <p>Suppression is holding a charge down. It costs something every time, and it eventually shows — in your health, your tone, or a moment you can&rsquo;t take back.</p>
-        <p><strong>This works in the other direction.</strong> If you can see the cost and the benefit of what happened with equal clarity, there is no charge left to hold. Nothing is being swallowed, because nothing is still pulling. That distinction is the entire method.</p>
+        <p class="m-more"><strong>This works in the other direction.</strong> If you can see the cost and the benefit of what happened with equal clarity, there is no charge left to hold. Nothing is being swallowed, because nothing is still pulling. That distinction is the entire method.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section style="padding:0; line-height:0; max-width:100%;">
+<section class="adv-portrait" style="padding:0; line-height:0; max-width:100%;">
   <img src="/images/opt/sam-osborne-portrait.jpg" alt="Sam Osborne, Leadership Advisory facilitation" width="1400" height="934" loading="lazy" decoding="async" style="width:100%; height:auto; display:block; filter:brightness(.72) contrast(1.05);">
 </section>
 
@@ -940,18 +1074,18 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
     </div>
     <form id="consultation-form" method="POST" action="https://formspree.io/f/xaqdebvj" style="max-width:700px; margin:0 auto;">
       <div class="form-grid">
-        <div class="form-group"><label for="f-name">Your Name *</label><input id="f-name" type="text" name="name" required placeholder="First and Last Name"></div>
-        <div class="form-group"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="email" required placeholder="you@company.com"></div>
+        <div class="form-group"><label for="f-name">Your Name *</label><input id="f-name" type="text" name="name" autocomplete="name" required placeholder="First and Last Name"></div>
+        <div class="form-group"><label for="f-email">Email Address *</label><input id="f-email" type="email" name="email" autocomplete="email" required placeholder="you@company.com"></div>
       </div>
-      <div class="form-grid">
-        <div class="form-group"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="phone" placeholder="(555) 000-0000"></div>
+      <div class="form-grid m-opt">
+        <div class="form-group"><label for="f-phone">Phone Number</label><input id="f-phone" type="tel" name="phone" autocomplete="tel" placeholder="(555) 000-0000"></div>
         <div class="form-group"><label for="f-title">Your Title / Role</label><input id="f-title" type="text" name="title" placeholder="e.g., Partner, Advisor, Executive, General Counsel, CFO"></div>
       </div>
       <div class="form-grid">
-        <div class="form-group"><label for="f-org">Organization *</label><input id="f-org" type="text" name="organization" required placeholder="Company or organization name"></div>
-        <div class="form-group"><label for="f-web">Website</label><input id="f-web" type="url" name="website" placeholder="https://company.com"></div>
+        <div class="form-group"><label for="f-org">Organization *</label><input id="f-org" type="text" name="organization" autocomplete="organization" required placeholder="Company or organization name"></div>
+        <div class="form-group m-opt"><label for="f-web">Website</label><input id="f-web" type="url" name="website" placeholder="https://company.com"></div>
       </div>
-      <div class="form-grid">
+      <div class="form-grid m-two">
         <div class="form-group"><label for="f-option">Engagement Option *</label>
           <select id="f-option" name="engagement_option" required>
             <option value="">Select an option…</option>
@@ -971,7 +1105,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
           </select>
         </div>
       </div>
-      <div class="form-grid">
+      <div class="form-grid m-two">
         <div class="form-group"><label for="f-context">Primary Context *</label>
           <select id="f-context" name="primary_context" required>
             <option value="">Select context…</option>
@@ -985,7 +1119,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
             <option>Other</option>
           </select>
         </div>
-        <div class="form-group"><label for="f-format">Preferred Consultation Format *</label>
+        <div class="form-group"><label for="f-format"><span class="m-hide">Preferred Consultation </span>Format *</label>
           <select id="f-format" name="consult_format" required>
             <option value="">Select format…</option>
             <option>Video (Zoom/Meet)</option>
@@ -993,8 +1127,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
           </select>
         </div>
       </div>
-      <div class="form-grid">
-        <div class="form-group"><label for="f-time">Best Time to Reach You *</label>
+      <div class="form-grid m-two">
+        <div class="form-group"><label for="f-time">Best Time<span class="m-hide"> to Reach You</span> *</label>
           <select id="f-time" name="best_time" required>
             <option value="">Select time…</option>
             <option>Morning</option><option>Midday</option><option>Afternoon</option><option>Evening</option>
@@ -1008,7 +1142,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
           </select>
         </div>
       </div>
-      <div class="form-group" style="margin-bottom:20px;"><label for="f-keynote">Did you attend a workshop or breakout / see the live demonstration?</label>
+      <div class="form-group m-opt" style="margin-bottom:20px;"><label for="f-keynote">Did you attend a workshop or breakout / see the live demonstration?</label>
         <select id="f-keynote" name="attended_keynote">
           <option value="">Select…</option><option>Yes</option><option>No</option><option>Not sure</option>
         </select>
@@ -1018,12 +1152,19 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
         <span class="field-note">Please do not include customer-identifying, privileged, or confidential information. A general description of the relationship and pattern is all that&rsquo;s needed &mdash; and communications through this form are not legally privileged.</span>
         <textarea id="f-situation" name="situation" required rows="5" placeholder="Who is carrying the charge? What is the recurring pattern? Keep it high-level."></textarea>
       </div>
+      <button type="button" class="adv-more m-only" id="advOpt" style="margin-bottom:18px;" hidden>Add phone, title or website (optional)</button>
       <button type="submit" class="form-submit">Request Consultation</button>
       <p style="text-align:center; color:rgba(240,237,232,.36); font-size:11px; letter-spacing:-.005em;">* Required fields. We'll respond within 2 business days to confirm fit and scheduling. By submitting this form you agree to our <a href="privacy.html">Privacy Policy</a>; your details are used only to respond to your inquiry.</p>
       <input type="hidden" name="form_type" value="Leadership Advisory Consultation">
     </form>
   </div>
 </section>
+
+<!-- Phone only: scroll progress plus the booking buttons, in thumb reach -->
+<div class="adv-thumb m-only" id="thumbBar" role="navigation" aria-label="Booking">
+  <i id="thumbProgress" aria-hidden="true"></i>
+  <div class="adv-thumb-row"><a class="btn-primary" href="#contact">Schedule Consultation</a><a class="adv-thumb-alt" href="tel:+18189345140">Call</a></div>
+</div>
 
 <footer>
   <div class="footer-content">
@@ -1055,5 +1196,56 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925" integrity="sha512-d9sL6GJLXn6fInD1+TVXhTcQOsmxeHfmHAvwGDIxp5TO+uo1fiWW7mHomMj4MLRlCsJDTqXzWLHJFFlPCEIj/A==" data-cf-beacon='{"version":"2024.11.0","token":"9e2709f2855544dba74702553a7f1abc","r":1}' crossorigin="anonymous"></script>
 <script src="/js/site-nav.js" defer></script>
 <script src="/js/spotlight.js"></script>
+<script>
+/* Phones only: thumb bar, "Keep reading" folds, "This is my person" and the stage clip */
+(function(){
+  if(!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  var $=function(q){ return document.querySelectorAll(q); };
+
+  /* audience cards: show the text instead of a second tap */
+  $('#who details').forEach(function(d){ d.open=true; d.querySelector('.details-body').classList.add('is-open'); });
+
+  /* fold the longer explanations: one button per block */
+  var seen=[];
+  $('.m-more').forEach(function(m){ var box=m.tagName==='SPAN'?m.closest('p'):m.parentElement; m.classList.add('m-folded');
+    if(seen.indexOf(box)>=0) return; seen.push(box);
+    var b=document.createElement('button'); b.type='button'; b.className='adv-more'; b.textContent=m.getAttribute('data-more')||'Keep reading';
+    b.addEventListener('click',function(){ box.querySelectorAll('.m-more').forEach(function(x){ x.classList.remove('m-folded'); }); if(m.tagName!=='SPAN'){ m.tabIndex=-1; m.focus({preventScroll:true}); m.style.outline='none'; } b.remove(); });
+    if(m.tagName==='SPAN') box.after(b); else box.appendChild(b); });
+
+  /* choosing a person fills in "Primary Context" on the form */
+  var sel=document.getElementById('f-context'), note=document.getElementById('advPicked'), picks=$('.adv-pick');
+  picks.forEach(function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('aria-pressed')!=='true';
+    picks.forEach(function(x){ x.setAttribute('aria-pressed','false'); x.textContent='This is my person'; });
+    if(on){ b.setAttribute('aria-pressed','true'); b.textContent='\u2713 My person'; }
+    sel.value=on?b.getAttribute('data-context'):'';
+    note.textContent=on?'Noted. Your request form below is started for you.':''; }); });
+
+  /* optional form fields wait behind one button */
+  var opt=document.getElementById('advOpt'), extra=$('.m-opt');
+  extra.forEach(function(x){ x.classList.add('m-folded'); }); opt.hidden=false;
+  opt.addEventListener('click',function(){ extra.forEach(function(x){ x.classList.remove('m-folded'); }); opt.remove(); document.getElementById('f-phone').focus(); });
+
+  /* thumb bar: from the end of the hero until the form */
+  var bar=document.getElementById('thumbBar'), fill=document.getElementById('thumbProgress'), hero=document.querySelector('.hero'), form=document.getElementById('contact'), tick=false;
+  function update(){ tick=false; var h=window.innerHeight, a=hero.getBoundingClientRect().bottom, c=form.getBoundingClientRect().top;
+    bar.classList.toggle('on', a<h*.6 && c>h*.7);
+    fill.style.transform='scaleX('+Math.max(0,Math.min(1,(h-a)/(c-a)))+')'; }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener('resize',update); update();
+
+  var bal=document.querySelector('.adv-balance');
+  if(!('IntersectionObserver' in window)){ bal.classList.add('on'); return; }
+  new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ bal.classList.add('on'); o.disconnect(); } },{threshold:1,rootMargin:'0px 0px -90px 0px'}).observe(bal);
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  /* the clip plays through once, slowed down, then holds its last frame */
+  var scene=document.querySelector('.adv-scene'), v=scene.querySelector('video');
+  var io=new IntersectionObserver(function(es){ if(!es[0].isIntersecting){ v.pause(); return; }
+    if(!v.src){ v.src=v.getAttribute('data-src'); v.muted=true; v.playbackRate=v.defaultPlaybackRate=.6; v.addEventListener('timeupdate',function(){ if(v.currentTime>=+v.getAttribute('data-end')){ v.pause(); io.disconnect(); } }); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){}); },{threshold:.25});
+  io.observe(scene);
+})();
+</script>
 </body>
 </html>
