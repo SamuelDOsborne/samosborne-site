@@ -19,13 +19,13 @@
 <meta name="theme-color" content="#f5f7f6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Same light look as /calm */
 :root{
   --paper:#f5f7f6; --white:#fff; --ink:#111213; --soft:#55595b; --line:rgba(17,18,19,.14);
   --night:#070707; --cream:#f4efe6; --gold:#E2B866; --bronze:#80591c;
-  --display:'Cormorant Garamond',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif;
+  --display:'Cormorant Garamond',Georgia,serif; --poster:'Anton',Impact,sans-serif; --body:'Inter',system-ui,-apple-system,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px); --pad:22px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -52,8 +52,10 @@ main{flex:1;padding-top:clamp(36px,9vh,104px);padding-bottom:40px}
 @media (prefers-reduced-motion:reduce){.screen.on{animation:none}*{transition:none!important}}
 
 h1:focus,h1:focus-visible{outline:none!important}
-h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;text-wrap:balance;outline:none}
-h1{font-size:clamp(2.6rem,9.5vw,4.1rem);line-height:1;overflow-wrap:anywhere}
+h1,h2{font-family:var(--poster);font-weight:400;letter-spacing:.006em;text-transform:uppercase;text-wrap:balance;outline:none}
+h1 em,h2 em{display:block;font:italic 700 1.22em/.96 var(--display);letter-spacing:-.03em;text-transform:none;color:var(--bronze)}
+.cta h2 em{color:var(--gold)}
+h1{font-size:clamp(2.1rem,7.8vw,3.4rem);line-height:1.12;overflow-wrap:anywhere}
 .intro{font-weight:600;font-size:.98rem;color:var(--bronze);margin-bottom:16px}
 .ask{margin-top:18px;font-size:1.08rem;color:var(--soft);max-width:46ch}
 .fine{font-size:.86rem;line-height:1.6;color:var(--soft)}
@@ -108,12 +110,12 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 .res-bar{height:8px;margin-top:10px;border-radius:8px;background:#cbb58f;overflow:hidden}
 .res-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
 .found{margin-top:48px}
-.found h2{font-size:1.8rem;line-height:1.1;margin-bottom:12px}
+.found h2{font-size:1.45rem;line-height:1.2;margin-bottom:12px}
 .found ul{list-style:none;border-top:1px solid var(--line)}
 .found li{padding:14px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .found+.found{margin-top:36px}
 .cta{background:var(--night);color:var(--cream);margin-top:56px;padding:clamp(56px,9vw,88px) 0}
-.cta h2{font-size:clamp(2.4rem,8vw,3.6rem);line-height:1}
+.cta h2{font-size:clamp(2.1rem,7vw,3.2rem);line-height:1.12}
 .cta p{margin-top:18px;color:rgba(244,239,230,.76)}
 .cta .btn{background:var(--gold);color:#1a1206;margin-top:30px}
 @media (hover:hover){.cta .btn:hover{background:#f0cd86}}
@@ -146,7 +148,7 @@ footer p+p{margin-top:8px}
   <!-- 1 · Who -->
   <section class="screen wrap" id="s-who">
     <p class="intro" id="hello">The Under-Your-Skin Exercise. Six questions, about 10&nbsp;minutes.</p>
-    <h1>Who gets under your skin?</h1>
+    <h1>Who gets <em>under your skin?</em></h1>
     <p class="ask">Pick one person who gets to you, not someone who is harming you.</p>
     <div class="field">
       <label class="sr" for="a-who">First name or initials</label>
@@ -167,7 +169,7 @@ footer p+p{margin-top:8px}
 
   <!-- 2 · The action -->
   <section class="screen wrap" id="s-action">
-    <h1>What does <span data-name></span> do that gets to you?</h1>
+    <h1>What does <span data-name></span> do <em>that gets to you?</em></h1>
     <p class="ask">Just the action, in a few words. Something a camera could record.</p>
     <div class="field">
       <label class="sr" for="a-mf">What they do, in a few words</label>
@@ -181,7 +183,7 @@ footer p+p{margin-top:8px}
 
   <!-- 3 · Score -->
   <section class="screen wrap" id="s-before">
-    <h1>How do you see <span data-name></span> right now?</h1>
+    <h1>How do you see <span data-name></span> <em>right now?</em></h1>
     <p class="ask">Slide to what feels true. Most people start close to all&nbsp;cost.</p>
     <div class="score" data-score="before"></div>
     <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>Next</button></div>
@@ -190,7 +192,7 @@ footer p+p{margin-top:8px}
   <!-- 4 · The mirror -->
   <section class="screen wrap" id="s-mirror" data-list="mirror">
     <p class="theirs" data-mf></p>
-    <h1>Where have you done the same&nbsp;thing?</h1>
+    <h1>Where have you done <em>the same&nbsp;thing?</em></h1>
     <p class="ask">To anyone, in any form. Find three real moments: who was there, and what you did.</p>
     <div class="field lines"></div>
     <p class="note" data-note role="status" hidden></p>
@@ -202,7 +204,7 @@ footer p+p{margin-top:8px}
   <!-- 5 · The other side -->
   <section class="screen wrap" id="s-benefits" data-list="benefits">
     <p class="theirs" data-mf></p>
-    <h1>How has it served&nbsp;you?</h1>
+    <h1>How has it <em>served&nbsp;you?</em></h1>
     <p class="ask">Because of it, what did you learn, build or get stronger at? Find three. Small ones count.</p>
     <div class="field lines"></div>
     <p class="note" data-note role="status" hidden></p>
@@ -213,7 +215,7 @@ footer p+p{margin-top:8px}
 
   <!-- 6 · Look again -->
   <section class="screen wrap" id="s-after">
-    <h1>Now look at <span data-name></span> again.</h1>
+    <h1>Now look at <span data-name></span> <em>again.</em></h1>
     <p class="ask">Don&rsquo;t aim for a number. Just notice.</p>
     <div class="score" data-score="after"></div>
     <div class="nav"><button class="link" type="button" data-prev>Back</button><button class="btn" type="button" data-next>See my result</button></div>
@@ -234,7 +236,7 @@ footer p+p{margin-top:8px}
     </div>
     <div class="cta">
       <div class="wrap">
-        <h2>This is where a session begins.</h2>
+        <h2>This is where <em>a session begins.</em></h2>
         <p>Work it through one-to-one with Sam, by video.</p>
         <a class="btn" href="https://calendly.com/sam-samosborne/20min" target="_blank" rel="noopener">Book a free 20-min fit call</a>
         <p class="after"><a class="link" href="/calm">See how private sessions work</a></p>

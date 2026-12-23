@@ -1,5 +1,5 @@
 /* =====================================================================
-   SPOTLIGHT: the homepage look (black stage, gold light, serif headlines)
+   SPOTLIGHT: the homepage look (black stage, gold light, poster headlines)
    carried to every other page. Each page keeps its own layout and content;
    this file only re-dresses it. Load it AFTER the page's own <style>, put
    class="spotlight" on <body>, and load /js/spotlight.js at the end of <body>.
@@ -25,11 +25,19 @@ body.spotlight .sitenav .sitenav-links a:hover, body.spotlight .sitenav .sitenav
 @media (max-width: 1240px) { body.spotlight .sitenav .sitenav-links { background: rgba(0,0,0,.96); } }
 @media (max-width: 600px) { body.spotlight .sitenav .sitenav-cta, body.spotlight .sitenav .sitenav-phone { letter-spacing: 0; font-size: 11px; } body.spotlight .sitenav .sitenav-brand { font-size: 1.15rem; } }
 
-/* ---------- type: serif headlines, as on the homepage ---------- */
-body.spotlight h1, body.spotlight h2, body.spotlight h3 { font-family: var(--sp-display) !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
-body.spotlight h1 { font-size: clamp(46px, 5.6vw, 96px) !important; line-height: .98 !important; }
-body.spotlight h2 { font-size: clamp(38px, 4.4vw, 76px) !important; line-height: 1.02 !important; }
-body.spotlight h3 { font-size: clamp(22px, 1.75vw, 28px) !important; line-height: 1.15 !important; }
+/* ---------- type: poster lettering, as on the homepage ----------
+   White capitals (Anton) set the line up; the words in <span class="pay"> pay it off
+   underneath in a bigger gold serif italic. Quotes and statements stay serif. */
+body.spotlight { --sp-poster: 'Anton', Impact, sans-serif; --sp-paygold: linear-gradient(100deg, #D9A648 0%, #FFE9AE 26%, #E9BC62 50%, #FFF6DA 68%, #DBA84C 100%); }
+body.spotlight h1, body.spotlight h2, body.spotlight h3 { font-family: var(--sp-poster) !important; font-weight: 400 !important; letter-spacing: .006em !important; text-transform: uppercase; }
+body.spotlight h1 { font-size: clamp(38px, 4.9vw, 84px) !important; line-height: 1.1 !important; }
+body.spotlight h2 { font-size: clamp(32px, 3.8vw, 64px) !important; line-height: 1.12 !important; }
+body.spotlight h3 { font-size: clamp(19px, 1.5vw, 24px) !important; line-height: 1.25 !important; letter-spacing: .015em !important; }
+/* the padding and matching negative margin stop iPhone Safari trimming the gold letters */
+body.spotlight h1 .pay, body.spotlight h2 .pay {
+  display: inline-block; max-width: calc(100% + .24em); font: italic 700 1.24em/.98 var(--sp-display); letter-spacing: -.03em; text-transform: none; text-wrap: balance;
+  padding: .06em .12em .24em; margin: -.02em -.12em -.24em; background: var(--sp-paygold); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text;
+  color: transparent !important; -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 2px 8px rgba(0,0,0,.75)); animation: spShine 9s ease-in-out infinite alternate; }
 body.spotlight h1 em, body.spotlight h2 em, body.spotlight h1 i, body.spotlight h2 i { font-style: italic; }
 /* the words that were coloured inside a headline become italic shining gold */
 @keyframes spShine { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
@@ -41,6 +49,9 @@ body.spotlight .sp-display { font-family: var(--sp-display) !important; font-wei
 body.spotlight .sp-before-gold::before, body.spotlight .sp-after-gold::after { color: var(--sp-accent) !important; border-color: var(--sp-accent) !important; }
 body.spotlight .sp-before-goldbg::before, body.spotlight .sp-after-goldbg::after { background-color: var(--sp-accent) !important; }
 body.spotlight .sp-before-dark::before, body.spotlight .sp-after-dark::after { background-color: var(--sp-panel) !important; }
+body.spotlight .hero-h1 { font-size: clamp(38px, 3.8vw, 64px) !important; }
+/* big figures use the poster numerals too */
+body.spotlight .pl-stat .big, body.spotlight .invest-price { font-family: var(--sp-poster) !important; font-weight: 400 !important; font-style: normal !important; font-size-adjust: none; letter-spacing: 0 !important; line-height: 1.2 !important; }
 /* small capitals labels above headlines */
 body.spotlight .sp-eyebrow { color: var(--sp-accent) !important; letter-spacing: .3em !important; }
 
@@ -54,8 +65,8 @@ body.spotlight .sp-text-head { color: #fff !important; }
 body.spotlight .sp-line { border-color: rgba(226,184,102,.2) !important; }
 body.spotlight .sp-line-gold { border-color: var(--sp-accent) !important; }
 /* policy pages: quieter headings */
-body.spotlight.sp-doc h1 { font-size: clamp(42px, 4.6vw, 72px) !important; }
-body.spotlight.sp-doc h2 { font-size: clamp(28px, 2.6vw, 40px) !important; margin-top: 1.6em; }
+body.spotlight.sp-doc h1 { font-size: clamp(38px, 4.2vw, 66px) !important; }
+body.spotlight.sp-doc h2 { font-size: clamp(22px, 1.9vw, 30px) !important; line-height: 1.25 !important; margin-top: 1.6em; }
 
 /* cards: square corners, a thin gold edge, deep shadow */
 body.spotlight .sp-card { border-radius: 0 !important; border: 1px solid rgba(226,184,102,.28) !important; background: rgba(226,184,102,.03) !important; box-shadow: 0 40px 120px rgba(0,0,0,.6) !important; }
@@ -116,7 +127,7 @@ body.spotlight.sp-rv-on .sp-rv.sp-in { opacity: 1; transform: none; filter: none
 body.spotlight .sp-hero-in { animation: spHeroSoft 1.4s cubic-bezier(.22,.61,.36,1) both; }
 @media (prefers-reduced-motion: reduce) {
   body.spotlight .reveal, body.spotlight .reveal-stagger > *, body.spotlight .sp-rv { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
-  body.spotlight .sp-hero-in, body.spotlight .sp-goldword { animation: none !important; }
+  body.spotlight .sp-hero-in, body.spotlight .sp-goldword, body.spotlight .pay { animation: none !important; }
 }
 
 /* even line breaks: no lonely last words in headlines and quotes */

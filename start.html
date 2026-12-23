@@ -33,12 +33,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/images/opt/calm-hero.webp" media="(min-width:901px)" fetchpriority="high">
 <link rel="preload" as="image" href="/images/opt/calm-hero-phone.webp" media="(max-width:900px)" fetchpriority="high">
 <style>
 /* Same light look as /calm */
-:root{--paper:#f5f7f6;--ink:#111213;--soft:#55595b;--line:rgba(17,18,19,.14);--bronze:#80591c;--display:'Cormorant Garamond',Georgia,serif;--body:'Inter',system-ui,-apple-system,sans-serif}
+:root{--paper:#f5f7f6;--ink:#111213;--soft:#55595b;--line:rgba(17,18,19,.14);--bronze:#80591c;--display:'Cormorant Garamond',Georgia,serif;--poster:'Anton',Impact,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
@@ -52,8 +52,8 @@ a{color:inherit;text-underline-offset:4px}
 .photo::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(rgba(245,247,246,0),var(--paper))}
 .copy{width:min(560px,46vw)}
 .for{font-weight:600;font-size:1.02rem;color:var(--bronze);margin-bottom:18px}
-h1{font:600 clamp(2.9rem,5.6vw,5.4rem)/.98 var(--display);letter-spacing:-.03em;text-wrap:balance}
-h1 em{display:block;font-weight:500;color:var(--bronze)}
+h1{font:400 clamp(2.6rem,4.9vw,4.8rem)/1.1 var(--poster);letter-spacing:.006em;text-transform:uppercase;text-wrap:balance}
+h1 em{display:block;font:italic 700 1.22em/.96 var(--display);letter-spacing:-.03em;text-transform:none;color:var(--bronze)}
 .sub{margin-top:22px;font-size:clamp(1.06rem,1.4vw,1.22rem);line-height:1.55;color:#2f3335;max-width:36ch}
 form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;max-width:500px}
 label{font-weight:600;font-size:.92rem;display:grid;gap:8px}
@@ -79,7 +79,7 @@ footer nav a{padding:8px 0;color:var(--ink);text-decoration:none}
   .photo::after{height:34%}
   .copy{width:auto;max-width:560px;position:relative}
   .for{margin-bottom:10px;font-size:.94rem}
-  h1{font-size:clamp(2.5rem,11vw,4.4rem)}
+  h1{font-size:clamp(2.2rem,10vw,4rem)}
   .sub{margin-top:12px}
   form{margin-top:20px}
 }
