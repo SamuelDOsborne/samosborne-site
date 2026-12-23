@@ -13,11 +13,13 @@
 @font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: normal; src: url(fonts/cormorant-garamond-latin-700-normal.woff2) format('woff2'); }
 @font-face { font-family: 'Cormorant Garamond'; font-weight: 700; font-style: italic; src: url(fonts/cormorant-garamond-latin-700-italic.woff2) format('woff2'); }
 
+@font-face { font-family: 'Anton'; font-weight: 400; font-style: normal; src: url(fonts/anton-latin-400-normal.woff2) format('woff2'); }
+
 @page { size: Letter; margin: 0; }
 :root {
   --bg: #050505; --panel: #0E0C09; --line: rgba(226,184,102,.28); --hair: rgba(255,255,255,.09);
   --gold: #E6BF74; --text: #E9E4DA; --muted: #A39B8F; --faint: #6A6359;
-  --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif; --poster: 'Anton', Impact, sans-serif; --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #333; }
@@ -32,21 +34,22 @@ body { font-family: var(--sans); color: var(--text); font-size: 10pt; line-heigh
 .meta { font-size: 6.8pt; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
 .meta b { color: var(--gold); font-weight: 600; }
 .eyebrow { font-size: 7pt; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: #fff; letter-spacing: -.01em; }
-.gold { font-style: italic; color: var(--gold); }
-h2 { font-size: 30pt; line-height: 1.04; margin-top: 8pt; }
-h3 { font-size: 15pt; line-height: 1.15; }
+/* poster lettering, as on the website: white capitals, then a bigger gold serif italic line */
+h1, h2, h3 { font-family: var(--poster); font-weight: 400; color: #fff; letter-spacing: .006em; text-transform: uppercase; }
+h1 .gold, h2 .gold { display: block; font: italic 700 1.26em/.98 var(--serif); letter-spacing: -.03em; text-transform: none; color: #F0CB7C; }
+h2 { font-size: 26pt; line-height: 1.16; margin-top: 8pt; }
+h3 { font-size: 13pt; line-height: 1.25; }
 .muted { color: var(--muted); }
 .rule { height: 1px; background: linear-gradient(90deg, rgba(226,184,102,.55), rgba(226,184,102,0)); }
 .foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 6.6pt; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); padding-top: 8pt; border-top: 1px solid var(--hair); }
-.num { font-family: var(--serif); font-weight: 600; color: var(--gold); line-height: 1; }
+.num { font-family: var(--poster); font-weight: 400; color: var(--gold); line-height: 1; }
 
 /* ---------- 1 · cover: the website hero ---------- */
 .hero-bg { position: absolute; left: 0; right: 0; top: 0; height: 7.4in; background: url(../images/opt/sam-osborne-stage-pinstripe-cover.jpg) 20% 30% / cover no-repeat; }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,5,5,0) 0%, rgba(5,5,5,.05) 30%, rgba(5,5,5,.78) 52%, rgba(5,5,5,.9) 100%), linear-gradient(180deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,0) 18%, rgba(5,5,5,0) 72%, #050505 100%); }
 .brand-tag { font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 6.8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-left: 10pt; vertical-align: 2pt; }
 .hero-copy { margin-top: 1.45in; margin-left: 3.35in; text-align: left; }
-.hero-copy h1 { font-size: 36pt; line-height: 1.05; white-space: nowrap; }
+.hero-copy h1 { font-size: 28.5pt; line-height: 1.16; white-space: nowrap; }
 .hero-copy .sub { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 19pt; color: #fff; line-height: 1.2; margin-top: 20pt; }
 .hero-copy .sub2 { font-family: var(--serif); font-style: italic; font-size: 14pt; color: var(--gold); margin-top: 12pt; }
 .orn { display: flex; align-items: center; justify-content: flex-start; gap: 10pt; margin-top: 22pt; }
@@ -70,13 +73,13 @@ h3 { font-size: 15pt; line-height: 1.15; }
 .formats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 26pt; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .fmt { padding: 14pt 12pt 14pt 0; }
 .fmt + .fmt { padding-left: 14pt; border-left: 1px solid var(--hair); }
-.fmt b { display: block; font-family: var(--serif); font-size: 14pt; font-weight: 600; color: #fff; line-height: 1.1; }
+.fmt b { display: block; font-family: var(--poster); font-weight: 400; text-transform: uppercase; letter-spacing: .012em; font-size: 12.5pt; color: #fff; line-height: 1.2; }
 .fmt span { display: block; font-size: 7.8pt; color: var(--muted); margin-top: 5pt; line-height: 1.45; }
 .takeaways { margin-top: 34pt; }
 .tk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22pt 34pt; margin-top: 18pt; }
 .tk { display: grid; grid-template-columns: 30pt 1fr; }
-.tk .num { font-size: 20pt; }
-.tk b { display: block; font-family: var(--serif); font-size: 14pt; font-weight: 600; color: #fff; line-height: 1.15; margin-bottom: 5pt; }
+.tk .num { font-size: 16pt; }
+.tk b { display: block; font-family: var(--poster); font-weight: 400; text-transform: uppercase; letter-spacing: .012em; font-size: 12pt; color: #fff; line-height: 1.3; margin-bottom: 5pt; }
 .tk p { font-size: 8.8pt; color: var(--muted); line-height: 1.55; }
 
 /* ---------- 3 · demonstration ---------- */
@@ -84,8 +87,8 @@ h3 { font-size: 15pt; line-height: 1.15; }
 .p3-head p { margin-top: 12pt; width: 5.4in; font-size: 10.2pt; line-height: 1.7; color: var(--muted); }
 .steps { margin-top: 22pt; display: grid; grid-template-columns: 1fr 1fr; gap: 20pt 34pt; }
 .step { border-top: 1px solid var(--gold); padding-top: 12pt; }
-.step .num { font-size: 18pt; }
-.step b { display: block; font-family: var(--serif); font-size: 15pt; font-weight: 600; color: #fff; margin: 8pt 0 5pt; line-height: 1.1; }
+.step .num { font-size: 15pt; }
+.step b { display: block; font-family: var(--poster); font-weight: 400; text-transform: uppercase; letter-spacing: .012em; font-size: 12.5pt; color: #fff; margin: 7pt 0 4pt; line-height: 1.2; }
 .step p { font-size: 8.8pt; color: var(--muted); line-height: 1.55; }
 .pull { margin-top: 28pt; padding: 18pt 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); text-align: center; }
 .pull q { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 18pt; line-height: 1.3; color: #fff; quotes: "\201C" "\201D"; padding: 0 .3in; }
@@ -93,7 +96,7 @@ h3 { font-size: 15pt; line-height: 1.15; }
 .who span { color: var(--muted); }
 .agendas { margin-top: 26pt; }
 .ag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24pt; margin-top: 16pt; }
-.ag h3 { font-size: 14pt; margin: 4pt 0 8pt; }
+.ag h3 { font-size: 12pt; margin: 4pt 0 8pt; }
 .ag ol { list-style: none; counter-reset: a; }
 .ag li { counter-increment: a; font-size: 8.4pt; color: var(--text); padding: 5pt 0; border-top: 1px solid var(--hair); display: flex; gap: 8pt; line-height: 1.4; }
 .ag li::before { content: counter(a, decimal-leading-zero); color: var(--gold); font-size: 7pt; font-weight: 600; padding-top: 1.5pt; }
@@ -103,25 +106,25 @@ h3 { font-size: 15pt; line-height: 1.15; }
 .fee { border-top: 1px solid var(--line); padding-top: 14pt; position: relative; }
 .fee.rec { border-top: 2px solid var(--gold); }
 .fee .tag { font-size: 6.2pt; font-weight: 700; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; position: absolute; top: -14pt; left: 0; }
-.fee h3 { font-size: 14pt; }
+.fee h3 { font-size: 12.5pt; }
 .fee .from { font-size: 6.6pt; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 10pt; }
-.fee .amt { font-family: var(--serif); font-weight: 600; font-size: 30pt; color: var(--gold); line-height: 1.05; }
+.fee .amt { font-family: var(--poster); font-weight: 400; font-size: 27pt; color: #F0CB7C; line-height: 1.25; }
 .fee p { font-size: 8pt; color: var(--muted); margin-top: 6pt; line-height: 1.5; }
 .fee-note { font-size: 8pt; color: var(--muted); margin-top: 16pt; line-height: 1.6; }
 .fee-note b { color: var(--text); font-weight: 600; }
-.about { margin-top: 36pt; display: grid; grid-template-columns: 2in 1fr; gap: 26pt; align-items: start; }
+.about { margin-top: 22pt; display: grid; grid-template-columns: 2in 1fr; gap: 26pt; align-items: start; }
 .about .photo { width: 2in; height: 2.3in; background: url(../images/opt/sam-osborne-grey-suit.jpg) 50% 18% / cover no-repeat; }
-.about h3 { margin: 6pt 0 10pt; font-size: 17pt; }
+.about h3 { margin: 6pt 0 10pt; font-size: 15pt; }
 .about p { font-size: 9pt; line-height: 1.65; margin-bottom: 8pt; }
 .quotes { margin-top: 32pt; display: grid; grid-template-columns: 1fr 1fr; gap: 30pt; }
 .qt q { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 13pt; line-height: 1.32; color: #fff; quotes: "\201C" "\201D"; }
 .qt .who { margin-top: 8pt; font-size: 6.4pt; }
-.cta { margin-top: auto; text-align: center; padding: 22pt 0 4pt; }
-.cta h2 { font-size: 28pt; }
+.cta { margin-top: auto; text-align: center; padding: 10pt 0 6pt; }
+.cta h2 { font-size: 24pt; }
 .cta .lines { display: flex; justify-content: center; gap: 26pt; margin-top: 14pt; font-size: 10.5pt; color: #fff; font-weight: 500; }
 .cta .lines span { color: var(--gold); margin-right: 4pt; }
 .cta .small { font-size: 6.8pt; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 12pt; }
-.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 30pt; margin-top: 30pt; }
+.extras { display: grid; grid-template-columns: 1fr 1fr; gap: 30pt; margin-top: 16pt; }
 .extras h4 { font-size: 6.8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 6pt; }
 .extras p { font-size: 8.4pt; color: var(--muted); line-height: 1.6; }
 .legal-note { font-size: 6pt; color: var(--faint); margin-top: 6pt; text-align: center; }
@@ -135,7 +138,7 @@ h3 { font-size: 15pt; line-height: 1.15; }
   <div class="pad">
     <div class="top"><div class="brand">Sam Osborne<span class="brand-tag">Customer Experience Workshops &amp; Breakouts</span></div></div>
     <div class="hero-copy">
-      <h1>Keep your customers.<br><span class="gold">Calm every escalation.</span></h1>
+      <h1>Keep your customers. <span class="gold">Calm every escalation.</span></h1>
       <div class="sub">Stay composed when people<br>get under your skin</div>
       <div class="orn"><i>&#9670;</i><span></span></div>
     </div>
@@ -186,7 +189,7 @@ h3 { font-size: 15pt; line-height: 1.15; }
     <div class="top"><div class="brand">Sam Osborne</div><div class="meta">The demonstration</div></div>
     <div class="p3-head">
       <div class="eyebrow">Included in every format</div>
-      <h2>Most speakers explain composure.<br><span class="gold">Sam dissolves a real conflict on stage.</span></h2>
+      <h2>Most speakers explain composure. <span class="gold">Sam dissolves a real conflict on stage.</span></h2>
       <p>Not a role-play. A volunteer names someone who genuinely gets under their skin. Minutes later, the charge is gone.</p>
     </div>
     <div class="steps">
@@ -215,10 +218,10 @@ h3 { font-size: 15pt; line-height: 1.15; }
 <section class="page glow">
   <div class="pad">
     <div class="top"><div class="brand">Sam Osborne</div><div class="meta">Investment &amp; booking</div></div>
-    <div style="margin-top:30pt">
+    <div style="margin-top:16pt">
       <div class="eyebrow">Investment</div>
       <h2>Starting points, <span class="gold">not fixed rates.</span></h2>
-      <div class="fees" style="margin-top:30pt">
+      <div class="fees" style="margin-top:22pt">
         <div class="fee"><h3>Breakout</h3><div class="from">Starting at</div><div class="amt">$5,000</div><p>Keynote from $7,500<br>Virtual from $3,500</p></div>
         <div class="fee rec"><span class="tag">Recommended</span><h3>Half-day workshop</h3><div class="from">Starting at</div><div class="amt">$12,500</div><p>Two to three volunteers taken all the way through.</p></div>
         <div class="fee"><h3>Intensive</h3><div class="from">Starting at</div><div class="amt">$20,000</div><p>Sequential sessions, scoped to your group.</p></div>
