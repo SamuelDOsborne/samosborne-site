@@ -42,7 +42,7 @@
     :root{
       --bg:#050505; --bg2:#0b0a08; --panel:#110f0b; --line:rgba(226,184,102,.22);
       --gold:#E2B866; --gold-soft:#f3dca6; --text:#f4efe6; --muted:rgba(244,239,230,.62);
-      --display:'Cormorant Garamond',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+      --display:'Cormorant Garamond',Georgia,serif; --poster:'Anton',Impact,sans-serif; --body:'Inter',system-ui,sans-serif;
       --goldtext:linear-gradient(100deg,#9C7333 0%,#F6DE9C 28%,#C99A4B 50%,#FFF0C4 68%,#A97D38 100%);
       --ease:cubic-bezier(.2,.7,.2,1);
     }
@@ -106,12 +106,12 @@
     @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
     /* Hero type: heavy white capitals (Anton), then one giant gold serif italic line. The copy sits low so Sam's face stays clear. */
     .hero-copy{position:relative;z-index:2;width:min(1680px,100% - 64px);margin:0 auto;text-align:center;padding:0 0 clamp(34px,5.5vh,64px);display:flex;flex-direction:column;align-items:center}
-    .hero h1{order:1;font:400 clamp(1.5rem,2vw,2.3rem)/1 'Anton',Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.6)}
+    .hero h1{order:1;font:400 clamp(1.5rem,2vw,2.3rem)/1 var(--poster);letter-spacing:.08em;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.55),0 8px 40px rgba(0,0,0,.6)}
     .hero h1 .hl{display:block;overflow:hidden;padding-bottom:.22em;margin-bottom:-.2em;white-space:nowrap}
     .hero h1 .hl>span{display:inline-block;animation:rise 1.5s var(--ease) both}
     @keyframes rise{from{transform:translateY(105%) rotate(2deg);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
     .hero-kicker{order:2;margin-top:8px;font:600 clamp(.72rem,.95vw,1rem)/1.3 var(--body);letter-spacing:.3em;text-transform:uppercase;color:#F4D58A;text-shadow:0 2px 10px rgba(0,0,0,.8);animation:fadeUp 1.2s .1s both}
-    .hero-claim{order:3;margin-top:clamp(12px,2.2vh,26px);font:400 min(5.35vw,9.4vh,103px)/1.08 'Anton',Impact,sans-serif;letter-spacing:.004em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6),0 8px 40px rgba(0,0,0,.55);animation:fadeUp 1.4s .7s var(--ease) both}
+    .hero-claim{order:3;margin-top:clamp(12px,2.2vh,26px);font:400 min(5.35vw,9.4vh,103px)/1.08 var(--poster);letter-spacing:.004em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6),0 8px 40px rgba(0,0,0,.55);animation:fadeUp 1.4s .7s var(--ease) both}
     .hero-claim>span{display:block;white-space:nowrap}
     /* No text-shadow on the gold: it paints over gradient letters and turns them muddy, so it gets a drop-shadow glow instead */
     .hero-claim .gold{--goldtext:linear-gradient(100deg,#D9A648 0%,#FFE9AE 26%,#E9BC62 50%,#FFF6DA 68%,#DBA84C 100%);width:fit-content;margin-left:auto;margin-right:auto;font:italic 700 1.5em/.86 var(--display);text-transform:none;letter-spacing:-.035em;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(226,184,102,.38));animation:punch 1.5s 1.15s cubic-bezier(.16,.8,.2,1) both,sheen 9s 2.6s ease-in-out infinite}
@@ -363,6 +363,34 @@
     .rv-on .split.in .ln>span{transform:none}
     .rv-on .split.in .ln:nth-child(2)>span{transition-delay:.15s}
     .rv-on .split.in .ln:nth-child(3)>span{transition-delay:.3s}
+
+    /* ===== POSTER TYPE: section headlines, numbers and card titles echo the hero.
+       White capitals (Anton) set it up, a bigger gold serif italic pays it off. Quotes stay serif so they read as speech. ===== */
+    .display{font-family:var(--poster);font-weight:400;line-height:1.08;letter-spacing:.004em;text-transform:uppercase}
+    .display .gold,.demo h2 .gold,.stat h2,.quote blockquote .gold{--goldtext:linear-gradient(100deg,#D9A648 0%,#FFE9AE 26%,#E9BC62 50%,#FFF6DA 68%,#DBA84C 100%)}
+    .display .gold,.demo h2 .gold{font:italic 700 1.3em/.92 var(--display);text-transform:none;letter-spacing:-.03em}
+    .display .gold em{font-weight:700!important}
+    .reel-head h2{font-size:clamp(1.55rem,4.3vw,4.6rem)}
+    .demo h2{font-size:clamp(2.4rem,4.9vw,5.4rem)}
+    .demo h2 .gold{font-size:1.16em}
+    .strip-head h2{font-size:clamp(3rem,7.4vw,7.6rem)}
+    .formats-head h2{font-size:clamp(3rem,7.8vw,8rem)}
+    .contact-head h2{font-size:clamp(3.6rem,10vw,10rem)}
+    .meter-num,.meter-slash{font-family:var(--poster);font-weight:400;letter-spacing:0}
+    .meter-num{font-size:clamp(4.2rem,9.6vw,9rem);line-height:1.15}
+    .meter-slash{font-size:clamp(3.4rem,8.4vw,7.8rem);line-height:1.3}
+    .stat-num{font-family:var(--poster);font-weight:400;letter-spacing:-.01em;line-height:1.12;padding:0 .04em}
+    .stat h2{font-weight:600;font-size:clamp(2.1rem,4.8vw,4.6rem);letter-spacing:-.02em}
+    .tier h3,.door h3,.vid b{font-family:var(--poster);font-weight:400;letter-spacing:.012em;text-transform:uppercase}
+    .tier h3{font-size:clamp(1.5rem,2vw,2rem);line-height:1.15}
+    .tier .price{font-family:var(--poster);font-weight:400;letter-spacing:0;line-height:1.1;font-size:clamp(3.4rem,5.2vw,5.2rem)}
+    .door h3{font-size:clamp(2.3rem,4.3vw,4.4rem);line-height:1.08}
+    .vid b{font-size:1.35rem;line-height:1.15}
+    .quote blockquote{font-weight:600}
+    .quote blockquote .gold{font-weight:700;font-size:1.12em;letter-spacing:-.025em}
+    .contact-head h2 .ln+.ln{margin-top:-.12em}
+    @media (max-width:860px){.demo h2{font-size:clamp(2.2rem,10.4vw,4rem)}}
+    @media (max-width:700px){.reel-head h2{font-size:8.6vw}.reel-head h2 .ln>span{text-wrap:balance}.reel-head h2 .gold{font-size:1.12em}}
 
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important}
