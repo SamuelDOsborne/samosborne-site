@@ -149,6 +149,97 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   .pl-quote blockquote { font-size: 21px; }
   .pl-btn, .pl-actions .btn-primary { width: 100%; justify-content: center; }
 }
+/* ---------- Phones: built for thumb scrolling ----------
+   Desktop is untouched: .m-only blocks exist for phones, .m-hide text is dropped there. */
+@media (min-width: 701px) { .m-only { display: none !important; } }
+@media (max-width: 700px) {
+  .m-hide { display: none !important; }
+
+  /* sections are never blank while flicking: a small slide, no fade or blur */
+  body.spotlight.sp-rv-on main .sp-rv, body.spotlight.sp-rv-on main .sp-rv.sp-rv-x { opacity: 1; filter: none; transform: translateY(18px); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  body.spotlight.sp-rv-on main .sp-rv.sp-in { transform: none; }
+
+  /* hero: Sam's face stays clear, words sit low, the next section peeks in */
+  .pl-hero.cine-hero { min-height: calc(92svh - 56px); padding: 0 0 34px; align-items: flex-end; }
+  .cine-hero .ch-wash { background: linear-gradient(180deg, rgba(0,0,0,.3) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 62%, #050505 100%); }
+  .cine-hero .ch-pause { top: 14px; bottom: auto; right: 14px; width: 44px; height: 44px; }
+  .pl-hero .pl-eyebrow { margin-bottom: 12px; }
+  .pl-hero h1 { margin-bottom: 14px; }
+  .pl-hero .pl-lede { margin-bottom: 0; }
+  .pl-hero .pl-actions { margin-top: 22px; }
+
+  /* questions */
+  .pl-q { padding: 52px 0 44px; scroll-margin-top: 56px; overflow: hidden; }
+  .pl-q-head { flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .pl-num { font-size: 26px; line-height: 1; }
+  body.spotlight .pl-q h2 { font-size: 44px !important; line-height: 1 !important; }
+  .pl-answer { margin-bottom: 20px; }
+
+  /* moving picture behind the question */
+  .pl-q--scene { padding-top: 0; }
+  .pl-scene { position: relative; height: 62svh; min-height: 380px; max-height: 560px; overflow: hidden; background: #000; }
+  .pl-scene img, .pl-scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pl-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,.05) 28%, rgba(5,5,5,.35) 60%, #050505 100%); }
+  .pl-q--scene .pl-q-head { position: relative; z-index: 2; margin-top: -132px; text-shadow: 0 2px 20px rgba(0,0,0,.8); }
+
+  /* reel: edge to edge */
+  .pl-reel { margin: 0 -20px 12px; border-radius: 0; border-width: 1px 0; }
+  .pl-reel .pl-reel-play { width: 64px; height: 64px; }
+
+  .pl-actions .pl-btn { text-align: center; }
+
+  /* side-swipe rows: the next card always peeks */
+  .pl-list, .pl-stats, .pl-quotes, .pl-row { display: flex; gap: 12px; margin: 24px -20px 0; padding: 2px 20px 8px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .pl-list::-webkit-scrollbar, .pl-stats::-webkit-scrollbar, .pl-quotes::-webkit-scrollbar, .pl-row::-webkit-scrollbar { display: none; }
+  .pl-list > *, .pl-stats > *, .pl-quotes > *, .pl-row > * { flex: 0 0 80%; scroll-snap-align: start; }
+  body.spotlight .pl-list > li, body.spotlight .pl-stat, body.spotlight .pl-quote, body.spotlight .pl-fee { box-shadow: none !important; }
+  .pl-list li { padding: 22px 20px; font-size: 16px; }
+  .pl-list li b { font-size: 18px; margin-bottom: 6px; }
+  .pl-stat .big { font-size: 76px; }
+  .pl-stat span:last-child { font-size: 16px; }
+  .pl-quote { display: flex; flex-direction: column; justify-content: space-between; padding: 24px 22px 20px; }
+  body.spotlight .pl-quote blockquote { font-size: 25px; }
+
+  /* logos */
+  .pl-logos { list-style: none; align-items: center; gap: 34px; }
+  .pl-logos > * { flex: 0 0 auto; }
+  .pl-logos img { height: 50px; width: auto; max-width: none; filter: grayscale(1) brightness(0) invert(1); opacity: .7; }
+
+  /* one-sheet and fees */
+  .pl-sheet { position: relative; display: block; margin: 0 0 6px; }
+  .pl-sheet-page { display: block; height: 300px; overflow: hidden; border: 1px solid rgba(226,184,102,.35); -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+  .pl-sheet img { width: 100%; height: auto; }
+  .pl-sheet .btn-primary { position: absolute; left: 16px; right: 16px; bottom: 14px; width: auto; }
+  .pl-fee { padding: 22px 20px; border: 1px solid rgba(226,184,102,.28); }
+  .pl-fee b { display: block; color: #fff; font-size: 16px; font-weight: 600; }
+  .pl-fee i { display: block; margin: 10px 0 2px; font-style: normal; font-size: 13px; color: rgba(255,255,255,.65); }
+  .pl-fee strong { display: block; font-family: var(--sp-display, Georgia, serif); font-size: 50px; line-height: 1; font-weight: 600; color: var(--sp-accent, #E2B866); margin-bottom: 10px; }
+  .pl-fee span { font-size: 15px; color: rgba(255,255,255,.75); }
+  .pl-fine { margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,.65); }
+
+  /* attendee videos */
+  .pl-vid { position: relative; aspect-ratio: 4 / 5; background: #14110b; overflow: hidden; }
+  .pl-vid button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; text-align: left; font-family: inherit; cursor: pointer; }
+  .pl-vid button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.85)); }
+  .pl-vid img, .pl-vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .pl-vid .pl-reel-play { width: 68px; height: 68px; z-index: 2; }
+  .pl-vid-name { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 16px; font-family: var(--sp-display, Georgia, serif); font-size: 27px; font-weight: 600; line-height: 1.1; }
+  .pl-vid-name small { display: block; margin-top: 4px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--sp-gold-soft, #F2CF83); }
+
+  .pl-close { padding: 60px 0 56px; }
+
+  /* thumb bar */
+  .pl-thumb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1040; padding: 0 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(5,5,5,.92); border-top: 1px solid rgba(226,184,102,.22); transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility 0s .3s; }
+  .pl-thumb.on { transform: none; visibility: visible; transition: transform .3s ease; }
+  .pl-steps { display: flex; gap: 6px; }
+  .pl-steps a { flex: 1; height: 26px; display: flex; align-items: center; }
+  .pl-steps a::before { content: ""; width: 100%; height: 3px; background: rgba(255,255,255,.22); transition: background .25s; }
+  .pl-steps a.done::before { background: var(--sp-accent, #E2B866); }
+  .pl-thumb-row { display: flex; gap: 10px; }
+  body.spotlight .pl-thumb .btn-primary { flex: 1; width: auto; min-height: 50px; padding: 0 10px !important; letter-spacing: .12em !important; }
+  .pl-thumb-alt { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; min-height: 50px; border: 1px solid rgba(226,184,102,.55); color: var(--sp-accent, #E2B866); font-size: 14px; font-weight: 600; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .pl-thumb, .pl-thumb.on { transition: none; } html { scroll-behavior: auto; } }
 </style>
 
 <script type="application/ld+json">
@@ -282,9 +373,10 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   <div class="pl-wrap">
     <span class="pl-eyebrow">For Meeting Planners</span>
     <h1>The five questions you&rsquo;re really asking.</h1>
-    <p class="pl-lede">Before you book any speaker, you&rsquo;re weighing the same five things. Here are straight answers, with the proof next to each one, so you can take it to your committee.</p>
+    <p class="pl-lede"><span class="m-hide">Before you book any speaker, you&rsquo;re weighing the same five things. </span>Here are straight answers, with the proof next to each one<span class="m-hide">, so you can take it to your committee</span>.</p>
     <div class="pl-actions pl-hero-actions">
-      <a class="btn-primary" href="/#contact">Contact Sam</a>
+      <a class="btn-primary m-hide" href="/#contact">Contact Sam</a>
+      <a class="btn-primary m-only" href="#stage">Watch the reel</a>
     </div>
   </div>
 </section>
@@ -310,7 +402,8 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 </section>
 
 <!-- 2 -->
-<section class="pl-q" id="rodeo">
+<section class="pl-q pl-q--scene" id="rodeo">
+  <div class="pl-scene m-only" aria-hidden="true"><img src="/images/opt/planners-crowd.jpg" alt="" loading="lazy" style="object-position:0% 50%"><video muted playsinline preload="none" tabindex="-1" data-src="/video/sam-crowd.mp4" data-end="2.7" style="object-position:0% 50%"></video></div>
   <div class="pl-wrap">
     <div class="pl-q-head"><span class="pl-num">02</span><h2>Is this your first&nbsp;rodeo?</h2></div>
     <p class="pl-answer"><strong>No.</strong> I&rsquo;ve been handed the hardest slot at a national conference and the room rated it at the top.</p>
@@ -319,12 +412,24 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
       <div class="pl-stat"><span class="big">4.9/5</span><span>said the session matched what was promised.</span></div>
       <div class="pl-stat"><span class="big">2026</span><span>Chapter Member of the Year, and President-Elect, National Speakers Association of Southern California.</span></div>
     </div>
-    <p class="pl-orgs"><b>Spoken for:</b> College of Community Association Lawyers, Community Associations Institute, Southern California Fraud Investigators&rsquo; Association, English Australia, Strata Community Association (Victoria), Victoria University, American Business Women&rsquo;s Association, Glendale Community College and Hispanic Business Network. <b>As heard on</b> KPFK Radio and six podcasts.</p>
+    <ul class="pl-row pl-logos m-only" aria-label="Organizations Sam has spoken for">
+      <li><img src="/images/logos/ccal.png" alt="College of Community Association Lawyers" loading="lazy"></li>
+      <li><img src="/images/logos/cai.png" alt="Community Associations Institute" loading="lazy"></li>
+      <li><img src="/images/logos/scfia.png" alt="Southern California Fraud Investigators&rsquo; Association" loading="lazy"></li>
+      <li><img src="/images/logos/english-australia.png" alt="English Australia" loading="lazy"></li>
+      <li><img src="/images/logos/sca-vic.png" alt="Strata Community Association (Victoria)" loading="lazy"></li>
+      <li><img src="/images/logos/victoria-university.png" alt="Victoria University" loading="lazy"></li>
+      <li><img src="/images/logos/abwa.png" alt="American Business Women&rsquo;s Association" loading="lazy"></li>
+      <li><img src="/images/logos/glendale-college.png" alt="Glendale Community College" loading="lazy"></li>
+      <li><img src="/images/logos/hispanic-business-network.png" alt="Hispanic Business Network" loading="lazy"></li>
+    </ul>
+    <p class="pl-orgs"><span class="m-hide"><b>Spoken for:</b> College of Community Association Lawyers, Community Associations Institute, Southern California Fraud Investigators&rsquo; Association, English Australia, Strata Community Association (Victoria), Victoria University, American Business Women&rsquo;s Association, Glendale Community College and Hispanic Business Network. </span><b>As heard on</b> KPFK Radio and six podcasts.</p>
   </div>
 </section>
 
 <!-- 3 -->
-<section class="pl-q" id="problems">
+<section class="pl-q pl-q--scene" id="problems">
+  <div class="pl-scene m-only" aria-hidden="true"><img src="/images/opt/planners-volunteer.jpg" alt="" loading="lazy" style="object-position:24% 40%"><video muted playsinline preload="none" tabindex="-1" data-src="/video/sam-room-volunteer.mp4" data-end="3.3" style="object-position:24% 40%"></video></div>
   <div class="pl-wrap">
     <div class="pl-q-head"><span class="pl-num">03</span><h2>What problems do you&nbsp;solve?</h2></div>
     <p class="pl-answer"><strong>The person who gets under your skin.</strong> I give customer experience leaders, service and sales teams a step-by-step way to stay composed when a customer turns on them, a client escalates, or a colleague snaps.</p>
@@ -347,13 +452,26 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   <div class="pl-wrap">
     <div class="pl-q-head"><span class="pl-num">04</span><h2>Are you easy to work&nbsp;with?</h2></div>
     <p class="pl-answer"><strong>Yes.</strong> Everything your committee needs is ready before you ask, and the fees are published, so there are no surprises.</p>
+    <a class="pl-sheet m-only" href="/downloads/sam-osborne-one-sheet.pdf" target="_blank" rel="noopener">
+      <span class="pl-sheet-page"><img src="/images/opt/one-sheet-page-1.jpg" alt="First page of Sam Osborne&rsquo;s one-sheet" width="850" height="1100" loading="lazy"></span>
+      <span class="btn-primary">Open the one-sheet (PDF)</span>
+    </a>
+    <!-- Phone only. Same prices as the homepage (index.html #fees): change both together. -->
+    <div class="m-only">
+      <div class="pl-row" role="group" aria-label="Starting fees">
+        <div class="pl-fee"><b>Breakout session</b><i>Starting at</i><strong>$5,000</strong><span>A live demonstration on a real conflict.</span></div>
+        <div class="pl-fee"><b>Half-day workshop</b><i>Starting at</i><strong>$12,500</strong><span>Two to three volunteers, taken all the way through.</span></div>
+        <div class="pl-fee"><b>Intensives &amp; retreats</b><i>Starting at</i><strong>$20,000</strong><span>Multi-session, scoped to your group.</span></div>
+      </div>
+      <p class="pl-fine">Keynote from $7,500. Virtual from $3,500. Travel extra. Send your dates for an exact quote.</p>
+    </div>
     <ul class="pl-list">
-      <li><b>One-sheet ready to forward</b>Program outline, formats, timings, investment, evaluations, bio, headshot and AV requirements.</li>
+      <li class="m-hide"><b>One-sheet ready to forward</b>Program outline, formats, timings, investment, evaluations, bio, headshot and AV requirements.</li>
       <li><b>Every format</b>Half-day workshop, breakout session, team retreat or multi-session intensive. Keynote and virtual too.</li>
-      <li><b>Clear fees</b>Starting points are on the site. Send your dates for an exact quote.</li>
+      <li class="m-hide"><b>Clear fees</b>Starting points are on the site. Send your dates for an exact quote.</li>
       <li><b>Quick replies</b>You&rsquo;ll hear back within two business days, and if it isn&rsquo;t a fit, I&rsquo;ll say so.</li>
     </ul>
-    <div class="pl-actions">
+    <div class="pl-actions m-hide">
       <a class="btn-primary" href="/downloads/sam-osborne-one-sheet.pdf" target="_blank" rel="noopener">Download the one-sheet (PDF)</a>
       <a class="pl-btn pl-btn--line" href="/#fees">See fees</a>
     </div>
@@ -365,6 +483,11 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
   <div class="pl-wrap">
     <div class="pl-q-head"><span class="pl-num">05</span><h2>What do others say about&nbsp;you?</h2></div>
     <p class="pl-answer"><strong>Here&rsquo;s what people said after they were in the room.</strong></p>
+    <div class="m-only"><div class="pl-row" role="group" aria-label="Attendee videos">
+      <div class="pl-vid"><button type="button" data-stream="16b06040a73f6acf4daa43f9e0458e39" data-title="Trisha Graham on Sam Osborne" aria-label="Play Trisha Graham&rsquo;s video, with sound"><img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/16b06040a73f6acf4daa43f9e0458e39/thumbnails/thumbnail.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pl-reel-play" aria-hidden="true"></span><span class="pl-vid-name">Trisha Graham<small>Morningstar Retirement</small></span></button></div>
+      <div class="pl-vid"><button type="button" data-stream="abaa78dcf8e735558b3bfb1d1e01d727" data-title="Kevin Husted on Sam Osborne" aria-label="Play Kevin Husted&rsquo;s video, with sound"><img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/abaa78dcf8e735558b3bfb1d1e01d727/thumbnails/thumbnail.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pl-reel-play" aria-hidden="true"></span><span class="pl-vid-name">Kevin Husted<small>Advisor Health Benefits Group</small></span></button></div>
+      <div class="pl-vid"><button type="button" data-stream="ce2c6c70c0c037142f57452ce26c22a8" data-title="Adam Sokolic on Sam Osborne" aria-label="Play Adam Sokolic&rsquo;s video, with sound"><img src="https://customer-lilcuopn7rwe61gd.cloudflarestream.com/ce2c6c70c0c037142f57452ce26c22a8/thumbnails/thumbnail.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pl-reel-play" aria-hidden="true"></span><span class="pl-vid-name">Adam Sokolic<small>Bluespring Wealth Partners</small></span></button></div>
+    </div></div>
     <div class="pl-quotes">
       <figure class="pl-quote">
         <blockquote>&ldquo;Of all the speakers &hellip; at this conference, Sam was by far the most powerful.&rdquo;</blockquote>
@@ -391,7 +514,7 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
         <figcaption><b>Anne Bonney, CSP</b>Award-Winning Keynote Speaker</figcaption>
       </figure>
     </div>
-    <div class="pl-actions">
+    <div class="pl-actions m-hide">
       <a class="pl-btn pl-btn--line" href="/#proof">Watch the attendee videos</a>
     </div>
   </div>
@@ -412,6 +535,17 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 </section>
 
 </main>
+
+<!-- Phone only: progress through the five questions, plus the booking buttons, in thumb reach -->
+<nav class="pl-thumb m-only" id="thumbBar" aria-label="Questions and booking">
+  <div class="pl-steps">
+    <a href="#stage" aria-label="Question 1: Can I trust you with my stage?"></a><a href="#rodeo" aria-label="Question 2: Is this your first rodeo?"></a><a href="#problems" aria-label="Question 3: What problems do you solve?"></a><a href="#easy" aria-label="Question 4: Are you easy to work with?"></a><a href="#others" aria-label="Question 5: What do others say about you?"></a>
+  </div>
+  <div class="pl-thumb-row">
+    <a class="btn-primary" href="/#contact">Check Availability</a>
+    <a class="pl-thumb-alt" href="tel:+18189345140">Call</a>
+  </div>
+</nav>
 
 <footer>
   <div class="footer-content">
@@ -475,16 +609,38 @@ footer { padding: 48px 28px 40px; border-top: 1px solid rgba(255,255,255,.08); t
 <script src="/js/site-nav.js" defer></script>
 <script src="/js/spotlight.js"></script>
 <script>
-document.querySelectorAll('.pl-reel-poster').forEach(function(b){
+document.querySelectorAll('.pl-reel-poster, .pl-vid button').forEach(function(b){
   b.addEventListener('click',function(){
     var f=document.createElement('iframe');
     var st=b.getAttribute('data-stream');
     f.src=st?'https://customer-lilcuopn7rwe61gd.cloudflarestream.com/'+st+'/iframe?autoplay=true&preload=auto':'https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-youtube')+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-    f.title='Customer Experience Speaker | Sam Osborne';
+    f.title=b.getAttribute('data-title')||'Customer Experience Speaker | Sam Osborne';
     f.allow='accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen'; f.setAttribute('allowfullscreen','');
     b.replaceWith(f);
   });
 });
+</script>
+<script>
+/* Phones: thumb bar (hidden on the hero and once the closing section, which has the same buttons, arrives) and section clips */
+(function(){
+  if(!window.matchMedia || !matchMedia('(max-width: 700px)').matches) return;
+  var bar=document.getElementById('thumbBar'), steps=bar.querySelectorAll('.pl-steps a'), qs=document.querySelectorAll('.pl-q'), close=document.querySelector('.pl-close'), tick=false;
+  function update(){ tick=false; var h=window.innerHeight, mid=h*.55, n=0;
+    qs.forEach(function(q,i){ if(q.getBoundingClientRect().top<mid) n=i+1; });
+    steps.forEach(function(s,i){ s.classList.toggle('done',i<n); if(i===n-1) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current'); });
+    bar.classList.toggle('on', n>0 && close.getBoundingClientRect().top>h*.75); }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(update); } },{passive:true});
+  window.addEventListener('resize',update); update();
+
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if(still || !('IntersectionObserver' in window)) return;
+  /* each clip plays through once, slowed down, then holds its last frame */
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target.querySelector('video');
+    if(!e.isIntersecting){ v.pause(); return; }
+    if(!v.src){ v.src=v.getAttribute('data-src'); v.muted=true; v.playbackRate=v.defaultPlaybackRate=.6; v.addEventListener('timeupdate',function(){ if(v.currentTime>=+v.getAttribute('data-end')){ v.pause(); io.unobserve(e.target); } }); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){}); }); },{threshold:.25});
+  document.querySelectorAll('.pl-scene').forEach(function(s){ io.observe(s); });
+})();
 </script>
 </body>
 </html>
