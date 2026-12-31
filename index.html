@@ -114,6 +114,7 @@
     .hero-claim{order:3;margin-top:clamp(12px,2.2vh,26px);font:400 min(5.35vw,9.4vh,103px)/1.08 var(--poster);letter-spacing:.004em;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.6),0 8px 40px rgba(0,0,0,.55);animation:fadeUp 1.4s .7s var(--ease) both}
     .hero-claim>span{display:block;white-space:nowrap}
     /* No text-shadow on the gold: it paints over gradient letters and turns them muddy, so it gets a drop-shadow glow instead */
+    .hero-claim .l3{display:block}
     .hero-claim .gold{--goldtext:linear-gradient(100deg,#D9A648 0%,#FFE9AE 26%,#E9BC62 50%,#FFF6DA 68%,#DBA84C 100%);width:fit-content;margin-left:auto;margin-right:auto;font:italic 700 1em/1.12 var(--display);text-transform:none;letter-spacing:-.035em;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7)) drop-shadow(0 0 34px rgba(226,184,102,.38));animation:punch 1.5s 1.15s cubic-bezier(.16,.8,.2,1) both,sheen 9s 2.6s ease-in-out infinite}
     @keyframes punch{from{opacity:0;transform:scale(1.14)}to{opacity:1;transform:none}}
     .hero-sub{order:4;max-width:62ch;margin-top:clamp(18px,3vh,32px);font:500 clamp(1rem,1.25vw,1.35rem)/1.4 var(--body);color:#F4EFE6;text-shadow:0 2px 12px rgba(0,0,0,.8);text-wrap:balance;animation:fadeUp 1.4s .95s var(--ease) both}
@@ -284,6 +285,21 @@
     .row{display:flex;gap:clamp(10px,1.4vw,18px);width:max-content;margin-bottom:clamp(10px,1.4vw,18px);will-change:transform}
     .row img{height:clamp(220px,32vw,440px);width:auto;border-radius:12px;object-fit:cover;filter:saturate(.95)}
     .row img.sq{aspect-ratio:1}
+
+    .foot-tag{margin-top:14px;color:var(--gold)}
+    /* ===== THE COST ===== */
+    .onebad{padding:clamp(90px,12vw,170px) 0 0}
+    .cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,60px)}
+    .cost-grid>div{padding-top:24px;border-top:1px solid rgba(226,184,102,.5)}
+    .onebad h3{font:400 clamp(1.5rem,2vw,2rem)/1.15 var(--poster);letter-spacing:.012em;text-transform:uppercase}
+    .onebad p{margin-top:12px;color:var(--text);font-size:1.05rem;line-height:1.55}
+    .cost-math{max-width:760px;margin:clamp(50px,6vw,84px) auto 0;text-align:center}
+    .onebad .cost-math h3{color:var(--gold)}
+    .onebad .cost-eg{color:var(--muted);font-size:.98rem}
+    .formats-head .program{max-width:820px;margin:28px auto 0;font-size:clamp(1.1rem,1.6vw,1.4rem);line-height:1.4;text-wrap:balance}
+    .program strong{display:block;font-weight:600}
+    .program span{display:block;margin-top:8px;color:var(--gold)}
+    @media (max-width:900px){.cost-grid{grid-template-columns:1fr}}
 
     /* ===== FORMATS & FEES ===== */
     .formats{padding:clamp(90px,12vw,170px) 0 clamp(40px,5vw,70px)}
@@ -606,7 +622,7 @@
       <h1>
         <span class="hl hl1"><span>Sam Osborne</span></span>
       </h1>
-      <p class="hero-claim"><span>Every attendee <span class="l2">dreads one customer.</span></span> <span class="gold"><em>They&rsquo;ll leave your event <span class="l2">knowing how to stay calm.</span></em></span></p>
+      <p class="hero-claim"><span>Every attendee <span class="l2">dreads one customer.</span></span> <span class="gold"><em>They&rsquo;ll leave your event <span class="l2">knowing how to stay calm,</span> <span class="l3">and keep the customer.</span></em></span></p>
       <p class="hero-sub">Your audience watches a real conflict lose its charge, live in the room, then gets a <span style="white-space:nowrap">step-by-step</span> way to <span style="white-space:nowrap">do the same.</span></p>
       <p class="hero-format">Half-Day Workshops &middot; Breakouts &middot; Retreats</p>
       <div class="btn-row">
@@ -778,6 +794,26 @@
     </div>
   </section>
 
+  <!-- 8b. THE COST: what one bad reaction costs, and the break-even math -->
+  <section class="onebad" id="the-cost" aria-label="What one bad reaction costs">
+    <div class="wrap">
+      <div class="formats-head">
+        <span class="eyebrow rv">The Cost</span>
+        <h2 class="display split rv"><span class="ln"><span>One bad reaction</span></span><span class="ln"><span class="gold"><em>is expensive.</em></span></span></h2>
+      </div>
+      <div class="cost-grid">
+        <div class="rv"><h3>The customer leaves.</h3><p>You lose the sale, and every sale after it.</p></div>
+        <div class="rv"><h3>The call escalates.</h3><p>Now a manager is on it too, and there&rsquo;s a refund on the table.</p></div>
+        <div class="rv"><h3>The rep carries it.</h3><p>The next customer gets what&rsquo;s left.</p></div>
+      </div>
+      <div class="cost-math rv">
+        <h3>Do the math.</h3>
+        <p>What is one customer worth to you in a year? Divide the workshop fee by that number. That&rsquo;s how many customers it takes to pay for the day.</p>
+        <p class="cost-eg">Example: if a customer is worth $5,000 a year, a $12,500 workshop pays for itself with three customers kept.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 9. FORMATS & FEES -->
   <section class="formats" id="speaking" aria-label="Formats and fees">
     <span id="fees"></span>
@@ -785,6 +821,7 @@
       <div class="formats-head">
         <span class="eyebrow rv">Formats &amp; Fees</span>
         <h2 class="display split rv"><span class="ln"><span>One method.</span></span><span class="ln"><span class="gold"><em>Your format.</em></span></span></h2>
+        <p class="program rv"><strong>How to Stay Composed When Someone Gets Under Your Skin</strong><span>Keep your cool. Keep the customer.</span></p>
       </div>
       <div class="tiers">
         <article class="tier rv">
@@ -892,6 +929,7 @@
         <a href="/leadership-advisory">Leadership Advisory</a>
       </div>
       <div>Sam Osborne &middot; Customer Experience Workshops &amp; Breakouts &middot; Los Angeles, California &middot; <a href="mailto:sam@samosborne.net">sam@samosborne.net</a></div>
+      <p class="foot-tag">Same person. Different you.</p>
       <p class="attr">*The Demartini Method Dr. John F. Demartini &copy; 2025 Property of the Demartini Institute. <a href="https://www.drdemartini.com" target="_blank" rel="noopener">www.DrDemartini.com</a></p>
     </div>
   </footer>
