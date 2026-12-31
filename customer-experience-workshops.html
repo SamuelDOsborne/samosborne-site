@@ -431,6 +431,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
 .reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:.24s; }
 .reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:.32s; }
 .reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:.40s; }
+.reveal-stagger.visible > *:nth-child(n+7) { opacity:1; transform:none; transition-delay:.48s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -476,6 +477,19 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   .testimonial-mark { font-size: 3rem; }
   footer { padding: 44px 20px 34px; }
 }
+.hero-promise { color: var(--gold); font-weight: 600; }
+.room-steps { list-style: none; max-width: 760px; margin: 44px auto 0; }
+.room-steps li { display: grid; grid-template-columns: 44px 1fr; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.room-steps h3 { font-size: 1.15rem; color: var(--off); letter-spacing: -.02em; }
+.room-steps p { grid-column: 2; margin-top: 4px; line-height: 1.6; color: rgba(240,237,232,.7); }
+.math { max-width: 62ch; margin: 56px auto 0; text-align: center; }
+.math h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.03em; color: var(--gold); }
+.math p { margin-top: 12px; line-height: 1.65; color: rgba(240,237,232,.8); }
+.math p + p { font-size: .92rem; color: rgba(240,237,232,.6); }
+.fact-list { max-width: 640px; margin: 44px auto 0; }
+.fact-list div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,.1); color: var(--ink); line-height: 1.55; }
+.fact-list dt { font-weight: 700; }
+@media (max-width: 480px) { .fact-list div { grid-template-columns: 1fr; gap: 2px; } }
 /* ── Legal keynote page additions ─────────────────────────────── */
 .hero-actions .btn-primary + .hero-phone { margin-left: 18px; }
 .hero-phone { font-size: 14px; font-weight: 600; color: rgba(240,237,232,.78); white-space: nowrap; }
@@ -644,9 +658,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
     "@type": "OfferCatalog",
     "name": "Session titles",
     "itemListElement": [
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Calm on the Front Line: Staying Composed With Angry Customers and Demanding Clients" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Conflict Advantage: Composure for Customer Experience Leaders Under Pressure" } },
-     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "The Person Who Gets Under Your Skin: Conflict and Composure for Customer-Facing Teams" } }
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "How to Stay Composed When Someone Gets Under Your Skin" } },
+     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Calm on the Front Line: Staying Composed With Angry Customers and Demanding Clients" } }
     ]
    }
   }
@@ -684,10 +697,11 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
 <section class="hero" id="customer-experience">
   <div class="hero-photo" role="img" aria-label="Sam Osborne speaking at a lectern to a full conference room"></div>
   <div class="hero-copy">
-    <span class="hero-kicker">Workshops &amp; Breakouts · Customer Experience Teams</span>
-    <h1>The customer experience workshop for people who stay calm for a living, <br><span class="pay">until they can&rsquo;t.</span></h1>
+    <span class="hero-kicker">Customer Experience Workshop · For Customer-Facing Teams</span>
+    <h1>How to Stay Composed When Someone <span class="pay">Gets Under Your Skin</span></h1>
     <div class="hero-rule"></div>
-    <p class="hero-sub">Angry customers. Demanding clients. A colleague who snaps at the end of a long day. Sam Osborne gives customer experience leaders, service and sales teams and executives a practical, step-by-step way to stay calm, stop taking it personally, and think clearly on the next call.</p>
+    <p class="hero-sub"><strong class="hero-promise">Keep your cool. Keep the customer.</strong></p>
+    <p class="hero-sub" style="margin-bottom:34px;">Your team watches a real conflict lose its charge, live in the room. Then they learn the steps and use them on their own hardest customer.</p>
     <div class="hero-actions">
       <a href="/#contact" class="btn-primary">Check Availability</a>
       <a class="hero-phone" href="tel:+18189345140">+1&nbsp;818.934.5140</a>
@@ -718,15 +732,14 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   <div class="section-content">
     <div class="reveal" style="text-align:center;">
       <span class="eyebrow">Sound Familiar?</span>
-      <h2 class="t-xl" style="color:var(--ink); margin-top:10px;">It isn&rsquo;t the workload. <br><span class="pay">It&rsquo;s the people.</span></h2>
+      <h2 class="t-xl" style="color:var(--ink); margin-top:10px;">You know <br><span class="pay">the customer.</span></h2>
     </div>
     <ul class="familiar-list reveal-stagger">
-      <li>An angry customer turns on your rep, and the rep carries it for the rest of the day.</li>
-      <li>A manager snaps at the team, and everyone works around it instead of through it.</li>
-      <li>A complaint lands, and a defensive answer makes it worse.</li>
-      <li>One bad reaction costs a customer, a good employee, or a team&rsquo;s goodwill.</li>
+      <li>The name comes up on the screen.</li>
+      <li>Your rep&rsquo;s stomach drops.</li>
+      <li>The call hasn&rsquo;t started, and they&rsquo;ve already reacted.</li>
     </ul>
-    <p class="familiar-close reveal">Most programs tell customer-facing teams to be more resilient. This one removes the reason it got to them in the first place.</p>
+    <p class="familiar-close reveal">What happens next costs you money.</p>
   </div>
 </section>
 
@@ -735,23 +748,46 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
   <div class="section-content">
     <div class="reveal" style="text-align:center;">
       <span class="eyebrow">The Cost of Losing Composure</span>
-      <h2 class="t-xl" style="color:var(--off); margin-top:10px;">One reaction. <br><span class="pay">Three line items.</span></h2>
+      <h2 class="t-xl" style="color:var(--off); margin-top:10px;">One bad reaction <br><span class="pay">is expensive.</span></h2>
     </div>
     <ul class="method-cards reveal-stagger" style="list-style:none;">
       <li class="method-card">
-        <h3>A customer who leaves</h3>
-        <p>One defensive answer can end a relationship that took years to build, and the customer rarely says why.</p>
+        <h3>The customer leaves</h3>
+        <p>You lose the sale, and every sale after it.</p>
       </li>
       <li class="method-card">
-        <h3>A lower satisfaction score</h3>
-        <p>Customers remember how they were treated in the hard moment far longer than the fix itself.</p>
+        <h3>The call escalates</h3>
+        <p>Now a manager is on it too, and there&rsquo;s a refund on the table.</p>
       </li>
       <li class="method-card">
-        <h3>A conversation that becomes a complaint</h3>
-        <p>An escalation that started as a tone of voice, and ended with a manager, a refund or a public review.</p>
+        <h3>The rep carries it</h3>
+        <p>The next customer gets what&rsquo;s left.</p>
       </li>
     </ul>
-    <p class="format-note reveal" style="color:rgba(240,237,232,.7);">A breakout starts at $5,000. Compare that with what one lost account is worth to you. The math is yours to run.</p>
+    <div class="math reveal">
+      <h3>Do the math.</h3>
+      <p>What is one customer worth to you in a year? Divide the workshop fee by that number. That&rsquo;s how many customers it takes to pay for the day.</p>
+      <p>Example: if a customer is worth $5,000 a year, a $12,500 workshop pays for itself with three customers kept.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IN THE ROOM -->
+<section class="section section-dark" id="in-the-room" style="padding-top:0;">
+  <div class="section-content">
+    <div class="reveal" style="text-align:center;">
+      <span class="eyebrow">In the Room</span>
+      <h2 class="t-xl" style="color:var(--off); margin-top:10px;">They watch it work. <br><span class="pay">Then they do it.</span></h2>
+    </div>
+    <ol class="room-steps reveal-stagger">
+      <li><span class="outcome-num" aria-hidden="true">01</span><h3>Name it</h3><p>Everyone picks the one person who gets to them.</p></li>
+      <li><span class="outcome-num" aria-hidden="true">02</span><h3>Watch it</h3><p>A volunteer brings a real conflict. The room sees the charge drop, live. It&rsquo;s not a role-play.</p></li>
+      <li><span class="outcome-num" aria-hidden="true">03</span><h3>Learn it</h3><p>Sam teaches the process, step by step.</p></li>
+      <li><span class="outcome-num" aria-hidden="true">04</span><h3>Use it</h3><p>Partners work through a current conflict of their own.</p></li>
+      <li><span class="outcome-num" aria-hidden="true">05</span><h3>Take it back</h3><p>Everyone leaves with a worksheet and a plan for the next hard call.</p></li>
+    </ol>
+    <p class="format-note reveal" style="color:rgba(240,237,232,.7);">No private stories. No customer information. Just one person and one thing they did.</p>
+    <div class="highlight-box reveal"><p><strong>This isn&rsquo;t de-escalation training.</strong> That teaches your team what to do once things heat up. This works on the moment before: how they see the person in front of them. See them differently, and it&rsquo;s easier to stay steady enough to use the training you&rsquo;ve already paid for.</p></div>
   </div>
 </section>
 
@@ -766,17 +802,17 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <li class="method-card">
         <span class="outcome-num" aria-hidden="true">01</span>
         <h3>A named trigger</h3>
-        <p>The specific person or moment costing them their composure, finally identified instead of carried home.</p>
+        <p>They know who gets to them, and what sets it off.</p>
       </li>
       <li class="method-card">
         <span class="outcome-num" aria-hidden="true">02</span>
         <h3>A repeatable process</h3>
-        <p>The same step-by-step method they watched work on a colleague, live in the room, ready for the next call.</p>
+        <p>The same steps they watched work, ready for the next call.</p>
       </li>
       <li class="method-card">
         <span class="outcome-num" aria-hidden="true">03</span>
         <h3>A different read on reacting</h3>
-        <p>A strong reaction stops being a personal failing and becomes information they can use.</p>
+        <p>A strong reaction isn&rsquo;t a failure. It&rsquo;s information they can use.</p>
       </li>
     </ol>
   </div>
@@ -790,9 +826,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <h2 class="t-xl" style="color:var(--off); margin-top:10px;">Pick the one <br><span class="pay">that fits your program.</span></h2>
     </div>
     <ul class="titles-list reveal-stagger">
+      <li>How to Stay Composed When Someone Gets Under Your Skin</li>
       <li>Calm on the Front Line: Staying Composed With Angry Customers and Demanding Clients</li>
-      <li>The Conflict Advantage: Composure for Customer Experience Leaders Under Pressure</li>
-      <li>The Person Who Gets Under Your Skin: Conflict and Composure for Customer-Facing Teams</li>
     </ul>
   </div>
 </section>
@@ -810,6 +845,11 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <li class="format-card">Team retreat</li>
       <li class="format-card">Team series</li>
     </ul>
+    <dl class="fact-list reveal">
+      <div><dt>Length</dt><dd>3 to 4 hours for the half-day workshop, or 45 to 75 minutes for a breakout</dd></div>
+      <div><dt>Group size</dt><dd>Up to 150 with full participation, or up to 300 for demonstration and teaching</dd></div>
+      <div><dt>Investment</dt><dd>Half-day workshop from $12,500. Breakout from $5,000. Travel is extra.</dd></div>
+    </dl>
     <p class="format-note reveal">Every format includes a live, professional-safe demonstration with a volunteer. Also available as a conference keynote. <a href="/programs">See formats</a> or <a href="/#contact">check fees and availability</a>.</p>
     <p class="cle-note reveal"><strong>Continuing education:</strong> This program is not pre-approved for any continuing education credit. If your organization is an approved provider and wants to offer credit, I&rsquo;ll supply a written outline, learning objectives, a timed agenda and speaker bio to support your application.</p>
   </div>
@@ -824,6 +864,15 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <p class="t-body" style="max-width:56ch; margin:16px auto 0; text-align:center; color:rgba(240,237,232,.6);">The same pressure your people carry on every call.</p>
     </div>
     <div class="testimonial-grid two-up reveal-stagger">
+      <figure class="testimonial-card featured">
+        <div class="testimonial-mark" aria-hidden="true">&ldquo;</div>
+        <blockquote class="testimonial-quote">"Of all the speakers&hellip; Sam was by far the most powerful."</blockquote>
+        <div class="testimonial-rule" aria-hidden="true"></div>
+        <figcaption class="testimonial-attr">
+          <p class="testimonial-name">Trisha Graham</p>
+          <p class="testimonial-role">Director of Account Management, Morningstar Retirement</p>
+        </figcaption>
+      </figure>
       <figure class="testimonial-card featured">
         <div class="testimonial-mark" aria-hidden="true">&ldquo;</div>
         <blockquote class="testimonial-quote">"Sam's live demonstration is what had the entire room on edge. Within seconds, Sam was able to illustrate what happens when we allow someone to get under our skin."</blockquote>
@@ -862,7 +911,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       </figure>
       <figure class="testimonial-card">
         <div class="testimonial-mark" aria-hidden="true">&ldquo;</div>
-        <blockquote class="testimonial-quote">"His message resonates with leaders, sales professionals, financial advisors, executives, managers&hellip;"</blockquote>
+        <blockquote class="testimonial-quote">"I walked away with practical tools that I began applying the very same day&hellip; and IT WORKED."</blockquote>
         <div class="testimonial-rule" aria-hidden="true"></div>
         <figcaption class="testimonial-attr">
           <p class="testimonial-name">Ekat Sheliga</p>
@@ -878,7 +927,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
           <p class="testimonial-role">Speaker, Researcher &amp; Consultant</p>
         </figcaption>
       </figure>
-      <figure class="testimonial-card" style="grid-column:1/-1">
+      <figure class="testimonial-card">
         <div class="testimonial-mark" aria-hidden="true">&ldquo;</div>
         <blockquote class="testimonial-quote">"&hellip;a practical and timely resource for professionals working in high accountability, high emotion environments&hellip;"</blockquote>
         <div class="testimonial-rule" aria-hidden="true"></div>
@@ -916,6 +965,10 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
     </div>
     <div class="faq-wrap reveal">
       <details class="details">
+        <summary>Can you tailor it to our team? <span class="chev" aria-hidden="true">&#9662;</span></summary>
+        <div class="details-body"><p>Yes. It starts with a scoping call, and the examples come from your world.</p></div>
+      </details>
+      <details class="details">
         <summary>Is this a resilience or wellness talk? <span class="chev" aria-hidden="true">&#9662;</span></summary>
         <div class="details-body"><p>No. It&rsquo;s a practical, step-by-step communication and composure skill your people can use with the next upset customer or client. If they can&rsquo;t use it on the next call, it didn&rsquo;t work.</p></div>
       </details>
@@ -947,7 +1000,8 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
 <section class="section section-dark final-cta" id="contact">
   <div class="section-content reveal">
     <span class="eyebrow">Your Event</span>
-    <h2 class="t-xl">Tell me <br><span class="pay">what your customer teams are up against.</span></h2>
+    <h2 class="t-xl">Who gets under <br><span class="pay">your team&rsquo;s skin?</span></h2>
+    <p style="margin:-10px auto 28px; color:rgba(240,237,232,.7);">Send your date and what your team is up against. You&rsquo;ll hear back within two business days.</p>
     <a href="/#contact" class="btn-primary">Check Availability</a>
     <p class="contact-line"><a href="tel:+18189345140">+1&nbsp;818.934.5140</a> &nbsp;·&nbsp; <a href="mailto:sam@samosborne.net">sam@samosborne.net</a></p>
   </div>
@@ -967,7 +1021,7 @@ footer { background: var(--charcoal); padding: 56px 40px 40px; border-top: 1px s
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Engagement</a>
     </div>
-    <p class="footer-tagline">Perception is the competitive advantage.</p>
+    <p class="footer-tagline">Same person. Different you.</p>
     <p class="copyright">© 2026 Sam Osborne · Customer Experience Workshops &amp; Breakouts for Customer-Facing Teams · Burbank, California · <a href="tel:+18189345140" style="color:inherit;">+1&nbsp;818.934.5140</a> · <a href="mailto:sam@samosborne.net" style="color:inherit;">sam@samosborne.net</a></p>
     <p class="footer-disclaimer">Educational and developmental programs, not clinical or mental-health treatment. *The Demartini Method Dr. John F. Demartini © 2025 Property of the Demartini Institute. <a href="https://www.drdemartini.com" target="_blank" rel="noopener">www.DrDemartini.com</a></p>
   </div>
