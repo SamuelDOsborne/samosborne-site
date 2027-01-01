@@ -50,3 +50,7 @@
 # About page removed; send old links to the homepage
 /about       /   301
 /about.html  /   301
+
+# Podcast page removed; send old links to the homepage
+/podcast       /   301
+/podcast.html  /   301
